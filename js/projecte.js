@@ -1352,8 +1352,18 @@
             if (c === 'cartes' && hiHaCartes() && window.CARTES_ESPAI) window.CARTES_ESPAI.encén(JOCS_CARTES, FILTRE);
             if (c === 'figura' && window.CARTES_ESPAI && window.CARTES_ESPAI.llestes !== false) window.CARTES_ESPAI.apaga();
             };
+        let presentant = false;
+        function presentaCartes() {
+            if (presentant) return;
+            if (!X.docked && !X.volant) { X.say(diuCartes(), 0); return; }
+            presentant = true; calla(); X.say('', 0); passeja();
+            const mira = () => { const CE = window.CARTES_ESPAI; if (!CE || !CE.encès) { presentant = false; return; }
+                if (X.docked || X.volant) { requestAnimationFrame(mira); return; }
+                presentant = false; X.say(diuCartes(), 0); };
+            requestAnimationFrame(mira);
+        }
         addEventListener('cartes-canvi', () => { const e_ = window.CARTES_ESPAI && window.CARTES_ESPAI.encès;
-            if (e_) X.say(diuCartes(), 0);
+            if (e_) presentaCartes();
             else if (inici || (lliure && on >= V.length - 1)) X.say("/T'explico el projecte?", 0); else calla();
             posaPortaCartes(); pintaControls(); });
         const botóSurt = document.createElement('button');
@@ -2517,7 +2527,7 @@
             if (entrada === null) return;
             entrada = null; alfaSMeta = 0;
             FR.forEach(f => { if (f.espera) { f.espera = false; arrencaVídeo(f.vídeo); } });
-            if (inici) { passeja(); X.say("/T'explico el projecte?", 0); pintaControls(); }
+            if (inici) { passeja(); if (!(window.CARTES_ESPAI && window.CARTES_ESPAI.encès)) X.say("/T'explico el projecte?", 0); pintaControls(); }
         }
         const salta = () => { if (entrada !== null && tallaE === null) { pasN++; acabaEntrada(); } };
         addEventListener('keydown', salta, true);
