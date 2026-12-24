@@ -84,7 +84,7 @@
             const ix = document.createElement('nav'); ix.id = 'anys'; ix.setAttribute('aria-label', 'Edicions');
             const st = document.createElement('style');
             st.textContent = '#anys{position:fixed;z-index:21;display:flex;flex-wrap:wrap;max-width:24em;gap:0 .9rem;font:var(--cos)/1.5 var(--mono);white-space:nowrap}' +
-                '#anys button{all:unset;cursor:pointer;opacity:.5;transition:opacity .2s}#anys button:hover,#anys button:focus-visible{opacity:.85}' +
+                '#anys button{all:unset;cursor:pointer;opacity:.5;transition:opacity .2s}#anys button:hover,#anys button:focus-visible{opacity:.85}#anys button:focus-visible{outline:1px solid #fff;outline-offset:3px}' +
                 '#anys button[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:.25em}' +
                 'html.fitxa-fora #anys,html.galeria-pp #anys,html.segueix-pp #anys{opacity:0;pointer-events:none}' +
                 'html.galeria-pp #cartes-espai,html.galeria-pp #cartes-espai *{pointer-events:none!important}' +
@@ -123,7 +123,6 @@
                 const anys = [...ix.querySelectorAll('button:not(.cartes)')], rA = anys.length && anys[anys.length - 1].getBoundingClientRect(), rL = lín && lín.getBoundingClientRect();
                 if (rA && rL && rL.width > 0 && rA.right + 18 > rL.left && rA.top < rL.bottom) ix.style.top = Math.round(rL.bottom + 10) + 'px';
                 const r = ix.getBoundingClientRect(); caixaAnys = { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }; };
-            { const s2 = document.createElement('style'); s2.textContent = '#peu-dreta .línia{white-space:normal;max-width:calc(100vw - 80px)}'; document.head.appendChild(s2); }
             addEventListener('resize', alinea);
             alinea(); new MutationObserver(alinea).observe(pd, { attributes: true, attributeFilter: ['style'] });
         }
@@ -298,11 +297,13 @@
             const fa = alfaFiltre(f); if (fa < 0.01) return; const a0 = ctx.globalAlpha; ctx.globalAlpha = a0 * fa;
             dibuixaPeçaTal(f, x, y, w, h); ctx.globalAlpha = a0;
         }
+        function unaVolta(f, v) { let tAnt = 0; v.addEventListener('timeupdate', () => { if (f.m.so && v.currentTime < tAnt - 1) v.muted = true; tAnt = v.currentTime; }); }
         function triaVídeo(f, cal) {
             const ara_ = performance.now(), vP = f.vP;
-            if (cal > (vP.videoWidth || 270) * 1.15) f.tGran = ara_;
+            if (cal > (vP.videoWidth || 270) * 1.15 || (f.m.so && f.vídeo && !f.vídeo.muted)) f.tGran = ara_;
             const volGran = ara_ - (f.tGran || -1e9) < 2000;
             if (volGran && !f.vG) { const g = document.createElement('video'); Object.assign(g, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+                if (f.m.so) unaVolta(f, g);
                 g.onloadeddata = () => { g.llest = true; }; g.src = f.arrel + f.m.src; f.vG = g; }
             const vol = volGran && f.vG && f.vG.llest ? f.vG : vP, vell = f.vídeo;
             if (vol === vell || !vell) return;
@@ -346,8 +347,7 @@
             Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', autoplay: !QUIET });
             v.src = f.arrel + (f.m.petit || f.m.src); if (f.m.petit) f.vP = v;
             v.onloadeddata = () => { f.el = v; f.ràtio = v.videoWidth / v.videoHeight; };
-            let tAnt = 0;
-            v.addEventListener('timeupdate', () => { if (f.m.so && v.currentTime < tAnt - 1) v.muted = true; tAnt = v.currentTime; });
+            unaVolta(f, v);
             let mesures = 0;
             v.ontimeupdate = () => { if (portades.has(f.m.src) || mesures >= 3 || v.currentTime < [0.6, 2.5, 6][mesures]) return;
                 mesures++; const nou = marcDe(v);
@@ -1775,7 +1775,8 @@
             const w = xatuApartat ? 72 : Math.min(W - 32, Math.max(rx.width, 200) + 16), h = xatuApartat ? 96 : Math.max(90, rx.height + 16);
             const peuDalt = (peuVisible() && peuA > 0.01 ? peu.getBoundingClientRect().top : peuCap.getBoundingClientRect().top) - 24;
             const hEl_ = document.documentElement.classList, ixVist_ = caixaAnys && !hEl_.contains('fitxa-fora') && !hEl_.contains('galeria-pp') && !hEl_.contains('segueix-pp');
-            const x0 = 16, y0 = ixVist_ ? Math.max(110, Math.round(caixaAnys.y1 + 14)) : 110, x1 = W - w - 16, y1 = Math.max(y0, peuDalt - h);
+            const rFt_ = ixVist_ ? null : peuDreta.getBoundingClientRect();
+            const x0 = 16, y0 = ixVist_ ? Math.max(110, Math.round(caixaAnys.y1 + 14)) : rFt_.height > 30 ? Math.max(110, Math.round(rFt_.bottom + 14)) : 110, x1 = W - w - 16, y1 = Math.max(y0, peuDalt - h);
             if (!xAra) { xAra = [x1, y0 + (y1 - y0) * 0.4]; xMeta = xAra.slice(); }
             const vista = càm.yaw * 7 + càm.pitch * 5 + càm.dist * 3 + càm.tx + càm.ty + càm.tz;
             const mouEspai = (arr && arr.mogut > 5) || Math.abs(vista - vistaAnt) > 0.002;

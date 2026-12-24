@@ -143,10 +143,17 @@ html.cartes #escena { pointer-events: none; }
         g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
         return { tex, brut: false };
     }
-    const imatge = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+    const CUA = [[], []]; let buidant = false;
+    const torn = (fn, ordre = 0) => new Promise((res, rej) => { CUA[ordre].push(() => { try { res(fn()); } catch (e) { rej(e); } }); if (!buidant) { buidant = true; segueixCua(); } });
+    const segueixCua = () => (document.hidden ? setTimeout(buida, 16) : requestAnimationFrame(buida));
+    function buida() { const t = performance.now(); do { const f = CUA[0].shift() || CUA[1].shift(); if (!f) { buidant = false; return; } f(); } while (performance.now() - t < 6); segueixCua(); }
+    const imatge = src => new Promise(res => { const im = new Image(); im.onload = () => im.decode().catch(() => {}).then(() => res(im)); im.onerror = () => res(null); im.src = src; });
     async function capaGraella(k, T, i) {
         const [im, ms] = await Promise.all([imatge(`${k.arrel}p/${k.id}-1.webp?v=${k.v}`), k.d1 ? imatge(`${k.arrel}p/${k.id}-1-d.webp?v=${k.v}`) : null]);
         if (!im || !GLG) return;
+        await torn(() => pintaCapa(k, T, i, im, ms), 1);
+    }
+    function pintaCapa(k, T, i, im, ms) {
         const x = GLG.cx, gira = im.naturalWidth > im.naturalHeight;
         const posa = img => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, CAPA_W, CAPA_H);
             if (gira) { x.setTransform(0, 1, -1, 0, CAPA_W, 0); x.drawImage(img, 0, 0, CAPA_H, CAPA_W); } else x.drawImage(img, 0, 0, CAPA_W, CAPA_H);
@@ -202,7 +209,9 @@ html.cartes #escena { pointer-events: none; }
     const LLETRA = () => (mot && mot.lletra && mot.lletra()) || 'monospace';
     const matèria = () => (mot && mot.matèria ? mot.matèria() : []);
     function caselles(src) {
-        return new Promise(res => { const im = new Image(); im.onload = () => {
+        return imatge(src).then(im => (im ? torn(() => llegeixCaselles(im)) : { cel: [], ra: RÀTIO, cols: 14 }));
+    }
+    function llegeixCaselles(im) {
             const ra = im.naturalHeight / im.naturalWidth, COLS = ra > 1 ? 14 : 20, FILES = Math.round(COLS * ra * 7.8 / 13);
             const c = document.createElement('canvas'); c.width = COLS; c.height = FILES; const x = c.getContext('2d', { willReadFrequently: true });
             x.fillStyle = '#fff'; x.fillRect(0, 0, COLS, FILES); x.drawImage(im, 0, 0, COLS, FILES);
@@ -210,7 +219,7 @@ html.cartes #escena { pointer-events: none; }
             for (let f = 0; f < FILES; f++) for (let co = 0; co < COLS; co++) { const i = f * COLS + co, L = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255;
                 const ch = R[Math.min(R.length - 1, Math.floor((1 - L) * R.length))]; if (ch === ' ') continue;
                 out.push({ dx: (co + 0.5) / COLS - 0.5, dy: ((f + 0.5) / FILES - 0.5) * ra, ch }); }
-            res({ cel: out, ra, cols: COLS }); }; im.onerror = () => res({ cel: [], ra: RÀTIO, cols: 14 }); im.src = src; });
+            return { cel: out, ra, cols: COLS };
     }
     function forma(N) {
         const a = [2, 3, 5].map((n, i) => ({ n, a: Math.random() * [0.32, 0.2, 0.1][i], f: Math.random() * TAU }));

@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre mi — Nissu Vayreda, dissenyador</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="img/icona-32.png">
+    <link rel="apple-touch-icon" href="img/icona-180.png">
     <link rel="expect" href="#arribada" blocking="render">
     <meta name="description"
         content="Soc en Nissu Vayreda, dissenyador d'Olot. M'interessen l'experimentació, els processos generatius i el disseny digital, editorial i d'identitat.">
@@ -17,6 +19,10 @@
     <meta property="og:title" content="Sobre mi — Nissu Vayreda">
     <meta property="og:description"
         content="Dissenyador d'Olot. Explora la casa d'en Xatu per conèixer-me millor.">
+    <meta property="og:image" content="https://yu1ijnkasd.github.io/img/compartir.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="En Xatu, fet amb caràcters, sobre fons blau">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="css/nav.css?v=14">
     <style>
@@ -183,6 +189,7 @@
         #voice { color: var(--ink); opacity: 0; pointer-events: none; }
         #room.telling #intro { opacity: 0; }
         #room.telling #voice { opacity: 1; pointer-events: auto; }
+        #room:not(.telling) #close { visibility: hidden; }
         #going {
             margin-top: .55rem;
             font-size: var(--cos-nav);
