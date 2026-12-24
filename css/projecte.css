@@ -1,0 +1,60 @@
+
+    body.xatu-apartat #xatu-free .xf-say, body.xatu-apartat #xatu-free .xf-extra { opacity: 0 !important; pointer-events: none; transition: opacity .3s; }
+    body.torna #surt-x, body.torna #pista { opacity: 0 !important; transition: opacity .5s; }
+    html { background: var(--blau, #0035d4); }
+    :root { --bg: var(--blau, #0035d4); --ink: #fff; --mono: 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: var(--bg); color: var(--ink);
+                 font-family: var(--mono); overflow: hidden; user-select: none; -webkit-user-select: none; }
+    #escena { position: fixed; inset: 0; display: block; z-index: 0; cursor: grab; }
+    #pista { position: fixed; z-index: 4; pointer-events: none; font-size: var(--cos); color: #fff; opacity: 0;
+             transform: translate(-50%, 22px); transition: opacity .2s; white-space: nowrap; }
+    #pista.hi { opacity: 1; }
+    body.explica #xatu-free .xf-extra button.seg { opacity: 0; transition: opacity .35s; }
+    body.explica #xatu-free:hover .xf-extra button.seg, body.explica #xatu-free:focus-within .xf-extra button.seg { opacity: 1; }
+    @media (hover: none) { body.explica #xatu-free .xf-extra button.seg { opacity: 1; } }
+    .fita { position: fixed; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+    #xatu-free .xf-say { max-width: 40ch; user-select: text; -webkit-user-select: text; }
+    body #xatu-free .xf-extra { display: flex; justify-content: space-between; align-items: baseline;
+                                flex-wrap: wrap; gap: .5rem 0; margin-top: 0; box-sizing: border-box; }
+    body #xatu-free .xf-extra button { font-size: var(--cos); }
+    body #xatu-free .xf-extra .on { display: flex; gap: .5rem; align-items: baseline; padding: .5rem 1.2rem .5rem 0; margin: -.5rem 0; }
+    body #xatu-free .xf-extra button.ara { opacity: 1; }
+    body #xatu-free .xf-extra form.preg { flex-basis: 100%; display: flex; margin-top: 1.4rem; }
+    body #xatu-free .xf-extra input { flex: 1 1 auto; min-width: 0; width: auto; font-size: var(--cos);
+                                      border-bottom: 1px solid #fff; padding-bottom: .25rem; user-select: text; }
+    body #xatu-free .xf-extra input::placeholder { color: rgba(255,255,255,.6); }
+    body #xatu-free .xf-extra .on, body #xatu-free .xf-extra .preg { opacity: 0; transition: opacity .35s; }
+    body #xatu-free:hover .xf-extra .on, body #xatu-free:hover .xf-extra .preg,
+    body #xatu-free:focus-within .xf-extra .on, body #xatu-free:focus-within .xf-extra .preg { opacity: 1; }
+    @media (hover: none) { body #xatu-free .xf-extra .on, body #xatu-free .xf-extra .preg { opacity: 1; } }
+    body #xatu-free .xf-extra .xf-progress { font-size: var(--cos); }
+    body #xatu-free .xf-extra button.tanca { position: absolute; top: -6px; right: -22px; font-size: var(--cos); line-height: 1;
+        padding: 4px 6px; opacity: .55; }
+    body #xatu-free .xf-extra button.tanca:hover, body #xatu-free .xf-extra button.tanca:focus-visible { opacity: 1; }
+    #barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: .7rem 1rem;
+             display: flex; flex-wrap: wrap; gap: .25rem; font-size: var(--cos); }
+    #barra button { font: inherit; color: var(--ink); background: none; min-width: 2rem;
+             border: 1px solid rgba(255,255,255,.35); padding: .2rem .5rem; cursor: pointer; }
+    #barra button[aria-current] { background: #fff; color: var(--bg); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    footer.contacte { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; pointer-events: none;
+        padding: 0 2.5rem calc(1.6rem + 7.2px); display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; justify-content: space-between;
+        font: var(--cos)/1.2 var(--mono); }
+    footer.contacte a { pointer-events: auto; color: rgba(255, 255, 255, .45); text-decoration: none; letter-spacing: 1px;
+        text-transform: lowercase; transition: color .2s; }
+    footer.contacte a:hover { color: #fff; }
+    body:has(#barra:not([hidden])) footer.contacte { display: none; }
+    #peu { position: fixed; z-index: 3; left: 0; bottom: 0; max-width: 46ch; pointer-events: none; }
+    #peu h2 { font: 400 var(--titol)/1.2 var(--mono); margin-bottom: .7rem; }
+    #peu p { font: var(--cos)/1.55 var(--mono); }
+    #peu-dreta { position: fixed; z-index: 3; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem .9rem; text-align: right; white-space: nowrap;
+                 font: var(--cos)/1.5 var(--mono); }
+    #peu .cap { display: flex; align-items: flex-start; gap: .35rem; }
+    #peu .segell { position: relative; pointer-events: auto; cursor: default; outline: none; font: var(--cos)/1 var(--mono);
+                   padding: .1rem .2rem; margin-top: -.15rem; }
+    #peu .segell .signe { display: inline-block; width: 1ch; text-align: center; color: var(--distinció); transform-origin: 50% 55%; }
+    #peu .segell .què { position: absolute; left: 1.4rem; top: .1rem; font-size: var(--cos); white-space: nowrap; opacity: 0; transition: opacity .25s; }
+    #peu .segell:hover .què, #peu .segell:focus .què { opacity: .85; }
+    #peu p span { opacity: 0; }
+html.galeria-justa #cartes-espai, html.galeria-justa #cartes-espai * { visibility: hidden !important; }

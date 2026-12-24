@@ -1,0 +1,82 @@
+@import url('lletra.css?v=2');
+:root { --distinció: #ffd21f; }
+:root { --blau: #0035d4; }
+:root { --cos: 13px; --titol: 21px; }
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: calc(1.6rem + 7.2px) 2.5rem;
+    z-index: 20;
+    pointer-events: none;
+}
+.main-header nav { pointer-events: auto; margin: 0; padding: 0; }
+.main-header li { margin: 0; padding: 0; }
+.main-header ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: clamp(1rem, 2.2vw, 2rem);
+    width: 100%;
+}
+.nav-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    text-decoration: none;
+}
+.nav-brand-ascii {
+    display: block;
+    font-family: 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace;
+    font-size: var(--cos);
+    white-space: pre;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, .85);
+    margin-top: calc(13px - 2 * 1.2 * var(--cos));
+    box-sizing: content-box;
+    width: 6ch;
+    height: calc(6 * 1.2 * var(--cos));
+    flex: none;
+    margin-right: .8ch;
+}
+.nav-brand-nom {
+    font-family: 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace;
+    font-size: var(--cos);
+    line-height: 1.2;
+    color: rgba(255, 255, 255, .8);
+    margin-top: 13px;
+}
+.main-header a {
+    text-decoration: none;
+    font-family: 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace;
+    font-size: var(--cos);
+    color: rgba(255, 255, 255, .8);
+    text-transform: lowercase;
+    letter-spacing: 1px;
+    transition: color .2s;
+}
+.main-header a:hover { color: #fff; }
+.main-header a { position: relative; }
+.main-header a::after { content: ''; position: absolute; inset: -1.2rem -1rem; }
+.main-header ul > li:not(:first-child) > a {
+    display: inline-block;
+    padding-top: 13px;
+}
+.main-header .cap-minuscules,
+.main-header a[href$="papers.html"] { text-transform: none; }
+.project-standalone-body .nav-brand-ascii,
+.project-standalone-body .nav-brand-nom,
+.project-standalone-body .main-header a {
+    color: #fff;
+    -webkit-text-stroke: .6px rgba(0, 0, 0, .8);
+    paint-order: stroke fill;
+}
+.project-standalone-body .main-header a:hover {
+    color: #fff;
+    -webkit-text-stroke: .6px rgba(0, 0, 0, .5);
+}

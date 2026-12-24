@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-n+W/nDMpRBuqseU9cwlHg+/ruTv45QDGtaIQ5KH4w4U=' 'sha256-llJfwM0yL5WmoqgTVx8sPmUFEe+nubSeS0N5761q+tM=' 'sha256-MQ6+s5LutCy3pOhyE7Ny/e+EX5hiCDgTqwaNdhmB+NU=' 'sha256-OF1sHVvRGsIjaWa8gIDzjmClMH1VUAhcQL/2R5pAc1U=' 'sha256-j1flLnlbqVuJs+XtoncFGbbPM6NHul+vTp2FV0BNkpc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre mi — Nissu Vayreda, dissenyador</title>
+    <link rel="expect" href="#arribada" blocking="render">
+    <meta name="description"
+        content="Soc en Nissu Vayreda, dissenyador d'Olot. M'interessen l'experimentació, els processos generatius i el disseny digital, editorial i d'identitat.">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Nissu Vayreda">
+    <meta property="og:locale" content="ca_ES">
+    <meta property="og:url" content="https://yu1ijnkasd.github.io/about.html">
+    <meta property="og:title" content="Sobre mi — Nissu Vayreda">
+    <meta property="og:description"
+        content="Dissenyador d'Olot. Explora la casa d'en Xatu per conèixer-me millor.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/nav.css?v=14">
+    <style>
+        html { background: #0035d4; }
+        #viatge { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; }
+        body.arribant #legend, body.arribant #talk, body.arribant #ask, body.arribant footer { opacity: 0; }
+        body.decop #legend, body.decop #talk, body.decop #ask, body.decop footer, body.decop #vista, body.decop #stage pre { transition: none !important; }
+        body.arribat #legend, body.arribat #talk, body.arribat #ask, body.arribat footer { transition: opacity .5s ease; }
+        :root {
+            --cobalt: var(--blau, #0035d4);
+            --ink: #ffffff;
+            --dim: rgba(255, 255, 255, .55);
+            --dimmer: rgba(255, 255, 255, .35);
+            --ink-soft: rgba(255, 255, 255, .86);
+            --mono: 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace;
+            --cos-nav: var(--cos);
+            --rel: 1.27202;
+            --cell: calc(13px / var(--rel));
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            height: 100%;
+            background: var(--cobalt);
+            color: var(--ink);
+            font-family: var(--mono);
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: max(4vh, var(--alt-nav, 94px)) 0 0;
+        }
+        #page {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 100%;
+        }
+        #room {
+            display: flex;
+            align-items: flex-start;
+            gap: 2.6rem;
+            padding: 0 2.5rem;
+            margin: auto 0;
+        }
+        #main {
+            margin: 0 auto 0 0;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        #stage {
+            display: inline-grid;
+            position: relative;
+        }
+        #vista { position: absolute; left: calc(100% * 12.5 / 55); top: calc(100% * 1 / 10); width: calc(100% * 9 / 55); height: calc(100% * 4 / 10); z-index: 0; transition: opacity .45s ease; }
+        #stage pre { position: relative; z-index: 1; }
+        #porta-fora { position: absolute; left: calc(100% * 47 / 55); top: calc(100% * 5 / 10); width: calc(100% * 6 / 55); height: calc(100% * 4.55 / 10); z-index: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+        #stage.cases #porta-fora { display: none; }
+        #hotspots { z-index: 2; }
+        body.arribant #vista { opacity: 0; }
+        #stage.viu pre { color: transparent; transition: none; }
+        #stage #bg, #stage #fg { transition: opacity .45s ease, color .3s ease; }
+        #stage #hi { transition: opacity .25s ease, color .3s ease; }
+        #stage #xatu { transition: color .3s ease; }
+        #viva { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 5; display: none; }
+        #stage pre {
+            grid-column: 1;
+            grid-row: 1;
+            margin: 0;
+            font-size: var(--cell);
+            line-height: 1.3;
+            white-space: pre;
+            letter-spacing: .05em;
+        }
+        #bg, #hi, #xatu, #fg {
+            color: var(--ink);
+            pointer-events: none;
+            user-select: none;
+        }
+        #bg, #fg { transition: opacity .45s ease; }
+        #hi { opacity: 0; transition: opacity .25s ease; }
+        #hi.on { opacity: 1; }
+        #room.peek #bg, #room.peek #fg { opacity: .22; }
+        #room.peek #vista { opacity: .22; }
+        #room.peek.mira-finestra #vista { opacity: 1; }
+        #hotspots {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+        #hotspots .hot {
+            position: absolute;
+            cursor: pointer;
+        }
+        #legend {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: .45rem;
+            font-size: var(--cos-nav);
+            letter-spacing: .1em;
+            padding-top: .2rem;
+        }
+        #legend button {
+            font-family: inherit;
+            font-size: inherit;
+            letter-spacing: inherit;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--dimmer);
+            cursor: pointer;
+            transition: color .25s ease;
+        }
+        #legend button::before { content: '· '; }
+        #legend button.on, #legend button:hover { color: var(--ink); }
+        #legend button.visited::before { content: 'x '; }
+        #legend button.sel { color: var(--ink); }
+        #legend button.sel::before { content: '› '; }
+        #talk {
+            display: grid;
+            margin-top: clamp(1.5rem, 4.5vh, 3.5rem);
+            min-height: 112px;
+        }
+        #talk > * { grid-area: 1 / 1; }
+        #talk { position: relative; align-content: start; }
+        #fitxa { position: absolute; top: 0; font-size: var(--cos-nav); line-height: 1.65; color: var(--ink-soft); transition: opacity .35s ease; }
+        #fitxa h2 { margin: 0; font: inherit; color: var(--ink); }
+        #fitxa .grup + .grup { margin-top: 1.65em; }
+        #fitxa .any, #fitxa .què { color: var(--dim); }
+        #fitxa .què { display: block; }
+        #fitxa.f3 .grup { display: grid; grid-template-columns: var(--col, 13ch) 1fr; }
+        #fitxa.f3 .fila, #fitxa.f2 .fila { display: grid; grid-template-columns: var(--col, 13ch) 1fr; }
+        #fitxa.junta .grup + .grup { margin-top: .6em; }
+        #fitxa.curta .què, #fitxa.curta .cua, #fitxa.mínima .primer-fora { display: none; }
+        #fitxa.f2.ampla .llista { display: grid; grid-template-columns: 13ch 1fr; }
+        #fitxa.f1 .any { float: right; margin-left: 1ch; }
+        body.baixada .main-header { background: var(--cobalt); }
+        #fitxa.sota { position: static; grid-area: 2 / 1; margin-top: 2.6rem; width: 0; min-width: 100%; }
+        body.amb-cases #fitxa { opacity: 0; pointer-events: none; }
+        #intro, #voice {
+            width: max-content;
+            max-width: 100%;
+            transition: opacity .35s ease;
+        }
+        #intro, #say {
+            font-size: var(--cos-nav);
+            line-height: 1.65;
+            white-space: pre;
+        }
+        #intro { color: var(--ink-soft); pointer-events: none; }
+        #intro h1 {
+            display: inline;
+            font: inherit;
+            color: inherit;
+            margin: 0;
+        }
+        #voice { color: var(--ink); opacity: 0; pointer-events: none; }
+        #room.telling #intro { opacity: 0; }
+        #room.telling #voice { opacity: 1; pointer-events: auto; }
+        #going {
+            margin-top: .55rem;
+            font-size: var(--cos-nav);
+            letter-spacing: .1em;
+            color: var(--dimmer);
+            height: 1.2em;
+        }
+        #close {
+            display: block;
+            margin-top: .9rem;
+            font-family: inherit;
+            font-size: var(--cos-nav);
+            letter-spacing: .1em;
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--dimmer);
+            cursor: pointer;
+        }
+        #close:hover { color: var(--ink); }
+        #ask {
+            margin-top: 1.3rem;
+            display: flex;
+            align-items: baseline;
+            gap: .6ch;
+            font-size: var(--cos-nav);
+        }
+        #ask[hidden] { display: none; }
+        #ask .mark { color: var(--ink); }
+        #ask input {
+            font-family: inherit;
+            font-size: inherit;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--ink);
+            color: var(--ink);
+            padding: 0 0 .25rem;
+            outline: none;
+            width: 34ch;
+            max-width: 100%;
+        }
+        #ask input::placeholder { color: var(--dimmer); }
+        #histToggle {
+            margin-top: 1.1rem;
+            font-family: inherit;
+            font-size: var(--cos-nav);
+            letter-spacing: .1em;
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--dimmer);
+            cursor: pointer;
+        }
+        #histToggle:hover { color: var(--ink); }
+        #history {
+            margin-top: .6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: .35rem;
+        }
+        #history[hidden] { display: none; }
+        #history button {
+            font-family: inherit;
+            font-size: var(--cos-nav);
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--dim);
+            cursor: pointer;
+            max-width: 46ch;
+        }
+        #history button:hover { color: var(--ink); }
+        footer {
+            padding: 1.6rem max(var(--peu-r, var(--peu-d, 2.5rem)), var(--lloc-mes)) calc(1.6rem + 7.2px) var(--peu-e, 2.5rem);
+            --lloc-mes: calc(var(--mes-d, 2.5rem) + 1ch + 1.6rem);
+            position: sticky;
+            bottom: 0;
+            z-index: 7;
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem 1.6rem;
+            justify-content: space-between;
+            font-size: var(--cos-nav);
+            color: var(--ink);
+            background: var(--cobalt);
+        }
+        footer a {
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        footer a:hover { border-bottom-color: var(--ink); }
+        #page footer .mes { position: absolute; right: var(--mes-d, 2.5rem); bottom: calc(1.6rem + 7.2px + 1px); }
+        #page footer:has(> .mes[style*="none"]) { --lloc-mes: 0px; }
+        #say a.correu { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+        #say a.correu:hover { border-bottom-color: var(--ink); }
+        .nav-brand { letter-spacing: .5px; }
+        @media (max-width: 459px) { :root { --cell: calc(13px / var(--rel) / var(--rel)); } }
+        @media (min-width: 765px) { :root { --cell: 13px; } }
+        @media (min-width: 973px) { :root { --cell: calc(13px * var(--rel)); } }
+        @media (min-width: 1235px) and (min-height: 756px) { :root { --cell: 21px; } }
+        @media (min-width: 1570px) and (min-height: 890px) { :root { --cell: calc(21px * var(--rel)); } }
+        @media (max-width: 646px) {
+            #room { flex-direction: column; align-items: center; gap: 1.6rem; padding: 0 4vw; }
+            #legend { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .45rem 1.3rem; padding-top: 0; }
+            #stage { align-self: center; }
+        }
+        #legend { flex-shrink: 0; margin-right: var(--dreta, 0px); }
+        @media (max-width: 646px) { #main { margin: 0 auto; } }
+        #stage.cases .hot:not(.moble) { display: none; }
+        #stage.cases #vista { opacity: 0 !important; }
+        #stage { transition: none; }
+        #legend, #talk { transition: opacity .35s ease; }
+        body.arribant.amb-cases #viva { opacity: 0 !important; }
+        body.amb-cases .main-header { background: var(--cobalt); }
+        body.compartit { overflow: hidden; }
+        body.compartit #room { display: block; margin: 0; padding: 0; }
+        body.compartit #stage, body.compartit #legend, body.compartit #talk { position: fixed; margin: 0 !important; }
+        body.compartit #legend, body.compartit #talk { z-index: 6; }
+        body.compartit #stage { left: 0; top: 0; }
+        body.compartit #page footer { --peu-e: 2.5rem; --peu-d: 2.5rem; position: fixed; left: 0; right: 0; bottom: 0; }
+</style>
+</head>
+<body>
+    <script>
+    window.CLIC_PENDENT = null;
+    document.addEventListener('click', e => { if (window.SORTIDA_LLESTA) return; const a = e.target.closest && e.target.closest('.main-header a');
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; const h = a.getAttribute('href') || '';
+        const d = /projectes\.html$/.test(h) ? 'projectes' : a.classList.contains('nav-brand') ? 'home' : null;
+        if (d) { e.preventDefault(); window.CLIC_PENDENT = d; } }, true);
+</script>
+    <header class="main-header">
+        <nav>
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-brand"><span class="nav-brand-nom">/Nissu Vayreda</span></a>
+                </li>
+                <li><a href="projectes.html">projectes</a></li>
+                <li><a href="about.html" aria-current="page">sobre mi</a></li>
+                <li><a href="papers.html">PA-PE+(s)</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div id="page">
+    <div id="room">
+        <nav id="legend" aria-label="Què hi ha a l'habitació"></nav>
+        <div id="main">
+            <div id="stage">
+                <canvas id="vista" aria-hidden="true"></canvas>
+                <canvas id="porta-fora" aria-hidden="true"></canvas>
+                <pre id="bg" aria-hidden="true"></pre>
+                <pre id="hi" aria-hidden="true"></pre>
+                <pre id="xatu" aria-label="En Xatu"></pre>
+                <pre id="fg" aria-hidden="true"></pre>
+                <div id="hotspots"></div>
+            </div>
+            <div id="talk">
+                <div id="intro"><h1>Nissu Vayreda — dissenyador.</h1><span id="introCos">
+Dissenyo interfícies, identitats i peces editorials. Desenvolupo cada
+projecte del concepte a l'acabat, en pantalla o a impremta. També
+experimento amb processos generatius: en aquest portfoli exploro noves
+formes d'interacció a través del codi i la IA.
+Porto més d'un any treballant en estudis i estic acabant el grau de
+Disseny Gràfic a l'ESDAPC. Busco un estudi on aportar idees, aprendre
+altres maneres de treballar i fer projectes en equip.
+Aquesta és la casa d'en Xatu. Si em vols conèixer millor,
+explora-la: cada objecte explica una part de mi.</span></div>
+                <div id="voice">
+                    <div id="say"></div>
+                    <div id="going"></div>
+                    <button id="close" type="button">[ × tanca ]</button>
+                </div>
+                <aside id="fitxa" aria-label="Experiència i formació"></aside>
+            </div>
+            <div id="ask" hidden>
+                <span class="mark" aria-hidden="true">›</span>
+                <input id="askInput" type="text" autocomplete="off"
+                       aria-label="Pregunta-li a en Xatu" placeholder="pregunta-li tu…">
+            </div>
+            <button id="histToggle" type="button" hidden></button>
+            <div id="history" hidden></div>
+        </div>
+    </div>
+    <footer>
+        <a href="mailto:info@nissuvayreda.com">info@nissuvayreda.com</a>
+        <a href="tel:+34692084123">+34 692 084 123</a>
+        <a href="https://www.instagram.com/nissuvayreda" target="_blank" rel="noopener">instagram</a>
+        <a href="cv.html" target="_blank">cv</a>
+        <a href="legal.html">avís legal</a>
+    </footer>
+    <script src="js/peu.js?v=1"></script>
+    </div>
+    <script src="js/nucli.js?v=4"></script>
+    <script src="js/ona.js?v=3"></script>
+    <script src="js/cos.js?v=3"></script>
+    <script src="js/esquelet.js?v=2"></script>
+    <script src="js/mesura.js?v=13"></script>
+    <script src="js/xatu-engine.js?v=2"></script>
+    <script src="js/textos-about.js?v=11"></script>
+    <script>
+    window.Atles = function (DPR) {
+        const ATL = 2048, c = document.createElement('canvas'); c.width = c.height = ATL; const g = c.getContext('2d');
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+        const GL = new Map(); let fx = 0, fy = 0, fh = 0;
+        return {
+            glif(ch, mida) {
+                const k = ch + '|' + mida; let e = GL.get(k); if (e !== undefined) return e;
+                const m = Math.ceil(mida * 1.6 + 4), mp = Math.ceil(m * DPR);
+                if (fx + mp > ATL) { fx = 0; fy += fh; fh = 0; }
+                if (fy + mp > ATL) { GL.set(k, null); return null; }
+                g.setTransform(DPR, 0, 0, DPR, fx, fy); g.font = mida + "px 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace"; g.fillText(ch, m / 2, m / 2);
+                e = { sx: fx, sy: fy, sp: mp, m }; fx += mp + 1; fh = Math.max(fh, mp + 1); GL.set(k, e); return e;
+            },
+            pinta(ctx, e, x, y, esc) { if (!e) return; const m = e.m * esc; ctx.drawImage(c, e.sx, e.sy, e.sp, e.sp, x - m / 2, y - m / 2, m, m); }
+        };
+    };
+</script>
+    <script>
+    (function () {
+        let R = null;
+        try { R = JSON.parse(sessionStorage.getItem('relleu-about') || 'null'); sessionStorage.removeItem('relleu-about'); } catch (e) {}
+        if (!R || Date.now() - R.t > 8000 || !R.signes) return;
+        if (R.llavor) NUCLI.sembra(R.llavor);
+        const DE404 = R.des === '404';
+        window.FORA = DE404 ? { ...R, xatu: null } : R;
+        if (window.MESURA) MESURA.escena({ fora: R.signes.length, xatu: R.xatu ? R.xatu.signes.length : 0, des: R.des });
+        const Q = new URLSearchParams(location.search), T = +Q.get('t') || 3000;
+        const W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, 2), kx = W / R.W, ky = H / R.H;
+        const cv = document.createElement('canvas'); cv.id = 'viatge'; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px'; document.body.appendChild(cv);
+        const ctx = cv.getContext('2d');
+        const LL = "'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace", stage = document.getElementById('stage'), { LLEI, PHI } = NUCLI;
+        document.body.classList.add('arribant', 'decop'); stage.classList.add('viu');
+        const suau = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+        const mitja = l => [l.reduce((s, c) => s + c.x, 0) / l.length, l.reduce((s, c) => s + c.y, 0) / l.length];
+        const A = Atles(DPR), glif = A.glif, pinta = (e, x, y, esc) => A.pinta(ctx, e, x, y, esc);
+        const col = R.signes.map(([x, y, ch, m, a, nx, ny], i) => ({ x: x * kx, y: y * ky, x0: x * kx, y0: y * ky, net: nx === undefined ? null : [nx * kx, ny * ky], ch, m, a, cel: null, gl: glif(ch, m), fa: i * LLEI.theta, t: 0, sx: 0, sy: 0 }));
+        function dibuixaFix() { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H); for (const g of col) { ctx.globalAlpha = g.a; pinta(g.gl, g.x, g.y, 1); } ctx.globalAlpha = 1;
+            if (XN) { ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = R.xatu.mida + 'px ' + LL; for (const c of XN) ctx.fillText(c.ch, c.x, c.y); } }
+        const XN = R.xatu ? R.xatu.signes.map(([x, y, ch]) => ({ x: x * kx, y: y * ky, ch })) : null;
+        let casa = null, t0 = 0, acabat = false, talla = false;
+        function llegeixCasa() {
+            const capes = ['bg', 'xatu', 'fg'].map(id => document.getElementById(id));
+            if (!capes[0].textContent.trim() || !window.VISTA || !document.fonts.check("16px 'Nissu Vayreda Signes', 'Nissu Vayreda Text'")) return null;
+            const r = stage.getBoundingClientRect(), files = capes.map(c => c.textContent.split('\n')), ROWS = files[0].length, COLS = Math.max(...files[0].map(l => l.length));
+            const cw = r.width / COLS, lh = r.height / ROWS, mida = parseFloat(getComputedStyle(capes[0]).fontSize);
+            const cel = [], xatu = [];
+            for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+                const ésX = (files[1][j] || '')[i] && files[1][j][i] !== ' ';
+                let ch = ' '; for (const f of files) { const c = (f[j] || '')[i]; if (c && c !== ' ') ch = c; }
+                if (ch !== ' ') (ésX ? xatu : cel).push({ ch, x: r.left + (i + 0.5) * cw, y: r.top + (j + 0.5) * lh, gl: glif(ch, mida), t: 0 });
+            }
+            const fin = { x: r.left + 12.5 * cw, y: r.top + lh, w: 9 * cw, h: 4 * lh };
+            fin.cx = fin.x + fin.w / 2; fin.cy = fin.y + fin.h / 2;
+            const CEL = 60, reixa = new Map(), clau = (x, y) => Math.floor(x / CEL) + ',' + Math.floor(y / CEL);
+            col.forEach(g => { const k = clau(g.x, g.y); (reixa.get(k) || reixa.set(k, []).get(k)).push(g); });
+            if (!DE404) for (const c of cel) {
+                let millor = null, dm = 1e18; const cx = Math.floor(c.x / CEL), cy = Math.floor(c.y / CEL);
+                for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const l = reixa.get((cx + a) + ',' + (cy + b)); if (!l) continue;
+                    for (const g of l) { if (g.cel) continue; const d = (g.x - c.x) ** 2 + (g.y - c.y) ** 2; if (d < dm) { dm = d; millor = g; } } }
+                if (millor) { millor.cel = c; c.font = millor; }
+            }
+            xatu.forEach(c => { c.gl = glif(c.ch, mida); });
+            const dMax = Math.max(1, ...cel.map(c => Math.hypot(c.x - fin.cx, c.y - fin.cy)));
+            cel.forEach(c => { c.qa = 0.2 + 0.5 * Math.hypot(c.x - fin.cx, c.y - fin.cy) / dMax; });
+            return { cel, xatu, mida, fin, XC: xatu.length ? mitja(xatu) : [fin.cx, fin.cy] };
+        }
+        function acaba() {
+            if (acabat) return; acabat = true;
+            const vidre = document.getElementById('vista'); vidre.style.transition = 'none'; setTimeout(() => { vidre.style.transition = ''; }, 80);
+            document.body.classList.remove('arribant', 'decop'); document.body.classList.add('arribat'); stage.classList.remove('viu');
+            cv.style.transition = 'opacity .45s ease'; cv.style.opacity = 0; setTimeout(() => cv.remove(), 490);
+        }
+        const S_FI = 1 / PHI;
+        const fX = R.foco ? R.foco[0] * kx : W / 2, fY = R.foco ? R.foco[1] * ky : H / 2;
+        function bucle(ara) {
+            if (!cv.parentNode) return;
+            if (!casa) { casa = llegeixCasa(); if (casa) t0 = ara; else dibuixaFix(); }
+            if (!casa) return requestAnimationFrame(bucle);
+            if (talla) { t0 = ara - T; talla = false; }
+            const k = Math.min(1, (ara - t0) / T), f = casa.fin, e = Math.pow(suau(k), 1 / PHI), D = Math.max(0.001, e);
+            const Z = 1 / S_FI - 1, ss = 1 / (D + Z * e + (1 - e)) , sh = 1 / D;
+            const eP = DE404 ? suau(k / 0.35) : e;
+            const pX = f.cx + (fX - f.cx) * eP, pY = f.cy + (fY - f.cy) * eP, aw = f.w / 2 * sh, ah = f.h / 2 * sh;
+            const seg = ara / 1000;
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+            const tanca = DE404 ? suau((k - 0.08) / 0.4) : 0;
+            for (const g of col) {
+                if (DE404 && g.net) { g.x = g.x0 + (g.net[0] - g.x0) * tanca; g.y = g.y0 + (g.net[1] - g.y0) * tanca; }
+                if (g.cel && g.cel.t) continue;
+                if (acabat && !g.t) continue;
+                let dx = (g.x - pX) * ss, dy = (g.y - pY) * ss;
+                const on = 1 + 0.03 * Math.sin(seg * 1.7 + g.fa), rx = dx * on, ry = dy * on;
+                const pz = (((g.fa * PHI) % 1) - 0.5) * 2;
+                let x = f.cx + rx + Math.sin(seg * 0.55) * pz * 10 * ss * k, y = f.cy + ry, esc = ss, al = g.a;
+                if (!g.cel && !g.t && (Math.abs(rx) > aw || Math.abs(ry) > ah) && !(DE404 && k < 0.35 && Math.hypot(g.x - fX, g.y - fY) < 130)) g.t = ara;
+                if (g.t) {
+                    const u = suau((ara - g.t) / (T * 0.16)); if (u >= 1) continue;
+                    x = f.cx + Math.max(-aw, Math.min(aw, rx)); y = f.cy + Math.max(-ah, Math.min(ah, ry)); al *= 1 - u; }
+                g.sx = x; g.sy = y; g.dx = dx; g.dy = dy; g.pz = pz; ctx.globalAlpha = al; pinta(g.gl, x, y, esc);
+            }
+            if (sh < 14) {
+                const gran = sh > 1.35; if (gran) { ctx.font = (casa.mida * sh).toFixed(1) + 'px ' + LL; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; }
+                for (const c of casa.cel) {
+                    const X = f.cx + (c.x - f.cx) * sh, Y = f.cy + (c.y - f.cy) * sh;
+                    if (X < -80 || X > W + 80 || Y < -80 || Y > H + 80) continue;
+                    if (k < c.qa) continue;
+                    if (!c.t) c.t = ara;
+                    const u = suau((ara - c.t) / (T * 0.2)), g = c.font;
+                    if (g && u < 1) { ctx.globalAlpha = g.a + (1 - g.a) * u; const x = g.sx + (X - g.sx) * u, y = g.sy + (Y - g.sy) * u; pinta(u < 0.5 ? g.gl : c.gl, x, y, u < 0.5 ? ss : Math.min(sh, 2.5)); continue; }
+                    ctx.globalAlpha = g ? 1 : u;
+                    if (gran) ctx.fillText(c.ch, X, Y); else pinta(c.gl, X, Y, sh);
+                }
+            }
+            ctx.globalAlpha = 1;
+            const FI = 0.93, seu = k >= FI;
+            if (!seu && XN && DE404) {
+                const S = R.xatu.salt, A = [S.cx * kx, S.cy * ky], u = Math.max(0, (k - 0.58) / (FI - 0.58)), e_ = suau(u), es0 = R.xatu.mida, m = es0 + (casa.mida - es0) * e_, q = m / es0, vola = u > 0, dx = casa.XC[0] - A[0], dy = casa.XC[1] - A[1];
+                const puja = Math.max(60, Math.abs(dy) * 0.4) * 4 * e_ * (1 - e_), cx = A[0] + dx * e_, cy = A[1] + dy * e_ - puja, art = !vola ? (k > 0.53 ? S.crouch : null) : u > 0.86 ? null : Math.floor(u * 6) % 2 ? S.jjUp : S.capbussa;
+                const dir = Math.atan2(dy - Math.max(60, Math.abs(dy) * 0.4) * 4 * (1 - 2 * e_), dx || 1) + Math.PI / 2, gir = vola ? (dir > Math.PI ? dir - 2 * Math.PI : dir) * suau(u * 4) * (1 - suau((u - 0.66) / 0.24)) : 0;
+                ctx.save(); ctx.translate(cx, cy + (vola ? 0 : 2 * Math.sin(seg * 2.6))); ctx.rotate(gir); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = m.toFixed(1) + 'px ' + LL;
+                for (const [x, y, ch] of art || R.xatu.signes.map(([x, y, ch]) => [x - S.cx, y - S.cy, ch])) ctx.fillText(ch, x * q, y * q); ctx.restore();
+            } else if (!seu && XN) {
+                ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                const A = mitja(XN), B = [casa.XC[0], A[1]], baixa = k >= 0.68;
+                const u = baixa ? suau((k - 0.68) / (FI - 0.68)) : suau((k - 0.04) / 0.5), P0 = baixa ? B : A, P1 = baixa ? casa.XC : B;
+                const es0 = R.xatu.mida * kx, m = es0 + (casa.mida - es0) * (baixa ? u : 0), q = m / es0, bot = baixa ? 0 : Math.abs(Math.sin(Math.PI * 5 * u)) * 4;
+                const cx = P0[0] + (P1[0] - P0[0]) * u, cy = P0[1] + (P1[1] - P0[1]) * u - bot;
+                ctx.font = m.toFixed(1) + 'px ' + LL; for (const c of XN) ctx.fillText(c.ch, cx + (c.x - A[0]) * q, cy + (c.y - A[1]) * q);
+            } else if (seu) for (const c of casa.xatu) pinta(c.gl, c.x, c.y, 1);
+            if (k >= 1 && !acabat) {
+                const dins = col.filter(g => !g.t && !g.cel).map(g => ({ dx: g.dx, dy: g.dy, pz: g.pz, fa: g.fa, ch: g.ch, m: g.m, al: g.a }));
+                if (!DE404 || dins.length > 12) VISTA.adopta(dins, 0, ara);
+                acaba();
+            }
+            requestAnimationFrame(bucle);
+        }
+        ['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { talla = true; }, { once: true, passive: true }));
+        requestAnimationFrame(bucle);
+    })();
+</script>
+    <div id="arribada" hidden></div>
+    <script>
+    (function () {
+        "use strict";
+        const { PHI, weyl, raig } = NUCLI;
+        function fib(i) {
+            const F = [1, 1, 2, 3, 5, 8, 13, 21];
+            return F[i % F.length];
+        }
+        const COLS = 55, ROWS = 8;
+        const ALT = 2, ROWS_T = ROWS + ALT, FIN_E = 12, FIN_D = 21;
+        const filaBuit = () => ' '.repeat(COLS);
+        const posa_ = (l, c, t) => l.slice(0, c) + t + l.slice(c + t.length);
+        const BLANCS = Array.from({ length: ALT }, filaBuit);
+        const MARC_DALT = BLANCS.map((l, i) => i === 0 ? posa_(l, FIN_E + 1, '_'.repeat(FIN_D - FIN_E - 1)) : posa_(posa_(l, FIN_E, '|'), FIN_D, '|'));
+        const HOME_COL = 23;
+        const DESK_SL = 18, DESK_SR = 25;
+        const DESK_CAP = 34;
+        const CUP_COL = 19;
+        const SEAT_L = 23, SEAT_R = 25;
+        const MON_L = 26, MON_R = 33;
+        const UNDER_L = 20, UNDER_R = 32;
+        const DOOR_BACK = 45, DOOR_FRONT = 53;
+        const DOOR_KNOB_COL = 51;
+        const EXIT_COL = 49;
+        const WINDOW_COL = 14;
+        const PLANT_COL = 35;
+        const SOFA_COL = 5;
+        const SOFA_SIT = 4;
+        const DOOR_COL = 47;
+        const STRIDE = [
+            { body: '[||]', legs: '_/\\_' },
+            { body: '/||]', legs: '_/ \\' },
+            { body: '[||]', legs: ' /\\'  },
+            { body: '[||\\', legs: '/ \\_' }
+        ];
+        const RUN = [
+            { body: '\\||]', legs: '_/ \\' },
+            { body: '/||]',  legs: '/  \\' }
+        ];
+        function blank() { return Array.from({ length: ROWS }, () => Array(COLS).fill(' ')); }
+        function put(g, r, c, ch) {
+            if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
+            g[r][c] = ch;
+        }
+        function skip(g, r, c, s) {
+            if (!s) return;
+            for (let i = 0; i < s.length; i++) if (s[i] !== ' ') put(g, r, Math.round(c) + i, s[i]);
+        }
+        function toText(g, dalt) { return (dalt || BLANCS).concat(g.map(row => row.join(''))).join('\n'); }
+        let frame = 0;
+        let phase = 'work';
+        let phaseFrame = 0;
+        let phaseLen = 20;
+        let sofaRoll = 0;
+        let roll = 0;
+        let hovering = false;
+        let gFrom = HOME_COL, gTo = HOME_COL;
+        let holdCol = HOME_COL;
+        let cup = 'desk';
+        let sofaAct = 'rest';
+        let hurry = false;
+        let leaf = null;
+        let leafRoll = 0;
+        var ESCALA = { fil: 0, alt: 0, mode: 'res', gest: 'mira', gid: 0, t: 0, pendent: null, n: 0, fets: [], b: '', dc: 0, cuc: 0, cap: 0, vol: '_' };
+        function postura() {
+            const E = ESCALA, p = (performance.now() - E.t) / 1000, g = E.mode === 'dalt' ? E.gest : '';
+            const tir = E.vol === '/' ? '_' : E.vol;
+            E.b = g === 'saluda' && p < 2.5 ? (frame % 2 ? '/' : '_') : g === 'agafa' ? (p < 0.35 ? '/' : p < 1.6 ? E.vol : p < 2.5 ? '/' : '') : g === 'assenyala' && p < 4 ? E.vol
+                : g === 'pica' ? (p < 0.3 ? '/' : p < 2.4 ? (frame % 2 ? '_' : '\\') : '') : g === 'treu' ? (p < 1.3 ? '/' : p < 1.9 ? tir : '') : '';
+            E.dc = (g === 'sacseja' || g === 'pessigolles') && p < 1.6 ? (frame % 2 ? -1 : 1) : g === 'gira' && p < 2.8 ? (p < 1.4 ? -1 : 1) : g === 'mira' ? E.cap : 0;
+            E.cuc = g === 'cucut' && p > 0.4 && p < 1.9 ? 1 : 0;
+        }
+        function beginPhase(p) {
+            phase = p; phaseFrame = 0;
+            const beat = Math.floor(frame / 6);
+            if (p === 'work') phaseLen = 14 + fib(beat % 6) * 3;
+            else if (p === 'drink') { phaseLen = 8; cup = 'hand'; }
+            else if (p === 'dry') { phaseLen = 11; cup = 'hand'; }
+            else if (p === 'clock') phaseLen = 7;
+            else if (p === 'write') phaseLen = 9;
+            else if (p === 'stuck') phaseLen = 12;
+            else if (p === 'doze') phaseLen = 18;
+            else if (p === 'wake') phaseLen = 3;
+            else if (p === 'stretch') phaseLen = 7;
+            else if (p === 'greet') phaseLen = 8;
+            else if (p === 'toPlant') { phaseLen = 14; if (cup === 'desk') cup = 'hand'; }
+            else if (p === 'atPlant') phaseLen = 16;
+            else if (p === 'fromPlant') phaseLen = 14;
+            else if (p === 'leaving') { phaseLen = 26; if (cup === 'desk' && raig(frame, 6) < 0.4) cup = 'hand'; }
+            else if (p === 'gone') phaseLen = 8 + Math.floor(raig(frame, 7) * 10);
+            else if (p === 'returning') { phaseLen = 26; if (cup === 'away' && raig(frame, 9) < 0.6) cup = 'hand'; }
+            else if (p === 'toWindow') phaseLen = 16;
+            else if (p === 'atWindow') phaseLen = 22;
+            else if (p === 'fromWindow') phaseLen = 16;
+            else if (p === 'toSofa') phaseLen = 20;
+            else if (p === 'onSofa') {
+                phaseLen = 34;
+                const s = weyl(sofaRoll++, 1);
+                sofaAct = s < 0.4 ? 'rest' : (s < 0.72 ? 'read' : 'sleep');
+            }
+            else if (p === 'fromSofa') phaseLen = 20;
+            else if (p === 'attentive') phaseLen = Infinity;
+            else if (p === 'goto') phaseLen = hurry
+                ? Math.max(4, Math.round(Math.abs(gTo - gFrom) * 0.22))
+                : Math.max(5, Math.round(Math.abs(gTo - gFrom) * 0.4));
+            else if (p === 'stand' || p === 'atDoor') phaseLen = Infinity;
+            if (CASES && CASES.on) faseNova(p);
+        }
+        beginPhase('work');
+        function advancePhase() {
+            phaseFrame++;
+            if (phaseFrame < phaseLen) return;
+            if (OBJC.pla) { segueix(); return; }
+            if (script) {
+                if (phase === 'goto') arriveChapter();
+                return;
+            }
+            if (phase === 'work') {
+                const u = weyl(roll++, 5);
+                if (u < 0.13 && cup === 'desk') beginPhase('drink');
+                else if (u < 0.19 && cup === 'desk') beginPhase('dry');
+                else if (u < 0.29) beginPhase('write');
+                else if (u < 0.39) beginPhase('stuck');
+                else if (u < 0.46) beginPhase('clock');
+                else if (u < 0.56) beginPhase('doze');
+                else if (u < 0.63) beginPhase('greet');
+                else if (u < 0.70 && cup === 'desk') beginPhase('toPlant');
+                else if (u < 0.78) beginPhase('toWindow');
+                else if (u < 0.87) beginPhase('leaving');
+                else beginPhase('toSofa');
+            } else if (phase === 'drink') {
+                cup = 'desk';
+                beginPhase('work');
+            } else if (phase === 'dry') {
+                cup = 'desk';
+                beginPhase('work');
+            } else if (phase === 'write') {
+                beginPhase('work');
+            } else if (phase === 'clock') {
+                beginPhase('work');
+            } else if (phase === 'stuck') {
+                if (raig(frame, 11) < 0.65) beginPhase('toWindow');
+                else beginPhase('work');
+            } else if (phase === 'doze') {
+                beginPhase('wake');
+            } else if (phase === 'wake') {
+                if (raig(frame, 10) < 0.6) beginPhase('stretch');
+                else beginPhase('work');
+            } else if (phase === 'stretch') {
+                beginPhase('work');
+            } else if (phase === 'greet') {
+                beginPhase('work');
+            } else if (phase === 'toPlant') {
+                beginPhase('atPlant');
+            } else if (phase === 'atPlant') {
+                beginPhase('fromPlant');
+            } else if (phase === 'fromPlant') {
+                if (cup === 'hand') cup = 'desk';
+                beginPhase('work');
+            } else if (phase === 'toWindow') {
+                beginPhase('atWindow');
+            } else if (phase === 'atWindow') {
+                beginPhase('fromWindow');
+            } else if (phase === 'fromWindow') {
+                beginPhase('work');
+            } else if (phase === 'toSofa') {
+                beginPhase('onSofa');
+            } else if (phase === 'onSofa') {
+                beginPhase('fromSofa');
+            } else if (phase === 'fromSofa') {
+                beginPhase('work');
+            } else if (phase === 'leaving') {
+                if (cup === 'hand') cup = 'away';
+                beginPhase('gone');
+            } else if (phase === 'gone') {
+                beginPhase('returning');
+            } else if (phase === 'returning') {
+                if (cup === 'hand') cup = 'desk';
+                beginPhase('work');
+            }
+        }
+        function walkCol() {
+            const t = phaseLen && isFinite(phaseLen) ? phaseFrame / phaseLen : 0;
+            if (phase === 'goto') return gFrom + t * (gTo - gFrom);
+            if (phase === 'stand') return holdCol;
+            if (phase === 'atDoor') return DOOR_COL;
+            if (phase === 'onSofa') return SOFA_COL;
+            if (phase === 'leaving') return HOME_COL + t * (EXIT_COL - HOME_COL);
+            if (phase === 'returning') return EXIT_COL - t * (EXIT_COL - HOME_COL);
+            if (phase === 'toWindow') return HOME_COL + t * (WINDOW_COL - HOME_COL);
+            if (phase === 'fromWindow') return WINDOW_COL + t * (HOME_COL - WINDOW_COL);
+            if (phase === 'atWindow') return WINDOW_COL;
+            if (phase === 'toPlant') return HOME_COL + t * (PLANT_COL - HOME_COL);
+            if (phase === 'fromPlant') return PLANT_COL + t * (HOME_COL - PLANT_COL);
+            if (phase === 'atPlant') return PLANT_COL;
+            if (phase === 'toSofa') return HOME_COL + t * (SOFA_COL - HOME_COL);
+            if (phase === 'fromSofa') return SOFA_COL + t * (HOME_COL - SOFA_COL);
+            return HOME_COL;
+        }
+        function sacsejant() { return performance.now() - tEstira < 700 || performance.now() - tSalt < 900; }
+        function desconcertat() { const d = performance.now() - tEstira; return d >= 700 && d < 2300; }
+        function exagera(g) {
+            const salta = performance.now() - tSalt < 900;
+            if (!sacsejant() && !desconcertat()) return g;
+            const h = g.findIndex(fila => fila.join('').includes('=='));
+            if (h < 0) return g;
+            const fila = g[h + 1], ull = fila ? fila.indexOf('(') : -1;
+            if (ull >= 0) { const u = sacsejant() ? (frame % 2 ? '@@' : 'OO') : (frame % 4 < 2 ? '<<' : '>>'); fila[ull + 1] = u[0]; if (fila[ull + 2] !== ')') fila[ull + 2] = u[1]; }
+            if (!sacsejant()) return g;
+            const tors = g[h + 2];
+            if (tors) {
+                const fets = tors.map((ch, c) => ch !== ' ' ? c : -1).filter(c => c >= 0);
+                if (fets.length > 1) { tors[fets[0]] = '\\'; tors[fets[fets.length - 1]] = '/'; }
+            }
+            const puja = salta ? 2 + frame % 2 : 1 + frame % 2, nou = Math.max(0, h - puja);
+            if (nou !== h) { g[nou] = g[h].slice(); g[h] = Array(COLS).fill(' '); }
+            const dy = salta || frame % 2 ? -1 : 0, dx = salta ? 0 : (frame % 2 ? 1 : -1);
+            const b = blank();
+            for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (g[r][c] !== ' ') {
+                const r2 = r + dy, c2 = c + dx;
+                if (r2 >= 0 && r2 < ROWS && c2 >= 0 && c2 < COLS) b[r2][c2] = g[r][c];
+            }
+            return b;
+        }
+        function eyes4() {
+            if (sacsejant()) return frame % 2 ? '(@@)' : '(OO)';
+            if (desconcertat()) return frame % 4 < 2 ? '(<<)' : '(>>)';
+            if (phase === 'atWindow') return '(^^)';
+            if (phase === 'drink' || phase === 'doze') return '(--)';
+            if (phase === 'wake' || phase === 'stretch') return '(OO)';
+            if (phase === 'attentive') return '(··)';
+            return raig(frame, 3) < 0.08 ? '(-·)' : '(··)';
+        }
+        function eyes3() {
+            if (sacsejant()) return frame % 2 ? '(@@' : '(OO';
+            if (desconcertat()) return frame % 4 < 2 ? '(<<' : '(>>';
+            if (phase === 'drink' || phase === 'doze') return '(--';
+            if (phase === 'wake' || phase === 'stretch') return '(OO';
+            if (phase === 'stuck') return '(··';
+            if (phase === 'clock') return "(''";
+            if (phase === 'dry') return phaseFrame < 4 ? '(··' : (phaseFrame < 8 ? '(OO' : '(--');
+            if (phase === 'attentive') return '(··';
+            return raig(frame, 3) < 0.08 ? '(-·' : '(··';
+        }
+        function walking() {
+            return phase === 'goto' ||
+                   phase === 'leaving' || phase === 'returning' ||
+                   phase === 'toWindow' || phase === 'fromWindow' ||
+                   phase === 'toPlant' || phase === 'fromPlant' ||
+                   phase === 'toSofa' || phase === 'fromSofa';
+        }
+        function standing() {
+            return walking() || phase === 'atWindow' || phase === 'atPlant' ||
+                   phase === 'atDoor' || phase === 'stand';
+        }
+        function atDesk() { return !standing() && phase !== 'onSofa' && phase !== 'gone'; }
+        function renderWalls(g, footCol, doorOpen, plantHappy) {
+            skip(g, 7, 0, '_|__________|______|             |______[_]__|_______|_');
+            if (footCol !== null)
+                for (let c = footCol - 1; c <= footCol + 4; c++)
+                    if (c >= 0 && c < COLS) g[7][c] = ' ';
+            if (doorOpen)
+                for (let c = DOOR_BACK + 1; c <= DOOR_FRONT - 1; c++) g[7][c] = ' ';
+            for (let r = 0; r <= 1; r++) { put(g, r, FIN_E, '|'); put(g, r, FIN_D, '|'); }
+            skip(g, 2, FIN_E, '|' + '_'.repeat(FIN_D - FIN_E - 1) + '|');
+            skip(g, 4, 4, '______');
+            skip(g, 5, 2, '_|');
+            skip(g, 5, 10, '|_');
+            skip(g, 6, 1, '|x|______|x|');
+            skip(g, 2, 31, ',-.');
+            skip(g, 3, 31, '(' + ['|', '/', '-', '\\'][Math.floor(frame / 3) % 4] + ')');
+            skip(g, 4, 39, plantHappy ? '+o+' : '+ +');
+            skip(g, 5, 40, '\\|+');
+            put(g, 6, 41, '|');
+            if (leaf) put(g, leaf.r, leaf.c, leaf.r >= 7 ? ',' : (leaf.r % 2 ? '\\' : '/'));
+            skip(g, 2, DOOR_BACK + 1, '_______');
+            for (let r = 3; r <= 7; r++) { put(g, r, DOOR_BACK, '|'); put(g, r, DOOR_FRONT, '|'); }
+            if (doorOpen) {
+                for (let r = 3; r <= 7; r++) put(g, r, DOOR_BACK + 1, '|');
+            } else {
+                put(g, 5, DOOR_KNOB_COL, 'o');
+            }
+        }
+        function renderDesk(g, seatGap) {
+            for (let c = DESK_SL; c <= DESK_SR; c++) {
+                if (seatGap && c >= SEAT_L && c <= SEAT_R) continue;
+                put(g, 6, c, '_');
+            }
+            put(g, 6, DESK_CAP, '_');
+            if (cup === 'desk') {
+                skip(g, 6, CUP_COL, 'c[]');
+                const steam = raig(frame, 1) > 0.2 ? '∫' : ' ';
+                skip(g, 5, CUP_COL + 2, steam);
+            }
+        }
+        function renderMonitor(g) {
+            skip(g, 4, MON_L + 1, '______');
+            put(g, 5, MON_L, '|'); put(g, 5, MON_R, '|');
+            skip(g, 6, MON_L, '|__||__|');
+        }
+        function occluded(r, c, w) {
+            if (r >= 4 && r <= 6 && c >= MON_L && c <= MON_R) return true;
+            if (w && (r === 6 || r === 7) && c >= DESK_SL && c <= MON_R) return true;
+            return false;
+        }
+        function torsoSeated() {
+            if (sacsejant()) return '\\||';
+            if (phase === 'stuck') return '\\||';
+            if (phase === 'drink') return 'c||';
+            if (phase === 'dry') {
+                if (phaseFrame < 4) return 'c||';
+                if (phaseFrame < 8) return 'n||';
+                return '[||';
+            }
+            if (phase === 'write') return '[≡≡';
+            if (phase === 'work') return (frame % 4 < 2 ? '[' : '\\') + '||';
+            return '[||';
+        }
+        function renderXatu(g, col) {
+            if (phase === 'gone') return;
+            const c = Math.round(col);
+            if (standing()) {
+                if (phase === 'atWindow' && (ESCALA.alt > 0 || ESCALA.fil > 0)) {
+                    const E = ESCALA, h = E.alt, ara = performance.now(), p = (ara - E.t) / 1000;
+                    for (let i = 0; i < E.fil; i++) skip(g, 7 - i, WINDOW_COL, '|--|');
+                    if (!h) { skip(g, 4, c, '_==_'); skip(g, 5, c, E.fil < 5 ? '(..)' : '(^^)'); skip(g, 6, c, E.fil < 5 ? '[||' : '[||]'); if (E.fil < 5) put(g, 6, c + 3, frame % 2 ? '/' : '-'); skip(g, 7, c, '_/\\_'); return; }
+                    const dalt = h === 4 && E.mode === 'dalt', dc = dalt ? E.dc : 0, r0 = 4 - h + (dalt ? E.cuc : 0), puja = !dalt && (E.mode === 'puja' || E.mode === 'baixa');
+                    skip(g, r0, c + dc, '_==_'); skip(g, r0 + 1, c + dc, '(  )');
+                    const br = dalt ? E.b : '';
+                    skip(g, r0 + 2, c, puja ? (h % 2 ? '\\||]' : '[||/') : br ? '[||' : '[||]'); skip(g, r0 + 3, c, puja ? (h % 2 ? ' /| ' : ' |\\ ') : ' /\\ ');
+                    if (br === '\\') put(g, r0 + 2, c + 4, br); else if (br) put(g, r0 + 1, c + 4, br);
+                    return;
+                }
+                if (phase === 'atWindow') {
+                    skip(g, 4, c, '_==_');
+                    skip(g, 5, c, '(^^)');
+                    skip(g, 6, c, '[||]');
+                    skip(g, 7, c, '_/\\_');
+                    return;
+                }
+                if (phase === 'atPlant') {
+                    skip(g, 4, c, '_==_');
+                    skip(g, 5, c, '(··)');
+                    skip(g, 6, c, '[||c');
+                    skip(g, 7, c, '_/\\_');
+                    put(g, 6, c + 4, raig(frame, 8) < 0.5 ? '`' : ' ');
+                    return;
+                }
+                if (phase === 'atDoor') {
+                    skip(g, 4, c, '_==_');
+                    skip(g, 5, c, '(··)');
+                    skip(g, 6, c, '\\||/');
+                    skip(g, 7, c, '_/\\_');
+                    return;
+                }
+                if (phase === 'stand') {
+                    skip(g, 4, c, '_==_');
+                    skip(g, 5, c, eyes4());
+                    skip(g, 6, c, '[||]');
+                    skip(g, 7, c, '_/\\_');
+                    return;
+                }
+                const reaching = phase === 'leaving' && col >= DOOR_BACK - 2 && col <= DOOR_BACK + 1;
+                if (reaching) {
+                    skip(g, 4, c, '_==_');
+                    skip(g, 5, c, '(··)/');
+                    skip(g, 6, c, '/||');
+                    skip(g, 7, c, '_/\\_');
+                    return;
+                }
+                const corre = hurry && phase === 'goto';
+                const s = corre ? RUN[frame % RUN.length] : STRIDE[frame % STRIDE.length];
+                if (corre) {
+                    put(g, 5, c + 5, frame % 2 ? '-' : ' ');
+                    put(g, 6, c + 5, frame % 2 ? ' ' : '-');
+                    skip(g, 4, c, '_==_');
+                    skip(g, 5, c, '(OO)');
+                    skip(g, 6, c, s.body);
+                    skip(g, 7, c, s.legs);
+                    return;
+                }
+                const carryCup = cup === 'hand' && (
+                    (phase === 'leaving' && col < DOOR_BACK - 2) ||
+                    phase === 'toPlant' || phase === 'fromPlant'
+                );
+                skip(g, 4, c, '_==_');
+                skip(g, 5, c, eyes4());
+                skip(g, 6, c, carryCup ? '[||c[]' : s.body);
+                skip(g, 7, c, s.legs);
+                return;
+            }
+            if (phase === 'onSofa') {
+                const cc = SOFA_SIT;
+                skip(g, 4, cc + 1, '_==_');
+                skip(g, 5, cc + 1, sofaAct === 'sleep' ? '(--)' : '(··)');
+                skip(g, 6, cc + 1, sofaAct === 'read' ? '[\\/]' : '/||\\');
+                put(g, 7, cc + 1, '|'); put(g, 7, cc + 4, '|');
+                return;
+            }
+            if (phase === 'stretch') {
+                skip(g, 3, c, '\\ /');
+                skip(g, 4, c, '_==');
+                skip(g, 5, c, eyes3());
+                skip(g, 6, c, '[||');
+                return;
+            }
+            const greet = phase === 'greet' || hovering;
+            skip(g, 4, c, '_==');
+            skip(g, 5, c, greet ? '(^^' : eyes3());
+            skip(g, 6, c, greet ? (frame % 2 ? '[|/' : '[|\\') : torsoSeated());
+        }
+        const bgEl = document.getElementById('bg');
+        const hiEl = document.getElementById('hi');
+        const xatuEl = document.getElementById('xatu');
+        const fgEl = document.getElementById('fg');
+        const roomEl = document.getElementById('room');
+        const stageEl = document.getElementById('stage');
+        const hotsEl = document.getElementById('hotspots');
+        const legendEl = document.getElementById('legend');
+        const voiceEl = document.getElementById('voice');
+        const sayEl = document.getElementById('say');
+        const goingEl = document.getElementById('going');
+        const askInput = document.getElementById('askInput');
+        const histToggle = document.getElementById('histToggle');
+        const historyEl = document.getElementById('history');
+        let hotZones = null;
+        let xatuZones = null;
+        let sayOn = false;
+        var tEstira = -1e9;
+        let script = null;
+        function over(dst, src) {
+            for (let r = 0; r < ROWS; r++)
+                for (let c = 0; c < COLS; c++)
+                    if (src[r][c] !== ' ') dst[r][c] = src[r][c];
+        }
+        var OBJC = { m: null, n: 0, ol: 0, po: 0, gi: 0, ru: 0, podes: [], dir: 1, pla: null, col: HOME_COL, pose: null, duu: null, tanca: true,
+                     cuida: false, alt2: 0, tReg: 0, nc: 0, podat: -99, tOl: -99, tRu: -99, mir: false, dalt: null };
+        const PL = PLANT_COL, DUU = { tassa: 'c' };
+        const BASE = [[4, 39, '+'], [4, 41, '|'], [5, 40, '\\'], [5, 41, '|'], [5, 42, '+'], [6, 41, '|']];
+        const CAMI = (() => {
+            const LL = (NUCLI.LLAVOR || 1) % 9973;
+            const C = [[3, 41, ')'], [3, 40, '_'], [2, 41, '('], [3, 39, 'o'], [2, 42, 'f'], [1, 41, ')'], [0, 41, '|'], [-1, 41, '('], [-2, 41, 'o']];
+            const tabú = (r, c) => r < -2 || r > 3 || c < 23 || c > 54 || (r >= 2 && c >= 45 && c <= 53) || (r >= 2 && c >= 30 && c <= 34) || (r >= 2 && c >= 38 && c <= 43);
+            const braç = (c0, d, cf, k0) => {
+                const B = [], ocupat = new Set(), f1 = raig(k0, 1) * 6.283, f2 = raig(k0, 2) * 6.283; let r = 0, ant = 0;
+                const ona = c => Math.max(-1, Math.min(1, Math.round(0.95 * Math.sin(c * 0.29 + f1) + 0.55 * Math.sin(c * 0.71 + f2))));
+                const posa = (q) => { const k = q[0] + ',' + q[1]; if (tabú(q[0], q[1]) || ocupat.has(k)) return false; ocupat.add(k); B.push(q); return true; };
+                for (let i = 0, c = c0; c !== cf + d; i++, c += d) {
+                    const vol = ona(c), pot = i > 1 && ant !== 2;
+                    if (pot && vol < r && r > -1) { posa([r, c, d > 0 ? '/' : '\\']); r--; ant = 1; continue; }
+                    if (pot && vol > r && r < 1 && !tabú(r + 1, c)) { posa([r + 1, c, d > 0 ? '\\' : '/']); r++; ant = 1; continue; }
+                    posa([r, c, '_']); ant = ant ? 2 : 0;
+                    if (ant === 2) { ant = 0; continue; }
+                    const h = k0 + i * i * 3 + LL; if (i > 0 && raig(h, 73) < 0.6) { const n = raig(h, 79) < 0.5 ? 1 : 2 + Math.floor(raig(h, 83) * 2);
+                        for (let q = 1; q <= n; q++) { if (!posa([r + q, c, n === 1 ? (d > 0 ? ')' : '(') : q % 2 ? ')' : '(', 'p'])) break; if (q === n && n > 1) posa([r + n + 1, c, 'o', 'p']); } }
+                }
+                return B;
+            };
+            const dre = braç(42, 1, 54, 100), esq = braç(40, -1, 24, 300);
+            for (let i = 0; i < Math.max(dre.length, esq.length); i++) { if (esq[i]) C.push(esq[i]); if (dre[i]) C.push(dre[i]); }
+            return C; })();
+        const ALT_FIN = 0, ALT_MAX = CAMI.length, MIRALL = { '/': '\\', '\\': '/', '(': ')', ')': '(' };
+        function dibuixaPlanta(pp) {
+            const O = OBJC, ara = frame, feliç = phase === 'stand' && O.pose === 'tassa', obertes = feliç || ara - O.tOl < 30 || (phase === 'stand' && O.pose === 'olora');
+            const m = (r, c, ch) => O.mir && r >= 3 && c >= 37 && c <= 45 ? pp(r, 82 - c, MIRALL[ch] || ch) : pp(r, c, ch);
+            for (const [r, c, ch] of BASE) m(r, c, ch);
+            if (feliç) m(4, 40, 'o');
+            for (let i = 0; i < Math.min(O.alt2, CAMI.length); i++) { const [r, c, ch, p] = CAMI[i];
+                if (ch === 'f') { if (ara - O.podat >= 40) m(r, c, '/'); continue; }
+                const g = p && (ch === '(' || ch === ')') ? ((Math.floor((ara + c * 3) / 5) % 2) ? '(' : ')') : ch;
+                m(r, c, g === 'o' ? (obertes ? '*' : 'o') : g); }
+            if (O.m && O.alt2 < CAMI.length && CAMI[O.alt2][2] !== 'f') { const [r, c] = CAMI[O.alt2]; m(r, c, '·'); }
+            if (phase === 'stand' && O.pose === 'ruixa') for (const [r, c] of [[2, 40], [3, 38], [1, 42], [2, 44], [4, 38], [0, 40]]) if (raig(frame * 7 + r * 3 + c, 5) < 0.55) pp(r, O.mir ? 82 - c : c, raig(frame + c, 6) < 0.5 ? '·' : ':');
+        }
+        function plantaObj(g, xa) {
+            const O = OBJC; O.dalt = null;
+            if (!O.m && !O.cuida && !O.alt2 && !O.mir) return;
+            const pp = (r, c, ch) => { if (c < 0 || c >= COLS) return;
+                if (r < 0) { const i = ALT + r; if (i < 0) return; if (!O.dalt) O.dalt = MARC_DALT.slice(); const l = O.dalt[i]; O.dalt[i] = l.slice(0, c) + ch + l.slice(c + 1); return; }
+                if (r < ROWS && xa[r][c] === ' ') g[r][c] = ch; };
+            for (const [r, c] of [...BASE, [4, 40], [5, 42]]) if ('+o\\|'.includes(g[r][c])) g[r][c] = ' ';
+            dibuixaPlanta(pp);
+        }
+        function xatuObj(xa, col, walls) {
+            const O = OBJC; if (!O.pla && !O.duu) return;
+            const c = Math.round(col), posa = (r, c0, s) => { for (let i = 0; i < s.length; i++) { const cc = c0 + i; if (s[i] === ' ' || r < 0 || r >= ROWS || cc < 0 || cc >= COLS) continue; xa[r][cc] = s[i]; walls[r][cc] = ' '; } };
+            const buida = (r, c0, c1) => { for (let x = c0; x <= c1; x++) if (x >= 0 && x < COLS) xa[r][x] = ' '; };
+            const mà = cup === 'hand' ? 'c' : ']';
+            if (phase === 'goto') {
+                const d = O.duu || (cup === 'hand' ? 'tassa' : null);
+                if (d) { buida(6, c, c + 3); posa(6, c, '[||' + DUU[d]); }
+            } else if (phase === 'stand' && O.pose) {
+                const p = O.pose, gota = raig(frame, 8) < 0.5;
+                buida(6, c, c + 3);
+                if (p === 'tassa') { posa(6, c, '[||c'); if (gota) posa(6, c + 4, '`'); }
+                else if (p === 'mira') { posa(5, c, '(^^)'); posa(6, c, '[||' + mà); }
+                else if (p === 'olora') { for (let r = 4; r <= 5; r++) buida(r, c, c + 3); posa(4, c + 1, '_==_'); posa(5, c + 1, '(--)'); posa(6, c, '[||' + mà); if (frame % 3) posa(frame % 2 ? 2 : 1, c + 2, '~'); }
+                else if (p === 'talla') { posa(6, c, '[||'); posa(5, c + 4, frame % 2 ? '<' : '-'); }
+                else if (p === 'deixa') posa(6, c, '[||\\');
+                else if (p === 'gira') { posa(6, c, frame % 2 ? '[||_' : '[||-'); posa(5, c, '(··)'); }
+                else if (p === 'ruixa') { posa(6, c, '[||/'); posa(5, c + 4, 'i'); }
+                else posa(6, c, '[||' + mà);
+            }
+        }
+        const va = (a, x) => Object.assign({ va: a }, x || {}), queda = (n, pose) => ({ queda: n, pose }), fes = f => ({ fes: f });
+        function segueix(interromp) {
+            const O = OBJC;
+            O.col = phase === 'gone' ? EXIT_COL : interromp || phase !== 'goto' ? (phase === 'stand' ? holdCol : Math.round(walkCol())) : gTo;
+            for (;;) {
+                const s = O.pla && O.pla.shift();
+                if (!s) { O.pla = null; O.pose = null; O.tanca = true; beginPhase('work'); return; }
+                if (s.fes) { s.fes(O); continue; }
+                if (s.cicle) { O.pla.push(...cicle(), { cicle: true }); continue; }
+                O.pose = s.pose || null; O.tanca = !s.porta;
+                if (s.va !== undefined) { if (Math.abs(O.col - s.va) < 0.5) continue; gFrom = O.col; gTo = s.va; beginPhase('goto'); return; }
+                if (s.queda !== undefined) { holdCol = O.col; beginPhase('stand'); phaseLen = s.queda; return; }
+                if (s.fora !== undefined) { beginPhase('gone'); phaseLen = s.fora; return; }
+                if (s.fase) { beginPhase(s.fase); phaseLen = s.n; return; }
+            }
+        }
+        const agafaTassa = () => cup === 'hand' ? [] : [va(HOME_COL), fes(() => { cup = 'hand'; })], deixaTassa = () => [va(HOME_COL), fes(() => { cup = 'desk'; })];
+        function inici() { return [fes(O => { O.cuida = true; }), { cicle: true }]; }
+        function cicle() {
+            const O = OBJC, set = O.alt2 < 8 || frame - O.tReg > 70;
+            if (set) return [...agafaTassa(), va(PL), queda(14 + Math.floor(raig(O.nc++, 88) * 8), 'tassa'), fes(O => { O.tReg = frame; })];
+            if (!O.ronda || !O.ronda.length) { const r = ['olora', 'poda', 'gira', 'ruixa', 'mira', 'feina', 'sofa'], k = O.nc++;
+                O.ronda = r.map((c, i) => [raig(k * 13 + i + NUCLI.LLAVOR % 997, 89), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
+            const u = raig(O.nc++ * 7 + NUCLI.LLAVOR % 997, 89), c = O.ronda.shift();
+            const tassa = cup === 'hand' ? deixaTassa() : [];
+            if (c === 'olora') return [va(CASES.on && CASES.n > 1 ? PL : PL - 1), queda(3, 'olora'), fes(O => { O.ol++; O.tOl = frame; }), queda(6, 'olora'), queda(3, 'mira')];
+            if (c === 'poda') return [va(PL), queda(4, 'talla'), fes(O => { O.po++; O.podes = [...O.podes, O.n].slice(-12); O.podat = frame; if (!leaf) leaf = { c: O.mir ? 42 : 40, r: 3, quiet: 0 }; }), queda(2, 'talla'), queda(3, 'mira')];
+            if (c === 'gira') return [va(PL), queda(5, 'gira'), fes(O => { O.gi++; O.mir = !O.mir; }), queda(4, 'mira')];
+            if (c === 'ruixa') return [va(PL), fes(O => { O.ru++; O.tRu = frame; }), queda(9, 'ruixa'), queda(2, 'mira')];
+            if (c === 'mira') return [va(CASES.on && CASES.n > 1 ? PL : PL - 1), queda(10 + Math.floor(u * 10), 'mira')];
+            if (c === 'feina') return [...deixaTassa(), { fase: 'work', n: 24 + Math.floor(u * 18) }];
+            return [...tassa, va(SOFA_COL), { fase: 'onSofa', n: 26 }];
+        }
+        function tornada() { return [...(cup === 'hand' ? deixaTassa() : []), va(HOME_COL)]; }
+        function salta() { const O = OBJC; O.pla = null; O.duu = null; O.pose = null; O.tanca = true; if (cup === 'hand' && phase !== 'drink' && phase !== 'dry') cup = 'desk'; }
+        function compose() {
+            const col = walkCol();
+            const w = walking();
+            const up = standing();
+            const visible = phase !== 'gone';
+            const footCol = (visible && up) ? Math.round(col) : null;
+            const seatGap = visible && atDesk();
+            const doorOpen = phase === 'gone' || phase === 'atDoor' ||
+                             (w && col >= DOOR_BACK - 2 && !OBJC.tanca);
+            const walls = blank(), desk = blank(), mon = blank(), xa = blank();
+            renderWalls(walls, footCol, doorOpen, phase === 'atPlant');
+            if (ESCALA.fil && phase !== 'atWindow') for (let i = 0; i < ESCALA.fil; i++) skip(walls, 7 - i, WINDOW_COL, '|--|');
+            renderDesk(desk, seatGap);
+            renderMonitor(mon);
+            if (visible) { renderXatu(xa, col); const xe = exagera(xa); for (let r = 0; r < ROWS; r++) xa[r] = xe[r]; }
+            if (visible) xatuObj(xa, col, walls);
+            if (visible && up) {
+                const cc = Math.round(col);
+                for (let r = phase === 'atWindow' ? Math.max(0, 4 - ESCALA.alt) : 4; r <= 7; r++)
+                    for (let x = cc; x <= cc + 4; x++)
+                        if (x >= 0 && x < COLS) walls[r][x] = ' ';
+            }
+            plantaObj(walls, xa);
+            if (visible && phase === 'onSofa') {
+                for (let r = 0; r < ROWS; r++)
+                    for (let c = 0; c < COLS; c++)
+                        if (xa[r][c] !== ' ') walls[r][c] = ' ';
+            }
+            const bg = blank();
+            over(bg, walls);
+            if (!w) over(bg, desk);
+            const xg = blank();
+            for (let r = 0; r < ROWS; r++)
+                for (let c = 0; c < COLS; c++)
+                    if (xa[r][c] !== ' ' && !occluded(r, c, w)) xg[r][c] = xa[r][c];
+            const fg = blank();
+            if (w) over(fg, desk);
+            over(fg, mon);
+            if (phase === 'stuck') {
+                const e = Math.floor(frame / 2) % 4;
+                if (e !== 3) put(fg, e === 1 ? 2 : 3, HOME_COL + 4, '?');
+            }
+            if (visible) {
+                const cc = Math.round(col), ara = performance.now();
+                const crit = (txt, c0) => { for (let i = 0; i < txt.length; i++) put(fg, 2, c0 + i, txt[i]); };
+                if (ara - tSalt < 900) crit(frame % 2 ? '!!!' : ' !!', cc + 5);
+                else if (ara - tEstira < 700) crit(frame % 2 ? '!' : ' ', cc + 5);
+                else if (desconcertat()) crit(frame % 4 < 2 ? '???' : ' ??', cc + 5);
+            }
+            if (phase === 'atWindow' && ESCALA.mode === 'dalt' && ESCALA.gest === 'son' && performance.now() - ESCALA.t > 1200) { const e = frame % 3; put(fg, 0, WINDOW_COL + 5, e === 0 ? 'Z' : 'z'); }
+            if (phase === 'doze') {
+                const cc = HOME_COL, e = frame % 3;
+                put(fg, 4, cc + 4, e === 0 ? 'Z' : 'z');
+                put(fg, 3, cc + 5, e === 1 ? 'Z' : 'z');
+                put(fg, 2, cc + 6, e === 2 ? 'Z' : 'z');
+            }
+            if (phase === 'onSofa' && sofaAct === 'sleep') {
+                const cc = SOFA_SIT, e = frame % 3;
+                put(fg, 3, cc + 6, e === 0 ? 'Z' : 'z');
+                put(fg, 2, cc + 7, e === 1 ? 'Z' : 'z');
+                put(fg, 1, cc + 8, e === 2 ? 'Z' : 'z');
+            }
+            bgEl.textContent = toText(bg, OBJC.dalt || MARC_DALT);
+            xatuEl.textContent = toText(xg);
+            fgEl.textContent = toText(fg);
+            if (hotZones) {
+                const deco = blank();
+                over(deco, bg);
+                if (w) over(deco, desk);
+                over(deco, mon);
+                const h = blank();
+                hotZones.forEach(([r0, c0, r1, c1]) => {
+                    for (let r = r0; r <= r1; r++)
+                        for (let c = c0; c <= c1; c++)
+                            if (r >= 0 && r < ROWS && c >= 0 && c < COLS) h[r][c] = deco[r][c];
+                });
+                hiEl.textContent = toText(h, hotZones.some(z => z[0] < 0) ? MARC_DALT : null);
+            }
+            if (visible) {
+                const cc = Math.round(col);
+                if (phase === 'onSofa') {
+                    const a = SOFA_SIT + 2, b = a + 1, c = a + 2, d = a + 3;
+                    xatuZones = boxes(cells(`e${a} e${b} e${c} e${d}
+                                             f${a} f${b} f${c} f${d}
+                                             g${a} g${b} g${c} g${d}
+                                             h${a}             h${d}`));
+                }
+                else if (up) xatuZones = [[4, cc, 7, cc + 3]];
+                else xatuZones = [[4, cc, 6, cc + 2]];
+            } else {
+                xatuZones = null;
+            }
+            layoutXatuHot();
+        }
+        function advanceLeaf() {
+            if (!leaf) {
+                if (weyl(leafRoll++, 4) < (performance.now() - tEstira < 1000 ? 1 / NUCLI.PHI ** 4 : 0.012))
+                    leaf = { c: 39 + Math.floor(weyl(leafRoll, 6) * 3), r: 4, quiet: 0 };
+                return;
+            }
+            if (leaf.r < 7) {
+                if (frame % 2 === 0) { leaf.r++; if (leaf.r >= 5) leaf.c--; }
+                return;
+            }
+            if (++leaf.quiet > 14) leaf = null;
+        }
+        function tick() {
+            if (CASES.on && !CASES.amo) { desaPeces(); return; }
+            frame++;
+            if (Math.abs(stageEl.getBoundingClientRect().width - lastStageW) > 0.5) measure();
+            advancePhase();
+            advanceLeaf();
+            compose();
+            desaPeces();
+            if (CASES.on) diuCasa();
+        }
+        function cells(spec) {
+            const out = [];
+            spec.trim().split(/[\s,]+/).forEach(t => {
+                if (!t) return;
+                const r = t.charCodeAt(0) - 97;
+                const c = parseInt(t.slice(1), 10) - 1;
+                if (r >= 0 && r < ROWS && c >= 0 && c < COLS) out.push([r, c]);
+            });
+            return out;
+        }
+        function boxes(cs) {
+            const byRow = new Map();
+            cs.forEach(([r, c]) => {
+                if (!byRow.has(r)) byRow.set(r, []);
+                byRow.get(r).push(c);
+            });
+            const out = [];
+            [...byRow.keys()].sort((a, b) => a - b).forEach(r => {
+                const cols = byRow.get(r).sort((a, b) => a - b);
+                let ini = cols[0], prev = cols[0];
+                for (let i = 1; i <= cols.length; i++) {
+                    if (cols[i] === prev + 1) { prev = cols[i]; continue; }
+                    out.push([r, ini, r, prev]);
+                    ini = prev = cols[i];
+                }
+            });
+            return out;
+        }
+        const CHAPTERS = [
+            {
+                id: 'finestra', nom: 'la finestra',
+                mots: ['finestra', 'mirar', 'fora', 'carrer', 'referencia', 'referent', 'idea', 'inspiracio', 'encalla', 'ullada'],
+                rect: [-ALT, FIN_E, 2, FIN_D], col: WINDOW_COL, at: 'atWindow',
+                text: [
+                    "Aquí és on mira quan s'encalla. Diu que",
+                    "les idees no li surten de dins del cap:",
+                    "són al carrer, als llibres vells i als",
+                    "rètols mal fets. Ell les recull i les ordena."
+                ]
+            },
+            {
+                id: 'escriptori', nom: "l'escriptori",
+                mots: ['escriptori', 'taula', 'feina', 'treball', 'treballa', 'disseny', 'dissenya', 'identitat', 'editorial', 'digital', 'tipografia', 'lletra', 'client', 'encarrec', 'servei'],
+                zona: cells(`h20 h34
+                             g19 g20 g21 g22 g23 g24 g25 g26 g27 g28 g29 g30 g31 g32 g33 g34 g35
+                             f27 f34
+                             e28 e29 e30 e31 e32 e33`),
+                col: HOME_COL, at: 'work',
+                text: [
+                    "Aquí hi fa la feina: identitat, editorial",
+                    "i peces digitals. Sempre comença per la",
+                    "lletra — manté que si la tipografia no",
+                    "aguanta, no aguanta res del que hi posis."
+                ]
+            },
+            {
+                id: 'sofa', nom: 'el sofà',
+                mots: ['sofa', 'llegir', 'llegeix', 'llibre', 'lectura', 'papers', 'pa-pe', 'arxiu', 'collectiu', 'revista', 'projecte propi', 'descansa'],
+                zona: cells(`h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13
+                             g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13
+                             f3 f4 f11 f12
+                             e5 e6 e7 e8 e9 e10`),
+                col: SOFA_COL, at: 'onSofa', sofaAct: 'read',
+                text: [
+                    "Aquí llegeix. I d'aquí li va sortir",
+                    "PA-PE+(s): un arxiu on aplega dissenyadors",
+                    "d'arreu al voltant d'un tema cada mes.",
+                    "No li paga ningú. Per això existeix."
+                ]
+            },
+            {
+                id: 'planta', nom: 'la planta',
+                mots: ['planta', 'regar', 'rega', 'temps', 'lent', 'lenta', 'proces', 'pressa', 'calma', 'creixer', 'drecera'],
+                zona: cells(`h41 h42 h43
+                             g42
+                             f41 f42 f43
+                             e40 e42`),
+                col: PLANT_COL, at: 'atPlant',
+                text: [
+                    "La rego jo. És l'única cosa d'aquesta casa",
+                    "que no es pot accelerar: no hi ha cap",
+                    "drecera per fer-la créixer abans. Amb els",
+                    "encàrrecs bons, diu ell, passa igual."
+                ]
+            },
+            {
+                id: 'porta', nom: 'la porta',
+                mots: ['porta', 'contacte', 'contactar', 'correu', 'mail', 'telefon', 'escriure', 'parlar', 'trobar', 'xarxes', 'instagram', 'pressupost'],
+                rect: [2, DOOR_BACK, 7, DOOR_FRONT], col: DOOR_COL, at: 'atDoor',
+                text: [
+                    "Per aquí s'entra, i està oberta.",
+                    "Tens el correu i el telèfon aquí sota,",
+                    "sempre a la vista. Escriu-li amb context",
+                    "i amb un objectiu: contesta de pressa."
+                ]
+            },
+            {
+                id: 'xatu', nom: 'en Xatu',
+                mots: ['xatu', 'qui ets', 'generatiu', 'calcula', 'formula', 'paper', 'pantalla', 'ascii', 'mascota', 'personatge', 'gravat', 'mou'],
+                rect: null, col: null, at: null,
+                text: [
+                    "Jo soc quatre files i unes quantes normes.",
+                    "Res d'això està gravat: cada cop que tornes",
+                    "em torno a calcular i surto diferent.",
+                    "El paper i la pantalla, diu ell, són la",
+                    "mateixa idea en dos estats. Jo en soc la prova."
+                ]
+            }
+        ];
+        const TX = window.TEXTOS_ABOUT, ORDRE = ['escriptori', 'finestra', 'planta', 'sofa', 'porta', 'xatu'];
+        CHAPTERS.sort((a, b) => ORDRE.indexOf(a.id) - ORDRE.indexOf(b.id));
+        CHAPTERS.forEach(ch => { ch.text = [TX.títols[ch.id], ...TX.casa[ch.id]]; });
+        function ample() {
+            if (CASES && CASES.ampleT) return CASES.ampleT;
+            const s = document.createElement('span'); s.textContent = '0'.repeat(50); s.style.cssText = 'position:absolute;visibility:hidden;white-space:pre';
+            sayEl.parentElement.append(s); s.style.font = getComputedStyle(sayEl).font; const ch = s.getBoundingClientRect().width / 50; s.remove();
+            const ampl = document.documentElement.clientWidth, pag = ampl * 0.92, casa = ampl <= 646 ? pag : Math.min(pag, stageEl.offsetWidth);
+            return Math.max(24, Math.min(72, Math.floor(casa / ch) - 2));
+        }
+        const paràgrafs = (ps, w) => ps.flatMap((p, i) => (i ? ['', ...wrap(p, w)] : wrap(p, w)));
+        let ampleAra = 0;
+        addEventListener('scroll', () => document.body.classList.toggle('baixada', scrollY > 4), { passive: true });
+        const fitxaEl = document.getElementById('fitxa');
+        for (const [títol, files] of Object.entries(TX.fitxa)) {
+            const nou = (on, què, classe, text) => { const e = document.createElement(què); if (classe) e.className = classe; if (text) e.textContent = text; on.append(e); return e; };
+            const g = nou(fitxaEl, 'div', 'grup' + (typeof files === 'string' ? ' llista' : '') + (títol === 'Idiomes' ? ' primer-fora' : '')    ); nou(g, 'h2', '', títol); const cos = nou(g, 'div');
+            if (typeof files === 'string') { cos.textContent = files; continue; }
+            for (const [anys, nom, què] of files) { const f = nou(cos, 'div', 'fila'); nou(f, 'span', 'any', anys); const [cap, cua] = nom.split(/(?= – )/), n = nou(f, 'span', 'nom', cap); if (cua) nou(n, 'span', 'cua', cua); if (què) nou(n, 'span', 'què', què); }
+        }
+        function posaFitxa(lliure, estret) {
+            const ch = parseFloat(getComputedStyle(fitxaEl).fontSize) * 0.555, lloc = (lliure - 140) / ch;
+            const f = estret ? 'f2 sota' : lloc >= 53 ? 'f3' : lloc >= 42 ? 'f2 ampla' : lliure - 112 >= 35 * ch ? 'f2' : 'f1', col = f === 'f3' ? Math.min(17, (lloc - 29) / 2) : 13;
+            const w = f === 'f3' ? (2 * col + 29) * ch : f === 'f2 ampla' ? Math.min(46, lloc) * ch : f === 'f2' ? Math.min(42 * ch, lliure - 112) : Math.min(30 * ch, Math.max(22 * ch, lliure - 88));
+            fitxaEl.style.setProperty('--col', col + 'ch'); fitxaEl.style.width = estret ? '' : w + 'px';
+            let y = 0; for (let e = fitxaEl.parentElement; e; e = e.offsetParent) y += e.offsetTop;
+            const alt = Math.max(innerHeight - y - document.querySelector('#page footer').offsetHeight, document.getElementById('intro').offsetHeight);
+            for (const c of estret ? [''] : ['', ' junta', ' junta curta', ' junta curta mínima']) { fitxaEl.className = f + c; if (fitxaEl.offsetHeight <= alt) break; }
+            if (estret) return 0;
+            const r = document.createRange(), x0 = fitxaEl.getBoundingClientRect().left; let x1 = x0;
+            for (const e of fitxaEl.querySelectorAll('.nom, .any, .grup.llista > div')) { r.selectNodeContents(e); x1 = Math.max(x1, r.getBoundingClientRect().right); }
+            return x1 - x0;
+        }
+        addEventListener('resize', () => requestAnimationFrame(posaIntro));
+        function posaVores() {
+            if (document.body.classList.contains('compartit')) return;
+            const pag = document.getElementById('page'), room = document.getElementById('room'), estret = innerWidth <= 646, ampl = document.documentElement.clientWidth, lliure = ampl - 80 - stageEl.offsetWidth, w = posaFitxa(lliure, estret);
+            room.style.setProperty('--dreta', estret ? '0px' : Math.max(0, Math.round(w + (lliure - w) / 2 - legendEl.offsetWidth - parseFloat(getComputedStyle(room).columnGap))) + 'px');
+            let cx = 0; for (let e = stageEl; e; e = e.offsetParent) cx += e.offsetLeft;
+            fitxaEl.style.left = estret ? '' : 40 - cx + 'px';
+            pag.style.setProperty('--peu-e', estret ? '2.5rem' : cx + 'px'); pag.style.setProperty('--peu-d', estret ? '2.5rem' : Math.max(0, ampl - cx - stageEl.offsetWidth) + 'px');
+        }
+        function posaIntro() {
+            const w = ample();
+            const més = Math.max(...Object.keys(TX.casa).map(k => 1 + 1 + paràgrafs(TX.casa[k], w).length));
+            const peuVeu = document.getElementById('close').getBoundingClientRect().bottom - sayEl.getBoundingClientRect().bottom;
+            const talk = document.getElementById('talk'), room = document.getElementById('room'), y = e => { let v = 0; while (e) { v += e.offsetTop; e = e.offsetParent; } return v; };
+            posaVores();
+            const cap = CASES && CASES.espai ? Infinity : innerHeight - parseFloat(getComputedStyle(document.body).paddingTop) - (y(talk) - y(room)) - Math.ceil(document.querySelector('#page footer').getBoundingClientRect().height + 0.5);
+            talk.style.minHeight = Math.max(112, Math.min(Math.ceil(més * parseFloat(getComputedStyle(sayEl).lineHeight) + peuVeu), Math.floor(cap))) + 'px';
+            if (w === ampleAra) return; ampleAra = w;
+            const tot = paràgrafs(TX.intro, w).join('\n'), n = TX.intro[0].length;
+            document.querySelector('#intro h1').textContent = tot.slice(0, n); document.getElementById('introCos').textContent = tot.slice(n);
+            if (sayOn && script && TX.casa[script.id]) {
+                clearInterval(typeTimer); typeTimer = null;
+                posaSay(paràgrafs(script.text, w).map((l, i) => (i ? (l ? ' ' : '') : '/') + l).join('\n'));
+                sayEl.style.minHeight = ''; }
+            posaVores();
+        }
+        CHAPTERS.forEach(ch => {
+            ch.zones = ch.zona ? boxes(ch.zona) : (ch.rect ? [ch.rect] : null);
+        });
+        let cellW = 0, cellH = 0, lastStageW = 0;
+        function measure() {
+            if (movent) return;
+            const r = stageEl.getBoundingClientRect();
+            if (!r.width) return;
+            lastStageW = r.width;
+            cellW = r.width / COLS;
+            cellH = r.height / ROWS_T;
+            layoutHots();
+            layoutXatuHot();
+            posaIntro();
+            placeSay();
+        }
+        const hots = [];
+        const words = {};
+        const XATU_CH = CHAPTERS.find(c => c.id === 'xatu');
+        CHAPTERS.forEach(ch => {
+            const n = ch.zones ? ch.zones.length : 1;
+            const els = [];
+            for (let i = 0; i < n; i++) {
+                const d = document.createElement('div');
+                d.className = 'hot';
+                d.dataset.id = ch.id;
+                d.addEventListener('mouseenter', () => enterHot(ch));
+                d.addEventListener('mouseleave', e => {
+                    const cap = e.relatedTarget;
+                    if (cap && cap.dataset && cap.dataset.id === ch.id) return;
+                    leaveHot();
+                });
+                d.addEventListener('click', e => { e.stopPropagation(); startChapter(ch); });
+                hotsEl.appendChild(d);
+                els.push(d);
+            }
+            hots.push({ ch, els });
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = ch.nom;
+            b.addEventListener('mouseenter', () => enterHot(ch));
+            b.addEventListener('mouseleave', () => leaveHot());
+            b.addEventListener('focus', () => enterHot(ch));
+            b.addEventListener('blur', () => leaveHot());
+            b.addEventListener('click', () => startChapter(ch));
+            if (ch.id === 'xatu') legendEl.prepend(b); else legendEl.appendChild(b);
+            words[ch.id] = b;
+        });
+        const xatuHots = hots[hots.length - 1].els;
+        function place(el, rect) {
+            const [r0, c0, r1, c1] = rect;
+            el.style.left = (c0 * cellW) + 'px';
+            el.style.top = ((r0 + ALT) * cellH) + 'px';
+            el.style.width = ((c1 - c0 + 1) * cellW) + 'px';
+            el.style.height = ((r1 - r0 + 1) * cellH) + 'px';
+        }
+        function layoutHots() {
+            hots.forEach(h => {
+                if (!h.ch.zones) return;
+                h.ch.zones.forEach((z, i) => place(h.els[i], z));
+            });
+        }
+        function layoutXatuHot() {
+            const zs = (cellW && xatuZones) ? xatuZones : [];
+            while (xatuHots.length < zs.length) {
+                const d = xatuHots[0].cloneNode(false);
+                d.addEventListener('mouseenter', () => enterHot(XATU_CH));
+                d.addEventListener('mouseleave', e => {
+                    const cap = e.relatedTarget;
+                    if (cap && cap.dataset && cap.dataset.id === 'xatu') return;
+                    leaveHot();
+                });
+                d.addEventListener('click', e => { e.stopPropagation(); startChapter(XATU_CH); });
+                hotsEl.appendChild(d);
+                xatuHots.push(d);
+            }
+            xatuHots.forEach((d, i) => {
+                if (i < zs.length) { d.style.display = ''; place(d, zs[i]); }
+                else d.style.display = 'none';
+            });
+        }
+        function enterHot(ch) {
+            hotZones = ch.zones || xatuZones; CASES.assenyala = ch.id;
+            hovering = ch.id === 'xatu';
+            roomEl.classList.add('peek');
+            roomEl.classList.toggle('mira-finestra', ch.id === 'finestra');
+            hiEl.classList.toggle('on', !!ch.zones);
+            Object.keys(words).forEach(k => words[k].classList.toggle('on', k === ch.id));
+            compose();
+        }
+        function leaveHot() {
+            CASES.assenyala = CASES.un = null;
+            hotZones = null;
+            hovering = false;
+            roomEl.classList.remove('peek', 'mira-finestra');
+            hiEl.classList.remove('on');
+            Object.keys(words).forEach(k => words[k].classList.remove('on'));
+        }
+        function placeSay() {
+            if (!cellW) return;
+            const left = 0;
+            const max = COLS * cellW - voiceEl.offsetWidth;
+            voiceEl.style.marginLeft = Math.max(0, Math.min(left, max)) + 'px';
+        }
+        let typeTimer = null;
+        const TYPE_MS = 16;
+        const CORREU = ((document.querySelector('footer a[href^="mailto:"]') || {}).href || '').replace(/^mailto:/, '');
+        function posaSay(t) {
+            const k = CORREU ? t.indexOf(CORREU) : -1;
+            if (k < 0) { sayEl.textContent = t; return; }
+            const a = document.createElement('a'); a.href = 'mailto:' + CORREU; a.textContent = CORREU; a.className = 'correu';
+            sayEl.replaceChildren(t.slice(0, k), a, t.slice(k + CORREU.length));
+        }
+        function showSay(lines) {
+            const full = lines.map((l, i) => (i ? (l ? ' ' : '') : '/') + l).join('\n');
+            clearInterval(typeTimer);
+            sayEl.textContent = full;
+            sayEl.style.minHeight = full.split('\n').length * parseFloat(getComputedStyle(sayEl).lineHeight) + 'px';
+            sayOn = true;
+            placeSay();
+            roomEl.classList.add('telling');
+            let i = 0;
+            sayEl.textContent = '';
+            typeTimer = setInterval(() => {
+                i++;
+                posaSay(full.slice(0, i));
+                if (i >= full.length) { clearInterval(typeTimer); typeTimer = null; }
+            }, TYPE_MS);
+        }
+        function hideSay() {
+            clearInterval(typeTimer);
+            typeTimer = null;
+            sayOn = false;
+            roomEl.classList.remove('telling');
+            setTimeout(() => { if (!sayOn) { sayEl.textContent = ''; sayEl.style.minHeight = ''; } }, 400);
+        }
+        function startChapter(ch) {
+            if (CASES.on) agafa();
+            endSweep();
+            script = ch;
+            markSel(ch.id);
+            if (words[ch.id]) words[ch.id].classList.add('visited');
+            if (ch.text) showSay(TX.casa[ch.id] ? paràgrafs(ch.text, ample()) : ch.text);
+            if (ch.at === null) {
+                if (standing()) {
+                    holdCol = Math.round(walkCol());
+                    beginPhase('stand');
+                }
+                phaseLen = Infinity;
+                arriveChapter();
+                return;
+            }
+            if (cup === 'hand') cup = 'desk';
+            hurry = phase === 'gone' || phase === 'leaving' || phase === 'returning';
+            gFrom = phase === 'gone' ? EXIT_COL : Math.round(walkCol());
+            gTo = ch.col;
+            if (Math.abs(gTo - gFrom) < 1 && !CASES.on) { hurry = false; arriveChapter(); return; }
+            goingEl.textContent = ch.nom ? (hurry ? '( ve corrents… )' : '( hi va… )') : '';
+            beginPhase('goto');
+        }
+        function arriveChapter() {
+            const s = script;
+            if (!s) return;
+            goingEl.textContent = '';
+            hurry = false;
+            if (s.at) beginPhase(s.at);
+            if (s.sofaAct) sofaAct = s.sofaAct;
+            if (!s.text) { script = null; return; }
+            phaseLen = Infinity;
+        }
+        function markSel(id) {
+            Object.keys(words).forEach(k => words[k].classList.toggle('sel', k === id));
+        }
+        function resume() {
+            if (!script) return;
+            if (CASES.on) agafa();
+            hideSay();
+            markSel(null);
+            goingEl.textContent = '';
+            script = { id: '_home', col: HOME_COL, at: 'work', text: null };
+            gFrom = Math.round(walkCol());
+            gTo = HOME_COL;
+            if (Math.abs(gTo - gFrom) < 1 && !CASES.on) { script = null; beginPhase('work'); return; }
+            beginPhase('goto');
+        }
+        document.getElementById('close').addEventListener('click', resume);
+        hotsEl.addEventListener('click', () => { endSweep(); resume(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') resume(); });
+        const chapterThemes = CHAPTERS.map(ch => ({
+            id: ch.id,
+            words: ch.mots,
+            res: [ch.text.join('\n')]
+        }));
+        function wrap(text, w) {
+            const out = [];
+            String(text).split('\n').forEach(par => {
+                let line = '';
+                par.split(/\s+/).filter(Boolean).forEach(word => {
+                    if (!line) line = word;
+                    else if ((line + ' ' + word).length <= w) line += ' ' + word;
+                    else { out.push(line); line = word; }
+                });
+                if (line) out.push(line);
+            });
+            return out.length ? out : [''];
+        }
+        function speak(text) {
+            startChapter({ id: '_ask', rect: null, col: null, at: null, text: wrap(text, 46) });
+        }
+        function answer(t) {
+            const E = window.XatuEngine;
+            if (!E || !E.voice) {
+                speak("Ara mateix no et sento bé. Prova amb les coses de l'habitació.");
+                return null;
+            }
+            const r = E.voice.reply(t, chapterThemes);
+            if (r.contextual) {
+                const ch = CHAPTERS.find(c => c.id === r.theme);
+                if (ch) { startChapter(ch); return { chapter: ch.id }; }
+            }
+            speak(r.text);
+            return { lines: wrap(r.text, 46) };
+        }
+        const asked = [];
+        function refreshHistory() {
+            histToggle.hidden = asked.length === 0;
+            histToggle.textContent = '[ ' + (historyEl.hidden ? '↓' : '↑') + ' ' +
+                asked.length + (asked.length === 1 ? ' pregunta feta' : ' preguntes fetes') + ' ]';
+            historyEl.innerHTML = '';
+            asked.forEach(item => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = '› ' + item.q;
+                b.addEventListener('click', () => {
+                    endSweep();
+                    if (item.chapter) {
+                        const ch = CHAPTERS.find(c => c.id === item.chapter);
+                        if (ch) { startChapter(ch); return; }
+                    }
+                    if (item.lines) speak(item.lines.join('\n'));
+                });
+                historyEl.appendChild(b);
+            });
+        }
+        histToggle.addEventListener('click', () => {
+            historyEl.hidden = !historyEl.hidden;
+            refreshHistory();
+        });
+        askInput.addEventListener('keydown', e => {
+            if (e.key !== 'Enter') return;
+            const t = askInput.value.trim();
+            askInput.value = '';
+            if (!t) return;
+            endSweep();
+            const res = answer(t);
+            if (res) {
+                const i = asked.findIndex(a => a.q.toLowerCase() === t.toLowerCase());
+                if (i >= 0) asked.splice(i, 1);
+                asked.push(Object.assign({ q: t }, res));
+                refreshHistory();
+            }
+        });
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let sweepWait = null, sweepStep = null, sweepRoll = 0;
+        function scheduleSweep(first) {
+            if (still) return;
+            clearTimeout(sweepWait);
+            const delay = first ? 900 : 50000 + weyl(sweepRoll++, 2) * 100000;
+            sweepWait = setTimeout(runSweep, delay);
+        }
+        function busy() {
+            return document.hidden || (CASES.on && !CASES.amo) || script || hotZones ||
+                   document.activeElement === askInput;
+        }
+        function runSweep() {
+            if (busy()) { scheduleSweep(); return; }
+            let i = 0;
+            sweepStep = setInterval(() => {
+                if (i >= CHAPTERS.length) { endSweep(); return; }
+                enterHot(CHAPTERS[i++]);
+            }, 560);
+        }
+        function endSweep() {
+            if (!sweepStep) return;
+            clearInterval(sweepStep);
+            sweepStep = null;
+            leaveHot();
+            scheduleSweep();
+        }
+        ['pointerdown', 'pointermove', 'keydown', 'wheel'].forEach(ev =>
+            window.addEventListener(ev, endSweep, { passive: true }));
+        function armSweep() {
+            if (document.hidden) {
+                document.addEventListener('visibilitychange', armSweep, { once: true });
+                return;
+            }
+            scheduleSweep(true);
+        }
+        var movent = false, tSalt = -1e9;
+        const Q10 = new URLSearchParams(location.search);
+        const FLUEIX = Q10.get('flueix') !== '0' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const capçalera = document.querySelector('.main-header');
+        const φ = NUCLI.PHI, A_BLOC = Math.pow(φ, -1 / 3);
+        const PECES = [{ el: stageEl, k: 34, a: 1, casa: true }]
+            .concat(Array.from(legendEl.children).map((el, i) => ({ el, k: 34 * Math.pow(φ, -i / 6), a: A_BLOC })))
+            .concat([['talk', 21], ['ask', 21 / Math.sqrt(φ)]].map(([id, k]) => ({ el: document.getElementById(id), k, a: A_BLOC })));
+        PECES.forEach(p => { p.c = 2 * Math.sqrt(p.k) * p.a; });
+        stageEl.style.transformOrigin = '50% 50%';
+        let tMouAnt = 0;
+        const midaCasa = () => parseFloat(getComputedStyle(bgEl).fontSize);
+        function desaPeces() {
+            if (movent) return;
+            PECES.forEach(p => { p.x0 = p.el.offsetLeft + p.el.offsetWidth / 2; p.y0 = p.el.offsetTop + p.el.offsetHeight / 2; });
+            PECES[0].f0 = midaCasa();
+        }
+        function altNav() { document.documentElement.style.setProperty('--alt-nav', capçalera.offsetHeight + 'px'); }
+        const SEP = Q10.has('sep') ? +Q10.get('sep') : 1, SEP_A = +Q10.get('ma') || 1 / φ;
+        const CAPES = [bgEl, hiEl, xatuEl, fgEl], NC = COLS * ROWS_T;
+        const CX = new Float64Array(NC), CY = new Float64Array(NC), CVX = new Float64Array(NC), CVY = new Float64Array(NC),
+              CK = new Float64Array(NC), CC = new Float64Array(NC), CM = new Float64Array(NC);
+        const llenç = document.createElement('canvas'); llenç.id = 'viva'; document.body.appendChild(llenç);
+        const ctxV = llenç.getContext('2d');
+        let DPRV = 1, separaIni = false, tFon = 0;
+        const PES_OBJECTE = { planta: 1, finestra: 1 / φ, sofa: 1 / φ ** 2, escriptori: 1 / φ ** 2, porta: 1 / φ ** 3 }, PES_CASA = 1 / φ ** 3;
+        const PES_CEL = new Float64Array(NC).fill(PES_CASA);
+        CHAPTERS.forEach(ch => (ch.zones || []).forEach(([r0, c0, r1, c1]) => {
+            const p = PES_OBJECTE[ch.id]; if (!p) return;
+            for (let r = Math.max(-ALT, r0); r <= r1 && r < ROWS; r++) for (let c = Math.max(0, c0); c <= c1 && c < COLS; c++) PES_CEL[(r + ALT) * COLS + c] = p;
+        }));
+        function engegaSepara() {
+            if (CASES.on) return;
+            DPRV = Math.min(devicePixelRatio || 1, 2);
+            const Wc = Math.max(innerWidth, screen.width || 0), Hc = Math.max(innerHeight, screen.height || 0);
+            llenç.width = Math.round(Wc * DPRV); llenç.height = Math.round(Hc * DPRV);
+            llenç.style.width = Wc + 'px'; llenç.style.height = Hc + 'px'; llenç.style.display = 'block';
+            clearTimeout(tFon); llenç.style.transition = 'none'; llenç.style.opacity = 1;
+            const cX = Math.round(walkCol());
+            for (let r = 0; r < ROWS_T; r++) for (let c = 0; c < COLS; c++) {
+                const i = r * COLS + c, d = Math.min(1, Math.abs(c - cX) / COLS * 2.2);
+                CK[i] = 21 + 34 * (1 - d) ** φ; CC[i] = 2 * Math.sqrt(CK[i]) * SEP_A;
+                CM[i] = PES_CEL[i] * (1 / φ + (1 - 1 / φ) * raig(i, 11));
+                CVX[i] = CVY[i] = 0;
+            }
+            separaIni = true; stageEl.classList.add('viu');
+        }
+        function paraSepara() {
+            if (SEP <= 0 || CASES.on) return;
+            stageEl.classList.remove('viu'); llenç.style.transition = 'opacity .3s ease'; llenç.style.opacity = 0;
+            tFon = setTimeout(() => { llenç.style.display = 'none'; llenç.width = llenç.height = 1; }, 340);
+        }
+        function pasSepara(dt) {
+            if (CASES.on) return 0;
+            const p = PECES[0], R = stageEl.getBoundingClientRect(), cw = R.width / COLS, ch = R.height / ROWS_T, MAX = SEP * cw;
+            let lluny = 0, sepMàx = 0; const ona = onaAra(R);
+            const des = Math.min(1, Math.max(0, (performance.now() - tEstira - 80) / 320)), mK = 1 - (1 - 1 / φ ** 2) * des, mC = Math.sqrt(mK) * (1 + (φ - 1) * des);
+            ctxV.setTransform(DPRV, 0, 0, DPRV, 0, 0); ctxV.clearRect(0, 0, llenç.width, llenç.height);
+            ctxV.font = (midaCasa() * p.s).toFixed(2) + "px 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace";
+            ctxV.textAlign = 'left'; ctxV.textBaseline = 'alphabetic'; ctxV.fillStyle = '#fff';
+            const m = ctxV.measureText('M'), asc = m.fontBoundingBoxAscent, base = (ch - (asc + m.fontBoundingBoxDescent)) / 2 + asc;
+            for (let r = 0; r < ROWS_T; r++) for (let c = 0; c < COLS; c++) {
+                const i = r * COLS + c, tx = R.left + c * cw, ty = R.top + r * ch;
+                if (separaIni) { CX[i] = tx; CY[i] = ty; }
+                if (ona) {
+                    const k_ = CK[i] * 13, c_ = 0.2 * Math.sqrt(k_); empeny(ona, i, tx + cw / 2, ty + ch / 2);
+                    for (let q = 0, d = dt / 3; q < 3; q++) { CVX[i] += ((tx - CX[i]) * k_ - CVX[i] * c_) * d; CX[i] += CVX[i] * d; CVY[i] += ((ty - CY[i]) * k_ - CVY[i] * c_) * d; CY[i] += CVY[i] * d; }
+                    continue;
+                }
+                const k_ = CK[i] * mK, c_ = CC[i] * mC;
+                CVX[i] += ((tx - CX[i]) * k_ - CVX[i] * c_) * dt; CX[i] += CVX[i] * dt;
+                CVY[i] += ((ty - CY[i]) * k_ - CVY[i] * c_) * dt; CY[i] += CVY[i] * dt;
+                lluny = Math.max(lluny, Math.abs(tx - CX[i]) + Math.abs(ty - CY[i]) + Math.abs(CVX[i]) + Math.abs(CVY[i]));
+            }
+            separaIni = false;
+            for (const capa of CAPES) {
+                const op = +getComputedStyle(capa).opacity; if (op < 0.01) continue;
+                ctxV.globalAlpha = op;
+                const files = capa.textContent.split('\n');
+                for (let r = 0; r < ROWS_T && r < files.length; r++) { const f = files[r];
+                    for (let c = 0; c < COLS && c < f.length; c++) { const g = f[c]; if (g === ' ') continue;
+                        const i = r * COLS + c, tx = R.left + c * cw, ty = R.top + r * ch, dx = CX[i] - tx, dy = CY[i] - ty, d = Math.hypot(dx, dy) || 1e-6;
+                        const lim = MAX * (ona ? 1 / φ ** 2 + (1 - 1 / φ ** 2) * CM[i] : CM[i]) * (capa === xatuEl ? 1 / φ ** 2 : 1), e = lim * Math.tanh(d / lim) / d; if (e * d > sepMàx) sepMàx = e * d;
+                        ctxV.fillText(g, tx + dx * e, ty + dy * e + base); } }
+            }
+            ctxV.globalAlpha = 1;
+            if (window.MESURA && MESURA.tall) MESURA.tall({ sepMàx });
+            return ona ? 1e3 : lluny;
+        }
+        let tocats = null, pecesOna = null, casaTocada = false;
+        function onaAra(R) {
+            const o = window.ONA && tocats ? ONA.ara() : null; if (!o) { tocats = null; return null; }
+            if (!casaTocada && o.front > Math.hypot(R.left + R.width / 2 - o.x, R.top + R.height / 2 - o.y)) { casaTocada = true; tEstira = performance.now(); }
+            for (const q of pecesOna) if (!q.fet && o.front > q.r) { q.fet = true;
+                const v = 1440 / Math.sqrt(Math.max(90, q.r)) * Math.min(1, innerWidth / 1440) ** 2, d = Math.max(1, q.r); q.p.vx += (q.x - o.x) / d * v; q.p.vy += (q.y - o.y) / d * v; }
+            return o;
+        }
+        function empeny(o, i, x, y) {
+            if (tocats[i]) return; const dx = x - o.x, dy = y - o.y, d = Math.hypot(dx, dy) || 1; if (o.front < d) return; tocats[i] = 1;
+            const v = 8200 / Math.sqrt(Math.max(120, d)), b = (raig(i + o.num * NC, 7) - 0.5) * 1.2, c_ = Math.cos(b), s_ = Math.sin(b);
+            CVX[i] += (dx * c_ - dy * s_) / d * v; CVY[i] += (dx * s_ + dy * c_) / d * v;
+        }
+        if (window.ONA) ONA.fesEnllaç(document.querySelector('footer a[href="cv.html"]'), () => {
+            const o = ONA.ara(); if (!o) return; tocats = new Uint8Array(NC); casaTocada = false;
+            pecesOna = PECES.slice(1).map(p => { const b = p.el.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2; return { p, x, y, r: Math.hypot(x - o.x, y - o.y) }; });
+            if (!movent) engegaMou();
+        });
+        function desperta() {
+            if (script) return;
+            if (phase === 'doze') beginPhase('wake');
+            else if (phase === 'onSofa' && sofaAct === 'sleep') sofaAct = 'rest';
+        }
+        function engegaMou() {
+            desperta();
+            if (SEP > 0) engegaSepara();
+            movent = true; tMouAnt = performance.now();
+            PECES.forEach(p => { p.ox = p.oy = p.vx = p.vy = 0; p.s = 1; p.vs = 0; });
+            requestAnimationFrame(pasMou);
+        }
+        function pasMou(ara) {
+            const dt = Math.max(0, Math.min(0.05, (ara - tMouAnt) / 1000)); tMouAnt = ara;
+            let lluny = 0;
+            for (const p of PECES) {
+                const lx = p.el.offsetLeft + p.el.offsetWidth / 2, ly = p.el.offsetTop + p.el.offsetHeight / 2;
+                p.ox -= lx - p.x0; p.oy -= ly - p.y0; p.x0 = lx; p.y0 = ly;
+                p.vx += (-p.ox * p.k - p.vx * p.c) * dt; p.ox += p.vx * dt;
+                p.vy += (-p.oy * p.k - p.vy * p.c) * dt; p.oy += p.vy * dt;
+                let t = 'translate(' + p.ox.toFixed(2) + 'px,' + p.oy.toFixed(2) + 'px)';
+                if (p.casa) {
+                    const f = midaCasa();
+                    if (Math.abs(f - p.f0) > 0.01 && !leaf) leaf = { c: 39 + Math.floor(weyl(leafRoll++, 6) * 3), r: 4, quiet: 0 };
+                    if (Math.abs(f - p.f0) > 0.01) tSalt = performance.now();
+                    p.s *= p.f0 / f; p.f0 = f;
+                    p.vs += ((1 - p.s) * p.k - p.vs * p.c) * dt; p.s += p.vs * dt;
+                    t += ' scale(' + p.s.toFixed(4) + ')';
+                    lluny = Math.max(lluny, Math.abs(1 - p.s) * 400 + Math.abs(p.vs) * 400);
+                }
+                p.el.style.transform = t;
+                lluny = Math.max(lluny, Math.abs(p.ox) + Math.abs(p.oy) + Math.abs(p.vx) + Math.abs(p.vy));
+            }
+            if (window.MESURA && MESURA.tall) { const c = PECES[0], l = PECES[1]; MESURA.tall({ casaPx: Math.hypot(c.ox, c.oy), casaEsc: Math.abs(1 - c.s) * 100, menuPx: Math.hypot(l.ox, l.oy) });
+                MESURA.mou('casa', c.x0 + c.ox, c.y0 + c.oy); MESURA.mou('índex', l.x0 + l.ox, l.y0 + l.oy); }
+            if (SEP > 0) lluny = Math.max(lluny, pasSepara(dt));
+            if (lluny < 0.4 && ara - tEstira > 150) {
+                paraSepara();
+                movent = false; PECES.forEach(p => { p.el.style.transform = ''; });
+                measure(); desaPeces();
+            } else requestAnimationFrame(pasMou);
+        }
+        window.addEventListener('resize', () => { altNav(); tEstira = performance.now(); if (FLUEIX && !movent && !CASES.espai) engegaMou(); });
+        altNav();
+        (function () {
+            const v = document.getElementById('vista'), g = v.getContext('2d'), { LLEI, tinta, PLASTIC } = NUCLI;
+            const NTOT = 7600, S_FI = 1 / PHI, RIT = 0.75;
+            let viu = null, kV = 0, tV = 0, sobreF = false, clicF = 0, ditF = '';
+            addEventListener('DOMContentLoaded', () => { if (typeof PRESENCIA === 'undefined' || !window.BroadcastChannel) return;
+                const E = ESCALA, GESTOS = { saluda: 2.9, agafa: 3.6, sacseja: 1.9, son: 6.5, gira: 2.9, cucut: 2.4, assenyala: 4.4, pica: 2.7, treu: 2.6 }, SEU = new URLSearchParams(location.search).get('fa');
+                const fes = (g, d) => { E.gest = g; E.gid++; E.t = performance.now(); E.dura = d * 1000; compose(); };
+                new BroadcastChannel('nissu-finestra').onmessage = e => { const d = e.data, ara = performance.now(); if (d.a !== PRESENCIA.id && !(CASES.on && CASES.n > 1)) return;
+                    const mana = !CASES.on || CASES.n < 2 || CASES.amo;
+                    if (mana && d.clic > clicF) { if (Date.now() - d.clic < 1500 && E.mode === 'dalt') { if (E.gest === 'son') fes('desperta', 1.6); else if (E.gest !== 'saluda') fes('saluda', 2.9); } clicF = d.clic; }
+                    if (mana && d.pess && (!viu || viu.de === d.de || ara - viu.t > 500) && E.mode === 'dalt' && /mira|assenyala/.test(E.gest) && ara - (E.tPess || -1e9) > 6000) { E.tPess = ara; fes('pessigolles', 2.2); }
+                    if (viu && viu.de !== d.de && ara - viu.t < 500 && ((viu.tÚs || 0) > (d.tÚs || 0) || ((viu.tÚs || 0) === (d.tÚs || 0) && viu.des < d.des))) return;
+                    viu = { ...d, t: ara }; E.cap = -(d.cap || 0); E.vol = d.vol === '/' ? '/' : d.vol === '\\' ? '\\' : '_';
+                };
+                const capítol = startChapter; startChapter = ch => { if (E.alt > 0) { E.pendent = ch; E.mode = 'baixa'; return; } capítol(ch); };
+                let quedat = false;
+                setInterval(() => {
+                    const home = !(window.__jocP && window.__jocP()) && PRESENCIA.finestres().some(f => f.vista === 'index' && f.visible), ara = performance.now(), mana = !CASES.on || CASES.n < 2 || CASES.amo, escA = mana ? E.fil + E.alt + E.mode + E.gid + E.b + E.dc + E.cuc : '';
+                    if (mana) {
+                    if (!script && home) { if (phase === 'work' && phaseFrame > 1) beginPhase('toWindow');
+                        else if (/^(drink|dry|write|stuck|clock|greet|doze|stretch|onSofa|atPlant)$/.test(phase)) phaseLen = Math.min(phaseLen, phaseFrame + 2); }
+                    if (phase === 'atWindow' && !script) { if (home) { phaseLen = Infinity; quedat = true; } else if (quedat && !E.alt && !E.fil) { phaseLen = phaseFrame + 2; quedat = false; } }
+                    const aquí = phase === 'atWindow' && !script;
+                    if (ara > E.t2) {
+                        if ((!home || E.pendent || !aquí) && E.alt > 0) { E.mode = 'baixa'; E.alt--; E.t2 = ara + 240; compose(); }
+                        else if (E.pendent) { const ch = E.pendent; E.pendent = null; E.mode = 'res'; capítol(ch); }
+                        else if (!home && E.fil > 0 && (aquí || phase !== 'atWindow')) { E.mode = 'desa'; E.fil--; E.t2 = ara + 200; compose(); }
+                        else if (home && aquí && E.fil < 5) { E.mode = 'treu'; E.fil++; E.t2 = ara + (E.fil === 1 ? 700 : 260); compose(); }
+                        else if (home && aquí && E.alt < 4) { E.mode = 'puja'; E.alt++; E.t2 = ara + 330; if (E.alt === 4) { E.mode = 'dalt'; fes('mira', 2.5); } else compose(); }
+                        else if (E.mode === 'dalt' && ara - E.t > E.dura) {
+                            if (E.gest !== 'mira') fes('mira', 3 + 3 * NUCLI.raig(++E.n, 97));
+                            else { const r = Object.keys(GESTOS).filter(g => !E.fets.includes(g) && (g !== 'treu' || (viu && viu.barret > 0))), g = SEU && GESTOS[SEU] ? SEU : r[Math.floor(NUCLI.raig(++E.n, 98) * r.length)]; E.fets = [g, ...E.fets].slice(0, 2); fes(g, GESTOS[g]); } }
+                    }
+                    if (E.mode === 'dalt') { const b = E.b + E.dc + E.cuc; postura(); if (b !== E.b + E.dc + E.cuc) compose(); }
+                    if (CASES.on && CASES.n > 1 && escA !== E.fil + E.alt + E.mode + E.gid + E.b + E.dc + E.cuc) diuCasa();
+                    }
+                    let c = null;
+                    if (CASES.on && CASES.n > 1) { const q = CASES.vidreR; if (q && ara - CASES.vidreT < 400 && q[0] + q[2] / 2 > 0 && q[0] + q[2] / 2 < innerWidth && q[1] + q[3] / 2 > 0 && q[1] + q[3] / 2 < innerHeight) c = { left: q[0], top: q[1], width: q[2], height: q[3] }; }
+                    else { c = v.getBoundingClientRect(); if (!c.width || movent) return; }
+                    if (!c) { if (ditF !== '-') { ditF = '-'; PRESENCIA.posa('vidre', null); } return; }
+                    E.rw = c.width;
+                    const d = { r: [c.left, c.top, c.width, c.height].map(x => Math.round(x * 10) / 10), h: E.alt, gest: E.gest, gid: E.gid, b: E.b, dc: E.dc, cuc: E.cuc }, s = JSON.stringify(d);
+                    if (s !== ditF) { ditF = s; PRESENCIA.posa('vidre', d); } }, 60);
+                ESCALA.t2 = 0;
+            });
+            addEventListener('DOMContentLoaded', () => { if (typeof PRESENCIA === 'undefined') return;
+                const O = OBJC; let fAnt = -1, dit = '';
+                setInterval(() => {
+                    const varies = CASES.on && CASES.n > 1; if (varies && !CASES.amo) return;
+                    const fs = PRESENCIA.finestres(), pr = window.__jocP && window.__jocP() ? null : fs.filter(f => f.vista === 'projectes' && f.visible)[0], home = fs.some(f => f.vista === 'index' && f.visible);
+                    if (script && (O.pla || O.m)) { salta(); if (O.m) { O.m = null; PRESENCIA.posa('obj', null); } return; }
+                    const vol = !!pr && !home && !script, jo = PRESENCIA.marc(), dir = pr && pr.marc && jo.fiable ? (pr.marc.x + pr.marc.w / 2 < jo.x + innerWidth / 2 ? -1 : 1) : 1;
+                    if (vol && !O.m && !O.pla) {
+                        if (phase === 'work') { O.m = 'brot'; O.tReg = frame; hurry = false; if (cup === 'hand') cup = 'desk'; O.pla = O.cuida ? [{ cicle: true }] : inici(); segueix(true); compose(); }
+                        else if (!/^(gone|leaving|returning|toPlant|fromPlant|toSofa|fromSofa|toWindow|fromWindow|goto|stand)$/.test(phase)) phaseLen = Math.min(phaseLen, phaseFrame + 2);
+                    }
+                    if (!vol && O.m) { O.m = null; PRESENCIA.posa('obj', null); O.pla = tornada(); segueix(true); compose(); }
+                    if (frame !== fAnt) { fAnt = frame;
+                        if (O.m && phase === 'stand' && O.pose === 'tassa' && raig(frame, 8) < 0.5) { O.n++; if (O.cuida) O.alt2 = Math.min(ALT_MAX, Math.floor(O.n * 1.8)); if (O.alt2 >= ALT_FIN && O.nFin === undefined) O.nFin = O.n - 1; compose(); } }
+                    const fin = O.cuida && O.alt2 >= ALT_FIN, sig = [O.n, O.ol, O.po, O.gi, O.ru, fin, dir].join();
+                    if (O.m && sig !== dit) { dit = sig;
+                        const Rb = bgEl.getBoundingClientRect(), rh = Rb.height / ROWS_T, x = dir > 0 ? Rb.right : Rb.left, y = Rb.top + (ALT + 0.5) * rh;
+                        PRESENCIA.posa('obj', { m: 'brot', n: O.n, nFin: O.nFin || 0, ol: O.ol, po: O.po, gi: O.gi, ru: O.ru, podes: O.podes, fin, dir, sor: jo.fiable ? [Math.round(jo.x + x), Math.round(jo.y + y)] : null, t: Date.now() }); }
+                }, 100);
+            });
+            addEventListener('DOMContentLoaded', () => { if (typeof PRESENCIA === 'undefined' || !window.BroadcastChannel) return;
+                const canal = new BroadcastChannel('nissu-porta'), cv = document.getElementById('porta-fora'), gp = cv.getContext('2d');
+                const fores = new Map(); let crida = null, tCrida = 0, dit = '', kP = 0, tP = 0, pw = 0, ph = 0, pdp = 1, tVist = -1e9;
+                const f404 = () => PRESENCIA.finestres().filter(f => f.vista === '404' && f.visible && f.extra), té404 = () => f404().some(f => f.extra.teXatu);
+                const joc404 = () => { const l = f404(); return l.some(f => f.id === window.AMO_XATU) && l.some(f => f.extra.juga404) && Math.max(...l.map(f => f.extra.tViva || 0)) > (window.__crida404 || 0); };
+                window.__jocP = () => joc404() || (phase === 'gone' && té404());
+                const deixaTot = () => { if (script) { hideSay(); markSel(null); goingEl.textContent = ''; script = null; } if (OBJC.m) { OBJC.m = null; PRESENCIA.posa('obj', null); } salta(); };
+                function alJoc() {
+                    if (phase === 'gone' && surt404) { surt404 = false; hurry = false; }
+                    if (phase === 'gone' || crida || !joc404() || (CASES.on && CASES.n > 1 && !CASES.amo)) return;
+                    if (té404()) { deixaTot(); hurry = false; if (cup === 'hand') cup = 'away'; ESCALA.alt = 0; beginPhase('gone'); compose(); return; }
+                    if (surt404) { if (phase === 'goto' && phaseFrame >= phaseLen) { surt404 = false; hurry = false; if (cup === 'hand') cup = 'away'; beginPhase('gone'); compose(); } else if (phase !== 'goto' && phase !== 'leaving') surt404 = false; return; }
+                    if (phase === 'atWindow' && ESCALA.alt > 0) return;
+                    const de = walkCol(); deixaTot(); hurry = true; surt404 = true;
+                    if (CASES.on && CASES.n > 1) beginPhase('leaving'); else { OBJC.tanca = false; gFrom = de; gTo = EXIT_COL; beginPhase('goto'); }
+                    compose();
+                }
+                let surt404 = false;
+                const modeP = () => { const fs = PRESENCIA.finestres(), ara = performance.now(); if (window.__jocP()) return true;
+                    if (fs.some(f => (f.vista === 'index' || f.vista === 'projectes') && f.visible)) { tVist = -1e9; return false; }
+                    if (fs.some(f => /^project-/.test(f.vista) && f.extra && f.extra.portaP)) tVist = ara;
+                    return ara - tVist < 3000; }; window.__portaP = modeP;
+                canal.onmessage = e => { const d = e.data; if (!d || (d.a && d.a !== PRESENCIA.id)) return;
+                    if (d.sortit && crida) { const ch = crida; crida = null; clearTimeout(tCrida); capítolP(ch); }
+                    if (d.foto) { const f = fores.get(d.de) || { c: document.createElement('canvas'), posada: null }; Object.assign(f, d, { t: performance.now() }); fores.set(d.de, f); } };
+                const capítolP = startChapter; startChapter = ch => {
+                    if (window.__jocP()) { window.__crida404 = Date.now(); PRESENCIA.posa('crida404', window.__crida404); surt404 = false;
+                        if (phase === 'gone') { if (crida) { crida = ch; return; } crida = ch; const t0 = performance.now();
+                            const mira = () => { if (!crida) return; if (!té404() || performance.now() - t0 > 2600) { const c = crida; crida = null; capítolP(c); } else setTimeout(mira, 60); }; setTimeout(mira, 60); return; } }
+                    if (phase === 'gone' && modeP() && !crida) { crida = ch; canal.postMessage({ crida: true }); tCrida = setTimeout(() => { if (crida) { const c = crida; crida = null; capítolP(c); } }, 900); return; }
+                    capítolP(ch); };
+                setInterval(() => {
+                    alJoc(); const joc = window.__jocP(), vol = modeP();
+                    if (vol && !joc && !script) { if (phase === 'work' && phaseFrame > 8) beginPhase('leaving');
+                        else if (/^(drink|dry|write|stuck|clock|greet|doze|wake|stretch|onSofa|atPlant|atWindow)$/.test(phase)) phaseLen = Math.min(phaseLen, phaseFrame + 2); }
+                    if (phase === 'gone') { if (vol && !crida) phaseLen = Infinity; else if (!vol && phaseLen === Infinity) phaseLen = phaseFrame + 2; }
+                    const r = cv.getBoundingClientRect(), p = { estat: vol && phase === 'gone' && !crida ? (joc ? '404' : 'fora') : 'casa', w: Math.round(r.width), h: Math.round(r.height), c: r.width ? [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)] : null }, s = JSON.stringify(p);
+                    if (s !== dit) { dit = s; PRESENCIA.posa('porta', p); }
+                }, 100);
+                function pintaP(ara) { requestAnimationFrame(pintaP); if (document.hidden) return;
+                    for (const [k, f] of fores) if (ara - f.t > 1500) fores.delete(k);
+                    const vives = [...fores.values()].filter(f => ara - f.t < 600).slice(0, 2), hi = phase === 'gone' && vives.length > 0; kP += ((hi ? 1 : 0) - kP) * Math.min(1, (ara - tP) / 250); tP = ara;
+                    cv.style.opacity = kP > 0.01 ? 1 : 0;
+                    if (kP < 0.01 || !vives.length) return;
+                    if (Math.abs(cv.clientWidth - pw) > 1 || Math.abs(cv.clientHeight - ph) > 1) { pw = cv.clientWidth; ph = cv.clientHeight; pdp = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(pw * pdp); cv.height = Math.round(ph * pdp); }
+                    gp.setTransform(pdp, 0, 0, pdp, 0, 0); gp.clearRect(0, 0, pw, ph); gp.globalAlpha = kP; gp.imageSmoothingQuality = 'high';
+                    const fs_ = PRESENCIA.finestres(), tv = f => { const w = fs_.find(g => g.id === f.de); return (w && w.extra && w.extra.tViva) || 0; };
+                    const dt_ = Math.min(0.1, (ara - (pintaP.t || ara)) / 1000); pintaP.t = ara;
+                    const darrer = vives.reduce((a, f) => !a || tv(f) > tv(a) ? f : a, null);
+                    vives.forEach(f => { const obj = f === darrer ? 1 : 1 / (NUCLI.PHI * NUCLI.PHI); f.pes = f.pes === undefined ? (vives.length > 1 ? 0 : obj) : f.pes + (obj - f.pes) * Math.min(1, dt_ * 3); });
+                    [...vives].sort((p, q) => p.pes - q.pes || (p.de < q.de ? -1 : 1)).forEach(f => { const fi = f.foto; if (f.c.width !== fi.width || f.c.height !== fi.height) { f.c.width = fi.width; f.c.height = fi.height; }
+                        if (f.posada !== fi) { f.posada = fi; const d = new Uint8ClampedArray(fi.data), W_ = fi.width, H_ = fi.height;
+                            const cant = [0, W_ - 1, (H_ - 1) * W_, H_ * W_ - 1].map(i => i * 4), fr = cant.map(i => d[i]).sort((x, y) => x - y)[1], fg = cant.map(i => d[i + 1]).sort((x, y) => x - y)[1], fb = cant.map(i => d[i + 2]).sort((x, y) => x - y)[1];
+                            for (let i = 0; i < d.length; i += 4) { const dist = Math.abs(d[i] - fr) + Math.abs(d[i + 1] - fg) + Math.abs(d[i + 2] - fb);
+                                d[i + 3] = d[i + 3] * Math.max(0, Math.min(1, (dist - 18) / 40)); }
+                            f.c.getContext('2d').putImageData(new ImageData(d, W_, H_), 0, 0); }
+                        gp.globalAlpha = kP * f.pes; gp.drawImage(f.c, 0, 0, fi.width, fi.height, 0, 0, pw, ph); });
+                    gp.globalAlpha = 1; }
+                requestAnimationFrame(pintaP);
+            });
+            let cw_ = 0, ch_ = 0, DP = 1, ant = 0, adoptats = null, P = [], clauP = '', A = null;
+            function mida_() {
+                if (Math.abs(v.clientWidth - cw_) > 1 || Math.abs(v.clientHeight - ch_) > 1 || !cw_) { cw_ = v.clientWidth; ch_ = v.clientHeight; DP = Math.min(devicePixelRatio || 1, 2); v.width = Math.round(cw_ * DP); v.height = Math.round(ch_ * DP); if (!A) A = Atles(DP); }
+            }
+            function sembra() {
+                const clau = cw_ + 'x' + ch_ + 'x' + innerWidth + 'x' + innerHeight; if (clau === clauP) return; clauP = clau; P = [];
+                const c = (Math.hypot(innerWidth, innerHeight) / 2 / 0.48) / Math.pow(NTOT, LLEI.pow) * S_FI;
+                for (let n = 1; n <= NTOT; n++) {
+                    const r = c * Math.pow(n, LLEI.pow), a = n * LLEI.theta + LLEI.fase, x = r * Math.cos(a), y = r * Math.sin(a);
+                    if (Math.abs(x) > cw_ / 2 + 8 || Math.abs(y) > ch_ / 2 + 8) continue;
+                    const t = tinta(n); P.push({ n, r, a, ch: t.ch, al: t.alfa, m: Math.round(t.cos * 0.7 * S_FI * 2) / 2 });
+                }
+            }
+            function pinta(ara) {
+                mida_(); if (!cw_) return;
+                g.setTransform(DP, 0, 0, DP, 0, 0); g.clearRect(0, 0, cw_, ch_); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+                const t = ara / 1000, x0 = cw_ / 2, y0 = ch_ / 2;
+                const kR = ESCALA.rw ? cw_ / ESCALA.rw : 1;
+                const hiÉs = viu && ara - viu.t < 500; kV += ((hiÉs ? 1 : 0) - kV) * (1 - Math.exp(-Math.min(0.1, (ara - tV) / 1000) / 0.25)); tV = ara;
+                if (kV > 0.004 && viu) for (let i = 0; i < viu.l.length; i += 5) {
+                    g.globalAlpha = Math.min(1, viu.l[i + 4] * kV); A.pinta(g, A.glif(viu.l[i], Math.max(1, Math.round(viu.l[i + 3] * S_FI * kR * 2) / 2)), x0 + viu.l[i + 1] * S_FI * kR, y0 + viu.l[i + 2] * S_FI * kR, 1); }
+                const kA = 1 - kV; if (kA < 0.01) { g.globalAlpha = 1; tapa(); return; }
+                if (adoptats) {
+                    const c_ = Math.cos(adoptats.gir), s_ = Math.sin(adoptats.gir);
+                    for (const p of adoptats.l) {
+                        const on = 1 + 0.03 * Math.sin(t * 1.7 + p.fa), x = x0 + (p.dx * c_ - p.dy * s_) * on + Math.sin(t * 0.55) * p.pz * 10 * S_FI, y = y0 + (p.dx * s_ + p.dy * c_) * on;
+                        if (p.gl === undefined) p.gl = A.glif(p.ch, Math.round(p.m * S_FI * 2) / 2);
+                        g.globalAlpha = p.al * kA; A.pinta(g, p.gl, x, y, 1);
+                    }
+                } else {
+                    sembra();
+                    for (const p of P) {
+                        const f = p.n * 0.1, o = 0.62 * Math.sin(t * RIT - f) + 0.38 * Math.sin(t * RIT * PHI - f * PLASTIC), rr = p.r * (1 + 0.06 * o), a_ = p.a + t * 0.05 + 0.06 * o;
+                        const x = x0 + rr * Math.cos(a_), y = y0 + rr * Math.sin(a_);
+                        if (x < -6 || x > cw_ + 6 || y < -6 || y > ch_ + 6) continue;
+                        if (p.gl === undefined) p.gl = A.glif(p.ch, p.m);
+                        g.globalAlpha = p.al * kA; A.pinta(g, p.gl, x, y, 1);
+                    }
+                }
+                g.globalAlpha = 1; tapa();
+            }
+            function tapa() {
+                const E = ESCALA; if (phase !== 'atWindow' || E.alt < 3 || (CASES.on && CASES.n > 1)) return; const dc = E.mode === 'dalt' ? E.dc : 0, r0 = 4 - E.alt + (E.mode === 'dalt' ? E.cuc : 0);
+                const cw = cw_ / 9, fh = ch_ / 4, x = (WINDOW_COL + dc - 12.5) * cw, y = (r0 + 1) * fh; g.setTransform(DP, 0, 0, DP, 0, 0); g.clearRect(x, y + fh * 0.35, cw * 4, ch_ - y);
+            }
+            function bucle(ara) { requestAnimationFrame(bucle); if (ara - ant < 30 || document.hidden) return; ant = ara; pinta(ara); }
+            window.VISTA = { caixa: () => v.getBoundingClientRect(),
+                adopta(l, gir, ara) { adoptats = { l, gir }; pinta(ara); } };
+            requestAnimationFrame(bucle);
+        })();
+        var CASES = { on: false, n: 1, amo: true };
+        const X0F = 11;
+        const COLZE = Math.PI / 2;
+        const MENA = {
+            escriptori: { c0: 16, w: 22, f: 6, peu: 8.5, k: 21 }, porta: { c0: 45, w: 10, f: 6, peu: 4, k: 21 },
+            sofa: { c0: 0, w: 16, f: 4, peu: 7, k: 21 }, planta: { c0: 35, w: 10, f: 4, peu: 2, k: 34 }, finestra: { c0: 6, w: 16, f: 6, peu: 3, k: 34 } };
+        const MENES = Object.keys(MENA);
+        let PLA = null, BLOCS = [], sX = 0, sDe = 0, sA = 0, usa = {}, tTic = 0, frameAnt = -1, plantilla = null, oberta = null, tria = null, nRoll = 0, SUREN = [], MOREN = [];
+        const tFront = () => Math.min(1300, 250 + PLA.nou * 25);
+        const toca = (a, b, m = 0) => a[0] < b[2] + m && a[2] > b[0] - m && a[1] < b[3] + m && a[3] > b[1] - m;
+        const dins = (a, b) => a[0] >= b[0] && a[1] >= b[1] && a[2] <= b[2] && a[3] <= b[3];
+        const esVeu = (G, c, m = 0) => { if (G.tabú.some(t => toca(c, t, m))) return false; const w = G.wins.find(w => toca(c, w.f)); return !!w && dins(c, w.ú); };
+        function buit(r, obs) {
+            const os = obs.filter(o => toca(o, r)), X = [...new Set([r[0], r[2], ...os.flatMap(o => [o[0], o[2]])].filter(v => v >= r[0] && v <= r[2]))].sort((a, b) => a - b), Y = [...new Set([r[1], r[3], ...os.flatMap(o => [o[1], o[3]])].filter(v => v >= r[1] && v <= r[3]))].sort((a, b) => a - b);
+            let m = null, mà = 0; for (let i = 0; i < X.length; i++) for (let j = i + 1; j < X.length; j++) for (let k = 0; k < Y.length; k++) for (let l = k + 1; l < Y.length; l++) { const q = [X[i], Y[k], X[j], Y[l]], à = (q[2] - q[0]) * (q[3] - q[1]); if (à > mà && !os.some(o => toca(q, o))) { mà = à; m = q; } }
+            return m;
+        }
+        function geometria(E) {
+            const h = E.amfitrió, L = h.lloc; if (!L || !L.ind) return null;
+            const wins = [...E.totes].sort((a, b) => b.davant - a.davant || (a.id < b.id ? -1 : 1)).map(w => { const x = w.x - h.x, y = w.y - h.y, l = w.lloc, alt = w === h ? Math.max(w.h, l.alt) : w.h, mar = Math.min(20, w.w * 0.04);
+                return { f: [x, y - w.vora, x + w.w, y + alt], ú: [x + mar, y + (l ? l.dalt : 94) + 4, x + w.w - mar, y + (l ? l.baix : w.h - 78) - 6] }; });
+            const tabú = [L.ind, L.text].map(r => [r[0] - 14, r[1] - 12, r[2] + 18, r[3] + 10]), zones = [], min = 12.5 * 0.5 * L.c0;
+            wins.forEach((w, i) => { for (let k = 0; k < 4; k++) { const z = buit(w.ú, [...tabú, ...wins.slice(0, i).map(v => v.f), ...zones]); if (!z || z[2] - z[0] < min * 1.2 || z[3] - z[1] < min || (k && (z[2] - z[0]) * (z[3] - z[1]) < 260 * L.c0 * L.c0 * 0.5)) break; zones.push(z); } });
+            return { wins, tabú, zones, c0: L.c0, àrea: zones.reduce((s, z) => s + (z[2] - z[0]) * (z[3] - z[1]), 0) };
+        }
+        const dir = d => [[1, 0], [0, 1], [-1, 0], [0, -1]][d & 3];
+        const caixa = (p, d, w, baix, dalt) => { const [tx, ty] = dir(d), nx = ty, ny = -tx, xs = [p[0] + nx * baix, p[0] + tx * w + nx * dalt], ys = [p[1] + ny * baix, p[1] + ty * w + ny * dalt]; return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+        const av = (p, d, a, b = 0) => { const [x, y] = dir(d); return [p[0] + x * a + y * b, p[1] + y * a - x * b]; };
+        const terra = w => ({ t: 'terra', w }), gir = v => ({ t: 'gir', v }), escala = (s, n) => ({ t: 'escala', s, n });
+        const uVolgut = G => G.c0 * Math.max(1, Math.min(1.35, Math.sqrt(G.àrea / (QUANTS_MÀX * 157 * 2.1)) / G.c0));
+        const enU = (G, u) => { const e = r => r.map(v => v / u), wins = G.wins.map(w => ({ f: e(w.f), ú: e(w.ú) })); return { wins, tabú: G.tabú.map(e), casc: [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...wins.map(w => w.ú[i]))) }; };
+        const passa = (G, cos, g, d) => { if (G.tabú.some(t => toca(cos, t)) || !dins(g, G.casc)) return false; const w = G.wins.find(w => toca(g, w.f)); return !(w && d % 2 === 0 && dins(g, w.f) && !dins(g, w.ú)); };
+        const xoca = (a, b, lluny) => { const prop = lluny <= 3, c = s => prop && s.t !== 'moble' ? s.g : s.c; return toca(c(a), c(b), prop ? -0.3 : 0.8); };
+        const peça = (c, q, d) => { const l = 2 * c.n; return c.t === 'terra' ? { ...c, p: q, d, c: caixa(q, d, c.w, 0, 3), g: caixa(q, d, c.w, 0, 0.2), cos: caixa(q, d, c.w, 0, 8) }
+            : { ...c, w: l, p: q, d, c: caixa(q, d, l, c.s > 0 ? 0 : -l, c.s > 0 ? l + 3 : 3), g: caixa(q, d, l, c.s > 0 ? 0 : -l, c.s > 0 ? l : 0), cos: caixa(q, d, l, c.s > 0 ? 0 : -l, (c.s > 0 ? l : 0) + 8) }; };
+        const fiDe = s => av(s.p, s.d, s.w, s.t === 'escala' ? s.s * s.w : 0), llargada = r => r.reduce((s, c) => s + (c.w || 2 * c.n || 0), 0);
+        function ruta(p, e, pt, dt, ent, just) {
+            const t = dir(e), n = [t[1], -t[0]], D = [pt[0] - p[0], pt[1] - p[1]], a = Math.round(D[0] * t[0] + D[1] * t[1]), b_ = D[0] * n[0] + D[1] * n[1], b = just ? Math.round(b_) : 2 * Math.round(b_ / 2), k = (dt - e) & 3, B = Math.abs(b);
+            if (k === 0) { if (a < 0) return null; if (!b) return [terra(a)]; if (a >= B && B <= 28 && B % 2 === 0) { const s = ent(0, a - B); return [terra(s), escala(Math.sign(b), B / 2), terra(a - B - s)]; } const s = ent(0, a), v = b > 0 ? 3 : 1; return [terra(s), gir(v), terra(B), gir(4 - v), terra(a - s)]; }
+            if (k === 3) return a < 0 || b < 0 ? null : [terra(a), gir(3), terra(b)];
+            if (k === 1) return a < 0 || b > 0 ? null : [terra(a), gir(1), terra(-b)];
+            if (b > 0 && b < 10) return null; const r = Math.max(a, 0) + ent(1, 4), v = b > 0 ? 3 : 1; return b ? [terra(r), gir(v), terra(B), gir(v), terra(r - a)] : null;
+        }
+        function fesCasa(G0, u, mínim, vol, sal, base) {
+            let n0 = sal * 7919; const az = () => raig(n0++, 31), ent = (a, b) => a + Math.floor(az() * (b - a + 1)), e_ = r => r.map(v => v / u);
+            const G = enU(G0, u), Z = G0.zones.map(e_), àr = Z.map(z => (z[2] - z[0]) * (z[3] - z[1])), tot = àr.reduce((a, b) => a + b, 0);
+            const zonaDe = s => { const x = (s.c[0] + s.c[2]) / 2, y = (s.c[1] + s.c[3]) / 2; let m = 0, d = 1e9; Z.forEach((c, j) => { const q = Math.hypot(Math.max(0, c[0] - x, x - c[2]), Math.max(0, c[1] - y, y - c[3])); if (q < d) { d = q; m = j; } }); return m; };
+            const jaHiSón = base ? base.filter(s => s.t === 'moble') : [], falten = MENES.filter(m => !jaHiSón.some(s => s.m === m)).length;
+            if (base) vol = Math.max(falten, vol - jaHiSón.length);
+            const pes = MENES.map((m, i) => 0.35 + 1.6 * raig(i + sal * 5, 38) ** 1.5), tria_ = () => { let r = az() * pes.reduce((a, b) => a + b, 0), i = 0; while (i < 4 && (r -= pes[i]) > 0) i++; return MENES[i]; };
+            let millor = null;
+            for (let intent = 0; intent < (base ? 18 : 46); intent++) {
+                const cua = [], resta = MENES.filter(m => !jaHiSón.some(s => s.m === m)); while (resta.length < mínim) resta.push(tria_());
+                while (resta.length) { const ops = resta.filter(x => x !== cua[cua.length - 1]), l = ops.length ? ops : resta, x = l[Math.floor(az() * l.length)]; cua.push(x); resta.splice(resta.indexOf(x), 1); }
+                while (cua.length < vol) { const x = tria_(); if (x !== cua[cua.length - 1] || az() < 0.2) cua.push(x); }
+                let seg = [], p = null, e = 0, i = 0; const nts = Array(Z.length).fill(0);
+                if (base) { seg = base.slice(); const f = seg[seg.length - 1]; p = fiDe(f); e = f.d; jaHiSón.forEach(s => nts[zonaDe(s)]++); }
+                const prova = (camí, z) => {
+                    let q = p, d = e; const nous = [];
+                    const hi = s => { const tots = seg.length + nous.length; for (let j = 0; j < tots; j++) if (xoca(s, j < seg.length ? seg[j] : nous[j - seg.length], tots - j)) return false; nous.push(s); return true; };
+                    for (const c of camí) {
+                        if (c.t === 'gir') { d = (d + c.v) & 3; continue; } if (c.t === 'terra' && c.w <= 0) continue;
+                        const s = peça(c, q, d); if (!passa(G, s.cos, s.g, d)) return false;
+                        if (!hi(s)) return false; q = fiDe(s);
+                    }
+                    const M = MENA[cua[i]], c = caixa(q, d, M.w, 0, M.f * 2); if (!esVeu(G, c) || !hi({ t: 'moble', m: cua[i], w: M.w, p: q, d, c, z })) return false;
+                    seg = seg.concat(nous); p = av(q, d, M.w); e = d; i++; nts[z]++; return true;
+                };
+                const prop = () => { const r = az(), darrer = seg[seg.length - 1], hd = darrer ? MENA[darrer.m].f * 2 : 0;
+                    if (r < 0.24) return [terra(ent(0, 3))]; if (r < 0.62) return [terra(ent(0, 1)), escala(r < 0.43 ? 1 : -1, ent(2, 5)), terra(ent(0, 1))];
+                    if (r < 0.81) return [terra(hd + ent(0, 3)), gir(3), terra(ent(1, 3))]; return [terra(ent(1, 3)), gir(1), terra(ent(1, 3))]; };
+                const punt = z => { const M = MENA[cua[i]], d = ent(0, 3), W_ = d % 2 ? M.f * 2 : M.w, H_ = d % 2 ? M.w : M.f * 2, c = Z[z], x = c[0] + az() * Math.max(0, c[2] - c[0] - W_), y = c[1] + az() * Math.max(0, c[3] - c[1] - H_); return [[[x, y + H_], [x, y], [x + W_, y], [x + W_, y + H_]][d], d]; };
+                const curta = (n, z) => { const l = []; for (let k = 0; k < n; k++) { const r = ruta(p, e, ...punt(z), ent); if (r) l.push([llargada(r) + az() * 8, r]); } return l.sort((a, b) => a[0] - b[0]).some(x => prova(x[1], z)); };
+                const queden = Z.map((_, j) => j); let z = base ? zonaDe(seg[seg.length - 1]) : Math.floor(az() * Z.length), compte = 0;
+                const propera = (l, o) => { const dist = j => { const c = Z[j]; return Math.hypot(Math.max(0, c[0] - o[2], o[0] - c[2]), Math.max(0, c[1] - o[3], o[1] - c[3])); }; return l.sort((a, b) => dist(a) - dist(b) || a - b)[0]; };
+                const buides = base ? queden.filter(j => !nts[j]) : []; if (buides.length) { z = propera(buides, seg[seg.length - 1].c); compte = 1; }
+                while (queden.length && i < vol) {
+                    queden.splice(queden.indexOf(z), 1); const part = Math.max(1, Math.round(vol * àr[z] / tot)); let hiÉs = false;
+                    if (base && !compte) hiÉs = true; else if (base && nts[z] >= part && i >= falten) hiÉs = false; else if (p) hiÉs = curta(90, z); else for (let k = 0; k < 60 && !hiÉs; k++) { [p, e] = punt(z); hiÉs = prova([], z); if (!hiÉs) p = null; }
+                    let enrere = 0; const pila = [];
+                    while (hiÉs && (nts[z] < part || (base && i < falten)) && i < vol) {
+                        const era = { seg, p, e, i, n: nts[z] }; let bé = false;
+                        for (let k = 0; k < 16 && !bé; k++) bé = prova(prop(), z); bé = bé || curta(36, z);
+                        if (bé) pila.push(era); else if (pila.length && enrere++ < 4) { const v = pila.pop(); ({ seg, p, e, i } = v); nts[z] = v.n; } else break;
+                    }
+                    if (queden.length) { const l = queden.filter(j => base && !nts[j]); z = propera(l.length ? l : [...queden], Z[z]); }
+                    if (++compte > 20) break;
+                }
+                if (i < mínim) continue;
+                const avalls = new Set(seg.filter(s => s.t === 'moble').map(s => s.d)).size, escales = seg.filter(s => s.t === 'escala').length, llargs = seg.reduce((s, x) => s + (x.t === 'terra' && x.w > 8 ? x.w - 8 : 0), 0);
+                const val = nts.filter(x => x).length * 60 + i * 10 + avalls * 7 + Math.min(6, escales) * 3 - llargs * 0.35;
+                if (!millor || val > millor.val) millor = { seg, val, n: i, coberts: nts.filter(x => x).length };
+            }
+            if (!millor) return null;
+            if (base) return millor.seg;
+            return acabada(G, Z, millor.seg, u, sal, null);
+        }
+        function acabada(G, Z, seg, u, sal, suren_) {
+            let s = 0, f = 0; const té = {}, lliure = m => { const t = té[m] = té[m] || new Set(); let h = 0; while (t.has(h)) h++; t.add(h); return h; };
+            for (const x of [...seg, ...(suren_ || [])]) if (x.h !== undefined) (té[x.m] = té[x.m] || new Set()).add(x.h);
+            for (const x of seg) { x.s0 = s; s += x.w; x.f0 = x.o === undefined ? f : -1; if (x.o === undefined) f += x.w; if (x.t === 'moble' && x.h === undefined) x.h = lliure(x.m); }
+            return { seg, llarg: s, nou: f, u, n: seg.filter(x => x.t === 'moble').length, sura: suren_ || suren(G, Z, seg, lliure, sal) };
+        }
+        const mou = (r, t) => [r[0] + t[0], r[1] + t[1], r[2] + t[0], r[3] + t[1]], perU = (r, u, m = 0) => [r[0] * u + m, r[1] * u + m, r[2] * u - m, r[3] * u - m];
+        const bé = (G, s, u, t) => s.t === 'moble' || s.t === undefined ? esVeu(G, perU(mou(s.c, t), u, 2)) : passa(G, perU(mou(s.cos, t), u, u * 0.7), perU(mou(s.g, t), u, Math.min(2, u * 0.2 * 0.4)), s.d);
+        const mirallR = r => [-r[2], r[1], -r[0], r[3]];
+        const mirall = seg => seg.map(s => { const q = fiDe(s); return { ...s, p: [-q[0], q[1]], d: (4 - s.d) & 3, s: s.s && -s.s, c: mirallR(s.c), g: s.g && mirallR(s.g), cos: s.cos && mirallR(s.cos) }; }).reverse();
+        const mirallG = G => ({ ...G, wins: G.wins.map(w => ({ f: mirallR(w.f), ú: mirallR(w.ú) })), tabú: G.tabú.map(mirallR), zones: G.zones.map(mirallR) });
+        function arregla(G0, P, N, D, cop = 0) {
+            const G = { ...G0, casc: [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...G0.wins.map(w => w.ú[i]))) }, uo = P.u, uv = uVolgut(G), sal = N * 13 + (P.cops || 0) + 1 + cop * 101, quants = P.seg.filter(s => s.t === 'moble').length;
+            const x0 = Math.min(...P.seg.map(s => s.c[0])), x1 = Math.max(...P.seg.map(s => s.c[2])), y0 = Math.min(...P.seg.map(s => s.c[1])), y1 = Math.max(...P.seg.map(s => s.c[3])), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+            const passos = [0, 4, 8, 14, 22, 32, 46, 64, 90, 125, 170].flatMap(v => v ? [v, -v] : [0]), mides = [...new Set([1, 0.95, 0.9, 0.85, 0.8, 0.74, 0.66, Math.max(0.6, Math.min(1.5, uv / uo)), Math.max(0.8, Math.min(1.25, Math.sqrt(uv / uo)))])].filter(k => k >= 1 || k * uo >= 0.62 * uv);
+            let m = null;
+            for (const k of mides) { const u = k * uo, preu = 15 * Math.abs(Math.log(k)) + 30 * Math.abs(Math.log(u / uv));
+                for (const sx of passos) for (const sy of passos) {
+                    const t = [(cx * uo + D[0] + sx) / u - cx, (cy * uo + D[1] + sy) / u - cy]; let c = preu + Math.hypot(sx, sy) * 0.025, perd = 0; if (m && c >= m.c) continue;
+                    for (const s of P.seg) { if (!bé(G, s, u, t)) { if (s.t === 'moble') { c += 10; perd++; } else c += 3; } if (m && c >= m.c) break; }
+                    if (perd) { const hi = new Set(P.seg.filter(s => s.t === 'moble' && bé(G, s, u, t)).map(s => s.m)); c += (5 - hi.size) * 6; }
+                    if (!m || c < m.c) m = { c, u, t, perd };
+                } }
+            const { u, t } = m, Gu = enU(G, u); let n0 = sal * 6007; const az = () => raig(n0++, 50), ent = (a, b) => a + Math.floor(az() * (b - a + 1));
+            const trams = []; let cur = null, cua = [], trencat = false;
+            for (const s of P.seg) { const ok = bé(G, s, u, t), x = { ...s, p: [s.p[0] + t[0], s.p[1] + t[1]], c: mou(s.c, t), g: s.g && mou(s.g, t), cos: s.cos && mou(s.cos, t), o: s.s0 };
+                if (s.t !== 'moble') { cua.push(x); trencat = trencat || !ok; continue; }
+                if (!ok) { cur = null; } else if (cur && !trencat) cur.push(...cua, x); else trams.push(cur = [x]); cua = []; trencat = false; }
+            if (!trams.length) return null;
+            const mb = l => l.filter(s => s.t === 'moble').length;
+            const uneix = (A, B) => { const f = A[A.length - 1], p = fiDe(f), opcions = []; for (let k = 0; k < 24; k++) { const r = ruta(p, f.d, B[0].p, B[0].d, ent, true); if (r && llargada(r) <= 70) opcions.push([llargada(r), r]); }
+                for (const [, r] of opcions.sort((a, b) => a[0] - b[0])) { let q = p, d = f.d, va = true; const nous = []; for (const c of r) { if (c.t === 'gir') { d = (d + c.v) & 3; continue; } if (c.t === 'terra' && c.w <= 0) continue; const s = peça(c, q, d); if (!passa(Gu, s.cos, s.g, d)) { va = false; break; } nous.push(s); q = fiDe(s); }
+                    if (!va || Math.hypot(q[0] - B[0].p[0], q[1] - B[0].p[1]) > 0.1) continue; const tot = [...A, ...nous, ...B];
+                    for (let i = A.length; va && i < A.length + nous.length; i++) for (let j = 0; va && j < tot.length; j++) if (j !== i && xoca(tot[i], tot[j], Math.abs(i - j))) va = false;
+                    if (va) return tot; } return null; };
+            const senseCap = (l, n, final) => { const is = l.map((s, i) => s.t === 'moble' ? i : -1).filter(i => i >= 0); return is.length <= n ? null : final ? l.slice(0, is[is.length - 1 - n] + 1) : l.slice(is[n]); };
+            const g = trams.reduce((m, l, i) => mb(l) > mb(trams[m]) ? i : m, 0); let casa = trams[g];
+            for (let i = g + 1; i < trams.length; i++) for (let n = 0; n < 3; n++) { const B = senseCap(trams[i], n, false), r = B && uneix(casa, B); if (r) { casa = r; break; } }
+            for (let i = g - 1; i >= 0; i--) for (let n = 0; n < 3; n++) { const A = senseCap(trams[i], n, true), r = A && uneix(A, casa); if (r) { casa = r; break; } }
+            const menes = l => new Set(l.filter(s => s.t === 'moble').map(s => s.m)).size, Zu = G.zones.map(z => z.map(v => v / u)), plena = z => casa.some(s => s.t === 'moble' && toca(s.c, z)), creix = G.àrea / P.àrea > 1.22, quedats = mb(casa), més = Math.max(N > P.N ? 1 + Math.floor(raig(N, 47) * 3) : 0, Math.min(4, Zu.filter(z => !plena(z) && (z[2] - z[0]) * (z[3] - z[1]) > 500).length));
+            if (creix || més || quedats < quants || menes(casa) < 5) {
+                const perLloc = Math.round(G.àrea / (u * u * 157 * 2.1) * (0.85 + 0.3 * raig(N, 49))), vol = Math.min(QUANTS_MÀX, més + (creix ? Math.max(quants, perLloc) : Math.min(quants, Math.max(5, perLloc)))), Gm = mirallG(G); let cap = raig(sal, 52) < 0.5;
+                for (let k = 0; k < 2; k++, cap = !cap) { if (mb(casa) >= vol && menes(casa) === 5) break; const r = cap ? fesCasa(Gm, u, 0, vol, sal + k, mirall(casa)) : fesCasa(G, u, 0, vol, sal + k, casa); if (r) casa = cap ? mirall(r) : r; }
+            }
+            for (const f of MENES) { if (casa.some(s => s.m === f)) continue; const w = MENA[f].w;
+                for (const s of casa.filter(s => s.t === 'moble' && s.w >= w && casa.filter(x => x.m === s.m).length > 1).sort((a, b) => a.w - b.w)) { const i = casa.indexOf(s), e = (s.w - w) >> 1, r = s.w - w - e, l = []; let q = s.p;
+                    if (e) { l.push(peça(terra(e), q, s.d)); q = fiDe(l[0]); } const nou = { t: 'moble', m: f, w, p: q, d: s.d, c: caixa(q, s.d, w, 0, MENA[f].f * 2) }; l.push(nou); if (r) l.push(peça(terra(r), fiDe(nou), s.d));
+                    if (!esVeu(Gu, nou.c) || casa.some((x, j) => j !== i && xoca(nou, x, Math.abs(i - j)))) continue; casa = [...casa.slice(0, i), ...l, ...casa.slice(i + 1)]; break; } }
+            if (menes(casa) < 5) return cop < 4 ? arregla(G0, P, N, D, cop + 1) : null;
+            const Z = G.zones.map(z => z.map(v => v / u)); let su = P.sura.map(s => ({ ...s, x: s.x + t[0], y: s.y + t[1], c: mou(s.c, t) })).filter(s => esVeu(G, perU(s.c, u, 2)) && !casa.some(x => toca(s.c, x.c, 0.5)));
+            const pla = acabada(Gu, Z, casa, u, sal, su); if (su.length < P.sura.length && !su.length) { const té = m => { let h = 0; while (pla.seg.some(s => s.m === m && s.h === h)) h++; return h; }; pla.sura = suren(Gu, Z, pla.seg, té, sal, 1); }
+            pla.cops = (P.cops || 0) + 1; pla.quedats = quedats; pla.de = { u: uo, x: D[0] - t[0] * uo, y: D[1] - t[1] * uo };
+            const hiÉs = new Set(pla.seg.map(s => s.o)); pla.vell = P.seg.filter(s => s.t !== 'moble' && !hiÉs.has(s.s0)).map(s => ({ ...s, p: [s.p[0] + t[0], s.p[1] + t[1]] }));
+            pla.igual = Math.hypot(...D) < 0.5 && !pla.vell.length && pla.nou === 0 && pla.seg.length === P.seg.length && pla.sura.length === su.length && su.length === P.sura.length && Math.abs(u / uo - 1) < 1e-3 && Math.hypot(pla.de.x, pla.de.y) < 0.5;
+            return pla;
+        }
+        function suren(G, Z, seg, número, sal, segur) {
+            const r = raig(sal * 10 + 7, 43), quants = segur ? segur : r < 0.12 ? 2 : r < 0.45 ? 1 : 0, l = [], menes = ['sofa', 'planta', 'finestra', 'porta'].map((m, i) => [raig(sal * 10 + i, 44), m]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+            const ms = seg.filter(s => s.t === 'moble'), cx = ms.reduce((s, m) => s + m.c[0] + m.c[2], 0) / 2 / ms.length, cy = ms.reduce((s, m) => s + m.c[1] + m.c[3], 0) / 2 / ms.length;
+            for (const m of menes) { if (l.length >= quants) break; const R = Math.hypot(MENA[m].w, MENA[m].f * 2) / 2 + 1.8; let bo = null, d = -1;
+                for (let j = 0; j < 260; j++) { const z = Z[Math.floor(raig(j + sal, 45) * Z.length)], x = z[0] + raig(j + sal, 46) * (z[2] - z[0]), y = z[1] + raig(j + sal, 48) * (z[3] - z[1]), c = [x - R, y - R, x + R, y + R], q = Math.hypot(x - cx, y - cy);
+                    if (q > d && esVeu(G, c) && !seg.some(s => toca(c, s.c, 1)) && !l.some(o => toca(c, o.c))) { d = q; bo = { m, x, y, c }; } }
+                if (bo) { bo.h = número(m); l.push(bo); } }
+            return l;
+        }
+        const QUANTS_MÀX = 26;
+        function fesPla(G, N) {
+            let mínim = 5; for (let k = 2; k <= N; k++) mínim += 1 + Math.floor(raig(k, 47) * 3); mínim = Math.min(mínim, 18);
+            const lloc = 157 * 2.1, u0 = uVolgut(G);
+            for (let u = u0, k = 0; k < 13; u *= 0.91, k++) { const vol = Math.min(QUANTS_MÀX, Math.max(mínim, Math.round(G.àrea / (u * u * lloc) * (0.85 + 0.3 * raig(N, 49))))), p = fesCasa(G, u, k > 9 ? 5 : mínim, vol, N); if (p) return p; }
+            return null;
+        }
+        const suau3 = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+        function puntCru(s) {
+            s = Math.max(0, Math.min(PLA.llarg - 0.01, s)); const S = PLA.seg; let i = S.findIndex(x => s < x.s0 + x.w); if (i < 0) i = S.length - 1;
+            const x = S[i], u = s - x.s0, a = x.d * COLZE, e = Math.floor(u / 2), f = u / 2 - e, pas = x.t === 'escala' ? x.s * 2 * (x.s > 0 ? e + suau3((f - 0.45) / 0.55) : e + suau3(f / 0.55)) : 0;
+            let g = a; const R_ = 4, veí = (j, q) => { if (S[j] && S[j].d !== x.d) { let d = S[j].d * COLZE - a; d -= 2 * Math.PI * Math.round(d / (2 * Math.PI)); g += d * suau3(0.5 * Math.max(0, 1 - q / R_)); } };
+            veí(i - 1, u); veí(i + 1, x.w - u);
+            const c = Math.round(Math.cos(a)), n = Math.round(Math.sin(a)); return { x: x.p[0] + c * u + n * pas, y: x.p[1] + n * u - c * pas, g, i };
+        }
+        function puntCamí(s) { const p = puntCru(s), S = PLA.seg, prop = [p.i - 1, p.i + 1].some(j => S[j] && S[j].d !== S[p.i].d); if (!prop) return p;
+            let x = 0, y = 0; for (let k = -2; k <= 2; k++) { const q = puntCru(s + k * 1.1); x += q.x; y += q.y; } const x0 = S[p.i].s0, l = Math.min(Math.abs(s - x0), Math.abs(x0 + S[p.i].w - s)), w = 1 - suau3(l / 3); return { x: p.x + (x / 5 - p.x) * w, y: p.y + (y / 5 - p.y) * w, g: p.g }; }
+        const on = (m, h) => { const b = BLOCS.find(b => b.m === m && b.h === h); return b ? b.seg.s0 + MENA[m].peu : 0; };
+        const MENA_FASE = { toSofa: 'sofa', onSofa: 'sofa', toWindow: 'finestra', atWindow: 'finestra', toPlant: 'planta', atPlant: 'planta', leaving: 'porta', gone: 'porta', atDoor: 'porta' };
+        function faseNova(p) {
+            if (!PLA) return;
+            const perA = m => BLOCS.filter(b => b.m === m && b.seg).map(b => b.h).sort((a, b) => Math.abs(on(m, a) - sX) - Math.abs(on(m, b) - sX)), propera = m => perA(m)[0];
+            let m = MENA_FASE[p] || 'escriptori';
+            if (p === 'stand' || p === 'attentive') return;
+            if (p === 'goto') m = script && script.id !== '_home' && MENA[script.id] ? script.id : OBJC.m && Math.abs(gTo - PL) < 3 ? 'planta' : OBJC.pla && gTo === SOFA_COL ? 'sofa' : 'escriptori';
+            if (p === 'returning') { const ps = BLOCS.filter(b => b.m === 'porta' && b.seg); usa.porta = ps[Math.floor(raig(nRoll++, 33) * ps.length)].h; sX = on('porta', usa.porta); }
+            if (walking()) {
+                const ls = perA(m).slice(0, 4);
+                usa[m] = tria && tria.m === m && perA(m).includes(tria.h) ? tria.h : p === 'goto' && script && script.id !== '_home' ? propera(m) : raig(nRoll++, 34) < 0.75 ? propera(m) : ls[Math.floor(raig(nRoll++, 35) * ls.length)];
+                if (m === 'planta' && OBJC.m) { usa.planta = OBJC.hp = plantaSeva(); OBJC.hpClau = CASES.clau; }
+                tria = null; sDe = sX; sA = on(m, usa[m]); const L = Math.abs(sA - sDe); if (L > 75) hurry = true;
+                phaseLen = L < 1 ? 1 : Math.max(4, Math.min(p === 'goto' ? 32 : 64, Math.round(L / (hurry ? 5 : 2.6))));
+            } else { hurry = false; if (!BLOCS.some(b => b.m === m && b.h === usa[m] && b.seg)) usa[m] = propera(m); if (p !== 'gone') sX = on(m, usa[m]); }
+        }
+        function caràcters(b, viu) {
+            const l = [], M = MENA[b.m], fb = bgEl.textContent.split('\n'), capes = viu ? [bgEl, xatuEl, fgEl].map((e, i) => i ? e.textContent.split('\n') : fb) : null, G = b.m === 'porta' && b.oberta ? oberta : plantilla;
+            if (b.m === 'finestra') {
+                const E = ESCALA, davant = viu && phase === 'atWindow' && E.alt > 0, X0 = X0F;
+                for (let c = 0; c < 16; c++) if (davant ? c < 9 || c > 12 : !viu || c > 5) l.push(['_', c + 0.5, 1, 0]);
+                for (let c = 7; c < 15; c++) l.push(['_', c + 0.5, 11, 0]); for (let r = 1; r < 5; r++) { l.push(['|', 6.5, r * 2 + 1, 0], ['|', 15.5, r * 2 + 1, 0]); } for (let c = 7; c < 15; c++) if (!davant || c < 9 || c > 12) l.push(['_', c + 0.5, 3, 0]);
+                if (davant) {
+                    const dalt = E.mode === 'dalt', dc = dalt ? E.dc : 0, ab = dalt ? E.cuc * 2 : 0, br = dalt ? E.b : '';
+                    figura(['_==_', '(  )']).forEach(([ch, x, y]) => l.push([ch, x + X0 + dc, y - ab, 1]));
+                    figura(['', '', br ? '[||' : '[||]', '_/\\_']).forEach(([ch, x, y]) => l.push([ch, x + X0, y, 1]));
+                    if (br === '\\') l.push([br, X0 + 2.5, 3, 1]); else if (br) l.push([br, X0 + 2.5 + dc, 5 - ab, 1]);
+                    if (dalt && E.gest === 'son' && performance.now() - E.t > 1200) l.push([frame % 3 ? 'z' : 'Z', X0 + 3.5 + (frame % 3) * 0.5, 9 + (frame % 3), 1]);
+                } else if (viu) figura(['_==_', '(^^)', '[||]', '_/\\_']).forEach(([ch, x, y]) => l.push([ch, x + 3, y, 1]));
+                return l;
+            }
+            for (let r = 8 - M.f; r < 8; r++) for (let c = M.c0; c < M.c0 + M.w; c++) {
+                let s = G[r][c], ell = 0;
+                if (viu) { s = ' '; capes.forEach((f, i) => { const q = (f[r + ALT] || '')[c]; if (q && q !== ' ') { s = q; ell = i === 1 || (i === 2 && 'zZ!?'.includes(q)) ? 1 : 0; } }); }
+                if (b.m === 'escriptori' && !ell) { if (r < 4 && c < 22) continue; if (c > 34) { if (r < 7) continue; s = '_'; } }
+                if (s !== ' ') l.push([s, c - M.c0 + 0.5, (7 - r) * 2 + 1, ell]);
+            }
+            if (b.m === 'planta' && b.h === plantaSeva() && (OBJC.cuida || OBJC.alt2 || OBJC.mir)) plantaCases(l, viu, M);
+            return l;
+        }
+        function plantaSeva() {
+            const ps = BLOCS.filter(x => x.m === 'planta' && x.seg); if (OBJC.hpClau === CASES.clau && ps.some(x => x.h === OBJC.hp)) return OBJC.hp;
+            const lluny = x => Math.abs(on('planta', x.h) - sX);
+            return (ps.sort((a, b) => (b.espai || 0) - (a.espai || 0) || lluny(a) - lluny(b))[0] || {}).h;
+        }
+        function plantaCases(l, viu, M) {
+            const cel = [], alt = 8 - M.f; dibuixaPlanta((r, c, ch) => cel.push([r, c, ch]));
+            if (!viu) { const treu = new Set([...BASE, [4, 40], [5, 42]].map(([r, c]) => (c - M.c0 + 0.5) + ',' + ((7 - r) * 2 + 1))); for (let i = l.length - 1; i >= 0; i--) if (treu.has(l[i][1] + ',' + l[i][2])) l.splice(i, 1); }
+            for (const [r, c, ch] of cel) if (r < alt) l.push([ch, c - M.c0 + 0.5, (7 - r) * 2 + 1, 0, c < 40 ? -1 : c > 42 ? 1 : 0, c < 40 ? 40 - c : c > 42 ? c - 42 : -r]);
+                else if (!viu) l.push([ch, c - M.c0 + 0.5, (7 - r) * 2 + 1, 0]);
+        }
+        const figura = files => files.flatMap((f, i) => [...f].map((ch, c) => [ch, c - 1.5, (3 - i) * 2 + 1]).filter(q => q[0] !== ' '));
+        const cosCaminant = () => { const k = Math.floor(Math.abs(sX - sDe) / (hurry ? 2.2 : 1.5)), s = hurry ? RUN[k % RUN.length] : STRIDE[k % STRIDE.length]; return phase === 'stand' ? ['_==_', eyes4(), '[||]', '_/\\_'] : ['_==_', hurry ? '(OO)' : eyes4(), cup === 'hand' ? '[||c' : s.body, s.legs]; };
+        const PETITA = f => f.w < 430 || f.h < 400;
+        let naix = Date.now(); try { naix = +sessionStorage.getItem('casa-naix') || naix; sessionStorage.setItem('casa-naix', naix); } catch (e) {}
+        let lloc = null;
+        function espaiComú() {
+            const jo = PRESENCIA.marc() || { x: 0, y: 0, w: innerWidth, h: innerHeight }, jo_ = { id: PRESENCIA.id, x: 0, y: 0, w: innerWidth, h: innerHeight, vora: outerHeight - innerHeight, davant: window.DAVANT || 0, naix, lloc };
+            const altres = jo.fiable ? PRESENCIA.finestres().filter(f => f.vista === PRESENCIA.vista && f.visible && f.marc && f.marc.fiable).map(f => { const x = f.extra || {}; return { id: f.id, x: f.marc.x - jo.x, y: f.marc.y - jo.y, w: f.marc.w, h: f.marc.h, vora: x.vora ?? 88, davant: x.davant || f.des, naix: x.casaNaix || f.des, lloc: x.casaLloc || null }; }) : [];
+            const totes = [jo_, ...altres], grans = totes.filter(f => !PETITA(f));
+            return { totes, jo: jo_, org: [jo.x, jo.y], amfitrió: (grans.length ? grans : totes).sort((a, b) => a.naix - b.naix || (a.id < b.id ? -1 : 1))[0] };
+        }
+        const lletraDe = e => parseFloat(getComputedStyle(e).fontSize), doc = e => { let x = 0, y = 0, p = e; while (p) { x += p.offsetLeft; y += p.offsetTop; p = p.offsetParent; } return [x, y, x + e.offsetWidth, y + e.offsetHeight]; };
+        function diuLloc() {
+            const peu = document.querySelector('#page footer'), talk = document.getElementById('talk'), tinc = !CASES.espai, fp = doc(peu), l = { dalt: capçalera.offsetHeight, baix: tinc ? fp[1] : innerHeight - peu.offsetHeight, peu: tinc ? fp : [0, innerHeight - peu.offsetHeight, innerWidth, innerHeight] };
+            if (tinc) { const t = doc(talk), a = ample(); l.ind = doc(legendEl); l.text = [t[0], t[1], Math.max(t[0] + a * lletraDe(sayEl) * 0.555, t[0] + document.getElementById('intro').offsetWidth), t[3]]; l.c0 = stageEl.offsetWidth / COLS; l.ample = a; l.alt = fp[3]; l.estret = innerWidth <= 646; }
+            if (JSON.stringify(l) !== JSON.stringify(lloc)) { lloc = l; PRESENCIA.posa('casaLloc', l); }
+        }
+        let EN = { x: 0, y: 0, u: 1 }, elsPeu = null;
+        const aPx = (x, y) => [EN.x + x * EN.u, EN.y + y * EN.u], px = v => Math.round(v * 10) / 10 + 'px';
+        function àncora(E) { const w = PLA && E.totes.find(w => w.id === PLA.amf) || (!PLA || !CASES.anc ? E.amfitrió : null); if (w) { CASES.anc = [w.x + E.org[0], w.y + E.org[1]]; return [w.x, w.y]; } return [CASES.anc[0] - E.org[0], CASES.anc[1] - E.org[1]]; }
+        function encaixa(E) {
+            const h = E.amfitrió, S = CASES.espai ? [0, 0] : doc(stageEl), A = àncora(E), t = PLA && PLA.de ? 1 - suau3((performance.now() - CASES.neix) / 900) : 0;
+            EN = { x: A[0] - S[0], y: A[1] - S[1], u: PLA ? PLA.u : 1 }; if (t) { EN.x += PLA.de.x * t; EN.y += PLA.de.y * t; EN.u += (PLA.de.u - EN.u) * t; }
+            if (!CASES.espai || !h.lloc || !h.lloc.ind) return; const L = h.lloc, talk = document.getElementById('talk');
+            if (CASES.ampleT !== L.ample) { CASES.ampleT = L.ample; posaIntro(); }
+            legendEl.style.left = px(h.x + L.ind[0]); legendEl.style.top = px(h.y + L.ind[1]); legendEl.style.width = L.estret ? px(L.ind[2] - L.ind[0]) : ''; legendEl.style.flexDirection = L.estret ? 'row' : 'column';
+            talk.style.left = px(h.x + L.text[0]); talk.style.top = px(h.y + L.text[1]);
+        }
+        function posaEspai(E) {
+            const fora = !!E && E.amfitrió !== E.jo; if (fora === !!CASES.espai) return;
+            desaPeces(); CASES.espai = fora; document.body.classList.toggle('compartit', fora);
+            if (!fora) { CASES.ampleT = 0; for (const e of [legendEl, stageEl, document.getElementById('talk')]) e.style.left = e.style.top = e.style.width = e.style.flexDirection = ''; ampleAra = 0; posaIntro(); }
+            diuLloc(); CASES.refés = true;
+        }
+        function peuRepartit(E) {
+            elsPeu = elsPeu || [...document.querySelectorAll('#page footer a')]; const peu = document.querySelector('#page footer');
+            let meus = elsPeu, a = 0, b = 0;
+            if (E && E.totes.length > 1 && window.FRANJA) {
+                const l = E.totes.map(w => { const q = w.lloc ? w.lloc.peu : [0, w.h - 78, w.w, w.h], f = FRANJA(w, E.totes, q[1], q[3], q[0], q[2]); return { w, q, f, ample: f[1] - f[0] }; }), bons = l.filter(o => o.ample >= 230 && !PETITA(o.w)), qui = (bons.length ? bons : l.sort((x, y) => y.ample - x.ample).slice(0, 1)).sort((x, y) => x.w.x + x.f[0] - y.w.x - y.f[0] || (x.w.id < y.w.id ? -1 : 1)), i = qui.findIndex(o => o.w === E.jo);
+                meus = elsPeu.filter((_, j) => i >= 0 && Math.min(qui.length - 1, Math.floor(j * qui.length / elsPeu.length)) === i); if (i >= 0) { a = qui[i].f[0] - qui[i].q[0]; b = qui[i].q[2] - qui[i].f[1]; }
+            }
+            const pag = document.getElementById('page'), casa = !!E && !CASES.espai, me = casa ? parseFloat(pag.style.getPropertyValue('--peu-e')) || 0 : 0, md = casa ? parseFloat(pag.style.getPropertyValue('--peu-d')) || 0 : 0;
+            const hiCap = innerWidth - Math.max(a + 20, me) - Math.max(b + 20, md) >= 230, pl = a > 20 && !(hiCap && me > a + 20) ? px(a + 20) : '', pr = b > 20 && !(hiCap && md > b + 20) ? px(b + 20) : ''; if (peu.style.paddingLeft !== pl) peu.style.paddingLeft = pl;
+            for (const [k, v] of [['--peu-r', pr], ['--mes-d', b > 20 ? px(b + 24) : '']]) if (peu.style.getPropertyValue(k) !== v) peu.style.setProperty(k, v);
+        }
+        function destins(E) {
+            E = E || espaiComú(); if (CASES.n > 1) encaixa(E);
+            const c0 = stageEl.offsetWidth / COLS, f0 = stageEl.offsetHeight / ROWS_T, t = Date.now() / 1000;
+            for (const b of BLOCS) { const M = MENA[b.m], volta = g => b.a[2] + ((g - b.a[2]) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+                b.ca = [(M.c0 + M.w / 2) * c0, (b.m === 'finestra' ? 3 : ROWS_T - M.f / 2) * f0, 0, c0];
+                if (!b.v) { b.v = [0, 0, 0, 0]; b.a = b.ca.slice(); }
+                if (CASES.n < 2) { b.d = b.ca.slice(); b.d[2] = volta(0); continue; }
+                if (b.seg) { const a = b.seg.d * COLZE, v = [Math.cos(a), Math.sin(a)], n = [v[1], -v[0]], [x, y] = aPx(b.seg.p[0] + v[0] * M.w / 2 + n[0] * M.f, b.seg.p[1] + v[1] * M.w / 2 + n[1] * M.f); b.d = [x, y, volta(a), EN.u]; continue; }
+                const i = SUREN.indexOf(b), f = 1.7 * i + raig(i, 41) * 6, vol = (raig(i, 42) < 0.5 ? -1 : 1) * 0.16, [x, y] = aPx(b.buit[0], b.buit[1]);
+                b.d = [x + Math.sin(t * 0.43 + f) * 1.6 * EN.u, y + Math.sin(t * 0.31 + f * 2) * 1.6 * EN.u, volta(t * vol + f), EN.u];
+            }
+            situaZones();
+        }
+        function zones() {
+            hotsEl.querySelectorAll('.moble').forEach(e => e.remove()); if (CASES.n < 2) return;
+            const fes = (ch, b) => { const e = document.createElement('div'); e.className = 'hot moble'; e.dataset.id = ch.id;
+                e.addEventListener('mouseenter', () => { agafa(); enterHot(ch); CASES.un = b; diuCasa(); }); e.addEventListener('mouseleave', () => { leaveHot(); diuCasa(); });
+                e.addEventListener('click', ev => { ev.stopPropagation(); agafa(); tria = b && b.seg ? { m: b.m, h: b.h } : null; startChapter(ch); diuCasa(); }); hotsEl.appendChild(e); return e; };
+            for (const b of BLOCS) b.zona = fes(CHAPTERS.find(c => c.id === b.m), b);
+            CASES.zonaEll = fes(XATU_CH, null);
+        }
+        function situaZones() {
+            if (CASES.n < 2) return;
+            const Sr = stageEl.getBoundingClientRect(), fora = (x, y, w, h) => Sr.left + x - w / 2 < 0 || Sr.left + x + w / 2 > document.documentElement.clientWidth || Sr.top + scrollY + y + h / 2 > Math.max(innerHeight, document.getElementById('page').getBoundingClientRect().bottom + scrollY) || Sr.top + scrollY + y - h / 2 < 0;
+            CASES.fora = fora;
+            for (const b of BLOCS) { if (!b.zona) continue; const M = MENA[b.m], u = b.d[3], dret = b.seg ? b.seg.d % 2 === 0 : true, c = Math.max(M.w, M.f * 2) * 0.85, w = (b.seg ? dret ? M.w : M.f * 2 : c) * u, h = (b.seg ? dret ? M.f * 2 : M.w : c) * u, x = (b.seg ? b.d : b.a)[0], y = (b.seg ? b.d : b.a)[1];
+                const no = fora(x, y, w, h), k = px(x - w / 2) + px(y - h / 2) + px(w) + no; if (k !== b.kz) { b.kz = k; Object.assign(b.zona.style, { left: px(x - w / 2), top: px(y - h / 2), width: px(w), height: px(h), display: no ? 'none' : '' }); } }
+        }
+        function posaPla(pla, clau, N) {
+            const abans = CASES.n;
+            if (pla) {
+                const seguit = CASES.on && PLA && abans > 1 && pla.abans && pla.abans === CASES.clau, PV = PLA; if (!seguit) { pla.de = null; pla.vell = []; let f = 0; for (const x of pla.seg) { x.f0 = f; f += x.w; } pla.nou = f; }
+                CASES.clau = clau; PLA = pla; CASES.n = N; CASES.anc = null; document.body.classList.add('amb-cases');
+                const vells = BLOCS, agafaB = s => { const v = vells.find(b => b.m === s.m && b.h === s.h) || { m: s.m, h: s.h }; if (!v.seg || !seguit) v.neix = performance.now(); delete v.seg; v.kz = ''; return v; };
+                BLOCS = pla.seg.filter(s => s.t === 'moble').map(s => { const v = agafaB(s); v.seg = s; return v; }); SUREN = pla.sura.map(s => { const v = agafaB(s); v.buit = [s.x, s.y]; return v; }); BLOCS.push(...SUREN); CASES.neix = performance.now();
+                MOREN = seguit ? vells.filter(b => !BLOCS.includes(b) && b.a) : []; CASES.obra = CASES.neix + (seguit ? 1000 + (pla.nou ? 300 + tFront() : 0) : 2600);
+                if (!CASES.on) { CASES.entra = performance.now(); desperta(); engegaSepara(); CASES.on = true; stageEl.classList.add('cases'); CASES.ant = 0; usa = {}; requestAnimationFrame(pasCases); }
+                if (abans !== N) tEstira = performance.now();
+                const m = MENA_FASE[phase] || 'escriptori', hs = BLOCS.filter(b => b.m === m && b.seg).map(b => b.h); if (!hs.includes(usa[m])) usa[m] = hs[Math.floor(raig(N, 36) * hs.length)];
+                const ara = seguit ? PV.seg.find(x => sX < x.s0 + x.w) || PV.seg[PV.seg.length - 1] : null, nou_ = ara && pla.seg.find(x => x.o === ara.s0);
+                if (seguit && walking() && nou_) { sX += nou_.s0 - ara.s0; sDe = sX; const mt = phase === 'goto' && script && MENA[script.id] ? script.id : m; if (!BLOCS.some(b => b.m === mt && b.h === usa[mt] && b.seg)) usa[mt] = BLOCS.filter(b => b.m === mt && b.seg).sort((a, b) => Math.abs(on(mt, a.h) - sX) - Math.abs(on(mt, b.h) - sX))[0].h;
+                    sA = on(mt, usa[mt]); const L = Math.abs(sA - sDe); phaseFrame = 0; phaseLen = L < 1 ? 1 : Math.max(4, Math.min(phase === 'goto' ? 32 : 64, Math.round(L / (hurry ? 5 : 2.6)))); }
+                else if (seguit && phase === 'stand' && nou_) sX += nou_.s0 - ara.s0;
+                else if (phase === 'gone' && window.__portaP && window.__portaP()) sX = on(m, usa[m]);
+                else if (walking() || phase === 'stand' || phase === 'gone') { const s = script; sX = on(m, usa[m]); beginPhase(s && s.at ? s.at : 'work'); if (s && s.text) phaseLen = Infinity; else script = null; } else sX = on(m, usa[m]);
+                if (!CASES.amo && darrer && Date.now() - darrer.t < 1500) aplica(darrer);
+                zones();
+            } else if (CASES.on && CASES.n > 1) { CASES.clau = ''; CASES.n = 1; CASES.tFi = performance.now(); document.body.classList.remove('amb-cases'); hotsEl.querySelectorAll('.moble').forEach(e => e.remove()); }
+            else return;
+            llocEstret(); destins(); if (FLUEIX && !movent) engegaMou();
+        }
+        function llocEstret() { const m = CASES.n > 1 && !CASES.espai && innerWidth <= 646 ? Math.round(innerWidth * 0.85) + 'px' : ''; if (stageEl.style.marginBottom !== m) { stageEl.style.marginBottom = m; } }
+        function pasCases(ara) {
+            const dt = Math.min(0.04, (ara - (CASES.ant || ara)) / 1000); CASES.ant = ara; let lluny = 0;
+            const E = CASES.n > 1 ? espaiComú() : null; posaEspai(E); peuRepartit(E);
+            if (CASES.refés) { CASES.refés = false; if (FLUEIX && !movent) engegaMou(); } if (E) destins(E); else destins();
+            for (const b of BLOCS) { const k = MENA[b.m].k * (1 - 0.25 * raig(b.h * 7 + b.m.length, 37)) * (b.seg || CASES.n < 2 ? 1 : 0.4), c = 2 * Math.sqrt(k) * 0.85;
+                for (let i = 0; i < 4; i++) { if (!FLUEIX) { b.a[i] = b.d[i]; continue; } b.v[i] += ((b.d[i] - b.a[i]) * k - b.v[i] * c) * dt; b.a[i] += b.v[i] * dt; lluny = Math.max(lluny, (Math.abs(b.d[i] - b.a[i]) + Math.abs(b.v[i]) * 0.2) * (i === 2 ? 50 : 1)); } }
+            if (CASES.n < 2 && lluny < 0.4) { CASES.on = false; CASES.amo = true; BLOCS = []; SUREN = []; MOREN = []; PLA = null; stageEl.classList.remove('cases'); if (movent) engegaSepara(); else paraSepara(); measure(); return; }
+            if (!CASES.foto) requestAnimationFrame(pasCases);
+            if (frame !== frameAnt) { frameAnt = frame; tTic = ara; const t = cup; cup = 'desk';
+                [plantilla, oberta] = [false, true].map(o => { const g = blank(); renderWalls(g, null, o, false); renderDesk(g, false); renderMonitor(g); return g; }); cup = t; }
+            const R = stageEl.getBoundingClientRect(), z = R.width / (stageEl.offsetWidth || 1), cuida = phase === 'stand' && !!OBJC.m && !!OBJC.pose && usa.planta === OBJC.hp, camina = walking() || (phase === 'stand' && !cuida), hiÉs = phase !== 'gone' && CASES.n > 1;
+            if (walking()) { const u = Math.min(1, (phaseFrame + Math.min(1, (ara - tTic) / 220)) / phaseLen); sX = sDe + (sA - sDe) * (u * 0.65 + suau3(u) * 0.35); }
+            ctxV.setTransform(DPRV, 0, 0, DPRV, 0, 0); ctxV.clearRect(0, 0, llenç.width, llenç.height); ctxV.textAlign = 'center'; ctxV.textBaseline = 'alphabetic'; ctxV.fillStyle = '#fff';
+            const c0 = stageEl.offsetWidth / COLS, mida = midaCasa(); ctxV.font = mida + "px 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace"; const mt = ctxV.measureText('M'), base = (mt.fontBoundingBoxAscent - mt.fontBoundingBoxDescent) / 2, fila = stageEl.offsetHeight / ROWS_T / c0 / 2;
+            const fosc = +getComputedStyle(bgEl).opacity;
+            const pinta = (s, x, y, g, u, al, ell) => { let X = R.left + x * z, Y = R.top + y * z; if (X < -40 || Y < -40 || X > innerWidth + 40 || Y > innerHeight + 40) return; const o = window.ONA ? ONA.desplaça(X, Y) : [0, 0], e = u / c0 * z * DPRV, C = Math.cos(g) * e, S = Math.sin(g) * e;
+                if (CASES.foto) CASES.foto.push({ ch: s, x: X, y: Y, g: Math.atan2(S, C), ell });
+                ctxV.globalAlpha = al; ctxV.setTransform(C, S, -S, C, (X + o[0]) * DPRV, (Y + o[1]) * DPRV); ctxV.fillText(s, 0, base); };
+            const vidre = document.getElementById('vista');
+            const vistos = E ? [...E.totes].sort((a, b) => b.davant - a.davant || (a.id < b.id ? -1 : 1)).map(w => { const l = w.lloc, mar = Math.min(20, w.w * 0.04);
+                return { f: [w.x, w.y - w.vora, w.x + w.w, w.y + (w === E.amfitrió && l ? Math.max(w.h, l.alt) : w.h)], ú: [w.x + mar, w.y + (l ? l.dalt : 94) + 4, w.x + w.w - mar, w.y + (l ? l.baix : w.h - 78) - 6] }; }) : null;
+            const esVist = (X, Y) => { if (!vistos) return true; const w = vistos.find(w => X >= w.f[0] && X <= w.f[2] && Y >= w.f[1] && Y <= w.f[3]); return !!w && X >= w.ú[0] && X <= w.ú[2] && Y >= w.ú[1] && Y <= w.ú[3]; };
+            const pintaMoble = b => {
+                const M = MENA[b.m], [bx, by, g, u] = b.a, C = Math.cos(g), S = Math.sin(g), viu = hiÉs && !camina && b.seg && (cuida ? 'planta' : MENA_FASE[phase] || 'escriptori') === b.m && usa[b.m] === b.h;
+                b.oberta = b.m === 'porta' && usa.porta === b.h && CASES.n > 1 && (phase === 'gone' || ((phase === 'leaving' || phase === 'returning') && Math.abs(sX - on('porta', b.h)) < 9));
+                const encès = CASES.un ? CASES.un === b : !b.mor && CASES.assenyala === b.m, al = (encès ? 1 : fosc) * (b.mor ? Math.max(0, 1 - (ara - b.mor) / 450) : 1);
+                const f = CASES.n > 1 ? fila + (1 - fila) * Math.min(1, (ara - CASES.entra) / 900) : 1 + (fila - 1) * Math.min(1, (ara - CASES.tFi) / 900);
+                const e = u * z * DPRV, aMoble = () => { ctxV.setTransform(C * e, S * e, -S * e, C * e, (R.left + bx * z) * DPRV, (R.top + by * z) * DPRV); };
+                if (b.m === 'finestra' && vidre.width) { ctxV.globalAlpha = al; aMoble(); ctxV.drawImage(vidre, 6.5 - 8, (6 - 10) * f, 9, 8 * f);
+                    if (viu && phase === 'atWindow' && ESCALA.alt > 0) { const dc = ESCALA.mode === 'dalt' ? ESCALA.dc : 0, ab = ESCALA.mode === 'dalt' ? ESCALA.cuc * 2 : 0; ctxV.clearRect(X0F - 8 - 2 + dc, -(8 - ab - 6) * f, 4, (6 - ab) * f); }
+                    if (viu && CASES.n > 1) { const cs = [[-1.5, -4 * f], [7.5, -4 * f], [-1.5, 4 * f], [7.5, 4 * f]].map(([x, y]) => [R.left + (bx + (C * x - S * y) * u) * z, R.top + (by + (S * x + C * y) * u) * z]), xs = cs.map(p => p[0]), ys = cs.map(p => p[1]);
+                        CASES.vidreR = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; CASES.vidreT = ara; } }
+                if (b.m === 'escriptori' && camina && hiÉs) { aMoble(); ctxV.clearRect(10 - 11, (6 - 8) * f, 8, 6 * f); ctxV.clearRect(2 - 11, (6 - 4) * f, 16, 4 * f); }
+                const neix = Math.min(1, Math.max(0, (ara - (b.neix || 0) - 500) / 600));
+                const lloc = ll => { const t = { '-1': Infinity, 0: Infinity, 1: Infinity }; for (const [lx, ly, bd, dd] of ll) { const x = (lx - M.w / 2) * u, y = -(ly - M.f) * f * u; if (!esVist(R.left + (bx + x * C - y * S) * z, R.top + (by + x * S + y * C) * z)) t[bd] = Math.min(t[bd], dd); } if (t[0] <= 0) t[-1] = t[1] = -1; return t; };
+                if (b.m === 'planta' && b.seg && CASES.n > 1) { const ll = CAMI.filter(q => q[0] < 8 - M.f).map(([r, c]) => [c - M.c0 + 0.5, (7 - r) * 2 + 1, c < 40 ? -1 : c > 42 ? 1 : 0, c < 40 ? 40 - c : c > 42 ? c - 42 : -r]), t = lloc(ll);
+                    b.espai = ll.filter(q => q[3] < t[q[2]]).length; }
+                const cs = caràcters(b, viu), tall = lloc(cs.filter(q => q[4] !== undefined).map(q => [q[1], q[2], q[4], q[5]]));
+                for (const [s, lx, ly, ell, bd, dd] of cs) { if (bd !== undefined && dd >= tall[bd]) continue; if (s === '∫' && camina && b.seg && Math.abs(sX - b.seg.s0 - lx) < 3) continue; let a = ell ? 1 : al; if (b.m === 'finestra' && ly === 1 && !ell) { if (!b.seg) continue; a *= CASES.n > 1 ? neix : Math.max(0, 1 - (ara - CASES.tFi) / 300); }
+                    const x = (lx - M.w / 2) * u, y = -(ly - M.f) * f * u; pinta(s, bx + x * C - y * S, by + x * S + y * C, g, u, a, ell); }
+            };
+            MOREN = MOREN.filter(b => { b.mor = b.mor || ara; if (ara - b.mor > 450) { delete b.mor; return false; } pintaMoble(b); return true; });
+            BLOCS.forEach(b => { if (b.m !== 'escriptori') pintaMoble(b); });
+            if (CASES.n > 1) {
+                const front = PLA.nou ? Math.max(0, (ara - CASES.neix - 500) / tFront()) * PLA.nou : 0, desfet = (ara - CASES.neix) / 450;
+                const tros = (q, s, lx, ly) => { if (q.desfà ? lx / q.w > 1 - desfet : q.f0 >= 0 && q.f0 + lx > front) return; const a = q.d * COLZE, t = [Math.round(Math.cos(a)), Math.round(Math.sin(a))], [X, Y] = aPx(q.p[0] + t[0] * lx + t[1] * ly, q.p[1] + t[1] * lx - t[0] * ly); pinta(s, X, Y, a, EN.u, fosc); };
+                for (const q of desfet < 1 && PLA.vell ? [...PLA.seg, ...PLA.vell] : PLA.seg) { q.desfà = q.desfà || (PLA.vell || []).includes(q); if (q.t === 'terra') for (let i = 0; i < q.w; i++) tros(q, '_', i + 0.5, 1);
+                    if (q.t === 'escala') for (let i = 0; i < q.n; i++) if (q.s > 0) { tros(q, '_', i * 2 + 0.5, i * 2 + 1); tros(q, '|', i * 2 + 1.5, i * 2 + 1); } else { tros(q, '|', i * 2 + 0.5, -i * 2 - 1); tros(q, '_', i * 2 + 1.5, -i * 2 - 1); } }
+                const p = puntCamí(sX), g = p.g, C = Math.cos(g), S = Math.sin(g), [X, Y] = aPx(p.x, p.y), u = EN.u;
+                if (hiÉs && camina) {
+                    const e = u * z * DPRV; ctxV.setTransform(C * e, S * e, -S * e, C * e, (R.left + X * z) * DPRV, (R.top + Y * z) * DPRV); ctxV.clearRect(-2.5, -8, 5, 8.1);
+                    for (const [s, lx, ly] of figura(cosCaminant())) pinta(s, X + (lx * C + ly * S) * u, Y + (lx * S - ly * C) * u, g, u, 1, 1);
+                }
+                const zx = X + S * 4 * u, zy = Y - C * 4 * u, e = CASES.zonaEll; if (e) { const m = Math.abs(S) > 0.7, w = (m ? 8 : 4) * u, h = (m ? 4 : 8) * u; e.style.cssText = hiÉs && !CASES.fora(zx, zy, w, h) ? `left:${zx - w / 2}px;top:${zy - h / 2}px;width:${w}px;height:${h}px` : 'display:none'; }
+            }
+            BLOCS.forEach(b => { if (b.m === 'escriptori') pintaMoble(b); });
+            ctxV.globalAlpha = 1;
+        }
+        let tÚs = Date.now(), darrer = null, canalC = null; try { canalC = new BroadcastChannel('nissu-casa'); } catch (e) {}
+        function diuCasa() {
+            if (!canalC || !CASES.amo || CASES.n < 2) return;
+            canalC.postMessage({ esc: { fil: ESCALA.fil, alt: ESCALA.alt, mode: ESCALA.mode, gest: ESCALA.gest, gid: ESCALA.gid, b: ESCALA.b, dc: ESCALA.dc, cuc: ESCALA.cuc, t: performance.now() - ESCALA.t }, t: Date.now(), tÚs, vista: PRESENCIA.vista, clau: CASES.clau, frame, phase, phaseFrame, phaseLen, sX, sDe, sA, usa, cup, sofaAct, hurry, nRoll, roll, sofaRoll, holdCol, gFrom, gTo, scr: script && script.id, hot: CASES.assenyala || null, un: CASES.un ? [CASES.un.m, CASES.un.h] : null, obj: (({ pla, ...o }) => o)(OBJC) });
+        }
+        function aplica(d) {
+            if (d.clau !== CASES.clau) { if (mésNou(CASES.clau, d.clau)) { if (Date.now() - tDem > 400) { tDem = Date.now(); diuPla(); } } else if (Date.now() - tDem > 400) { tDem = Date.now(); canalC.postMessage({ demana: d.clau, vista: PRESENCIA.vista }); } return; }
+            if (d.esc) { const { t: dt_, ...e_ } = d.esc; Object.assign(ESCALA, e_); ESCALA.t = performance.now() - dt_; }
+            ({ frame, phase, phaseFrame, phaseLen, sX, sDe, sA, usa, cup, sofaAct, hurry, nRoll, roll, sofaRoll, holdCol, gFrom, gTo } = d);
+            if (d.obj) { Object.assign(OBJC, d.obj); OBJC.pla = d.obj.m ? [{ cicle: true }] : null; }
+            const ara = script ? script.id : null;
+            if (d.scr !== ara) { const ch = CHAPTERS.find(c => c.id === d.scr); script = ch || (d.scr ? { id: '_home', col: HOME_COL, at: 'work', text: null } : null);
+                if (ch) { markSel(ch.id); if (words[ch.id]) words[ch.id].classList.add('visited'); showSay(paràgrafs(ch.text, ample())); } else { hideSay(); markSel(null); } }
+            if ((d.hot || null) !== (CASES.assenyala || null)) { if (d.hot) enterHot(CHAPTERS.find(c => c.id === d.hot)); else leaveHot(); }
+            CASES.un = d.un ? BLOCS.find(b => b.m === d.un[0] && b.h === d.un[1]) : null;
+            compose();
+        }
+        const diuPla = () => canalC && canalC.postMessage({ pla: PLA, clau: CASES.clau, n: CASES.n, vista: PRESENCIA.vista });
+        let tDem = 0; const quanEs = c => +(c || '').split(':')[1] || 0, mésNou = (a, b) => quanEs(a) > quanEs(b) || (quanEs(a) === quanEs(b) && a > b);
+        if (canalC) canalC.onmessage = e => { const d = e.data; if (typeof PRESENCIA === 'undefined' || d.vista !== PRESENCIA.vista) return;
+            if (d.demana) { if (PLA && CASES.n > 1 && (d.demana === '*' || (CASES.amo && d.demana === CASES.clau))) diuPla(); return; }
+            if (d.pla) { if (mésNou(d.clau, CASES.clau) && !CASES.sim) posaPla(d.pla, d.clau, d.n); return; }
+            darrer = d; if (d.tÚs > tÚs && CASES.amo && !document.hasFocus()) CASES.amo = false; if (!CASES.amo && quantesPestanyes() > 1) aplica(d); };
+        function agafa() { if (typeof PRESENCIA === 'undefined') return; if (CASES.amo && CASES.on && Date.now() - tÚs < 1000) return; tÚs = Date.now(); if (!CASES.amo) { CASES.amo = true; } PRESENCIA.posa('casaÚs', tÚs); }
+        const quantesPestanyes = () => Math.min(12, +Q10.get('cases') || PRESENCIA.finestres().filter(f => f.vista === PRESENCIA.vista && f.visible).length + 1);
+        let clauVol = '', tVol = 0;
+        function miraCases() {
+            if (typeof PRESENCIA === 'undefined' || document.hidden || document.body.classList.contains('arribant')) return;
+            const fs = PRESENCIA.finestres().filter(f => f.vista === PRESENCIA.vista), N = quantesPestanyes(); CASES.sim = Q10.has('cases');
+            CASES.amo = !fs.some(f => f.visible && (f.extra && f.extra.casaÚs || f.des) > tÚs);
+            if (!CASES.on || CASES.n > 1) diuLloc();
+            if (N < 2) { if (CASES.n > 1) posaPla(null); return; }
+            const E = espaiComú(), vol = E.totes.map(w => [w.id, w.x - E.amfitrió.x, w.y - E.amfitrió.y, w.w, w.h, w.davant].map(v => typeof v === 'number' ? Math.round(v) : v) + JSON.stringify(w.lloc)).sort().join('|') + N + NUCLI.LLAVOR;
+            if (vol !== clauVol) { clauVol = vol; tVol = performance.now(); if (!PLA && canalC) canalC.postMessage({ demana: '*', vista: PRESENCIA.vista }); return; }
+            if (!CASES.amo || performance.now() - tVol < (E.amfitrió === E.jo ? 600 : 850) || CASES.fet === vol || performance.now() < (CASES.obra || 0)) return;
+            const G = geometria(E); if (!G || !G.zones.length) return; CASES.fet = vol;
+            const P = PLA, viu = P && CASES.n > 1 && P.llavor === NUCLI.LLAVOR, A = viu ? àncora(E) : null, D = viu ? [A[0] - E.amfitrió.x, A[1] - E.amfitrió.y] : null, t = viu ? D.map(v => v / P.u) : null, Gc = viu ? { ...G, casc: [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...G.wins.map(w => w.ú[i]))) } : null;
+            if (viu && P.N === N && P.amf === E.amfitrió.id && G.àrea / P.àrea < 1.22 && [...P.seg, ...P.sura].every(s => bé(Gc, s, P.u, t))) return;
+            const arr = viu ? arregla(G, P, N, D) : null; if (arr && arr.igual) { P.àrea = G.àrea; P.N = N; return; }
+            const pla = arr || fesPla(G, N); if (!pla) return; Object.assign(pla, { llavor: NUCLI.LLAVOR, àrea: G.àrea, N, amf: E.amfitrió.id, abans: arr ? CASES.clau : null });
+            posaPla(pla, NUCLI.LLAVOR + ':' + Math.max(Date.now(), quanEs(CASES.clau) + 1) + ':' + PRESENCIA.id, N); diuPla(); diuCasa();
+        }
+        addEventListener('load', () => {
+            if (typeof PRESENCIA === 'undefined') return; PRESENCIA.posa('casaÚs', tÚs); PRESENCIA.posa('casaNaix', naix); PRESENCIA.diaNou(miraCases);
+            addEventListener('focus', agafa); addEventListener('pointerdown', agafa, true); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (document.hasFocus()) agafa(); miraCases(); } });
+            legendEl.addEventListener('pointerover', agafa);
+            setTimeout(() => { miraCases(); PRESENCIA.canvi(miraCases); setInterval(miraCases, 250); }, 900);
+            addEventListener('resize', () => { if (CASES.on) { llocEstret(); destins(); } });
+        });
+        function fotoCasa() {
+            if (!CASES.on || CASES.n < 2 || !PLA) return null;
+            CASES.foto = []; pasCases(performance.now()); const signes = CASES.foto; CASES.foto = null;
+            const r = stageEl.getBoundingClientRect(), z = r.width / (stageEl.offsetWidth || 1), u = EN.u * z, W = innerWidth, H = innerHeight, aquí = b => { const x = r.left + b.a[0] * z, y = r.top + b.a[1] * z; return x > 0 && x < W && y > 0 && y < H ? [x, y] : null; };
+            const vs = BLOCS.filter(b => b.m === 'finestra' && b.seg && aquí(b)).map(b => { const [x, y] = aquí(b), d = b.seg.d, [tx, ty] = dir(d), dret = d % 2 === 0, ax = 3 * u, pu = 1 * u;
+                return { cx: x + tx * ax + ty * pu, cy: y + ty * ax - tx * pu, w: (dret ? 9 : 8) * u, h: (dret ? 8 : 9) * u }; }).sort((a, b) => Math.hypot(a.cx - W / 2, a.cy - H / 2) - Math.hypot(b.cx - W / 2, b.cy - H / 2));
+            const f = vs[0] || { cx: W / 2, cy: H / 2, w: 9 * u, h: 8 * u }; f.x = f.cx - f.w / 2; f.y = f.cy - f.h / 2;
+            const p = puntCamí(sX), i = puntCru(sX).i, px_ = s => { const q = puntCru(s), [x, y] = aPx(q.x, q.y); return [r.left + x * z, r.top + y * z]; }, peus = px_(sX), hiÉs = signes.some(c => c.ell);
+            const portes = BLOCS.filter(b => b.m === 'porta' && b.seg && aquí(b) && b.seg.d === PLA.seg[i].d).filter(b => { const j = PLA.seg.indexOf(b.seg); return PLA.seg.slice(Math.min(i, j), Math.max(i, j) + 1).every(s => s.t !== 'escala' && s.d === b.seg.d); }).sort((a, b) => Math.abs(a.seg.s0 - sX) - Math.abs(b.seg.s0 - sX));
+            return { signes, f, u, mida: Math.round(midaCasa() * u / (stageEl.offsetWidth / COLS * z) * 100) / 100, ell: hiÉs ? { peus, porta: portes[0] ? px_(on('porta', portes[0].h)) : peus, g: Math.atan2(Math.sin(p.g), Math.cos(p.g)) } : null };
+        }
+        window.CASA = { foto: fotoCasa, DOOR_BACK, DOOR_FRONT, DOOR_KNOB_COL, EXIT_COL, ALT };
+        window.addEventListener('resize', measure);
+        measure();
+        tick();
+        setInterval(tick, 220);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+        window.addEventListener('load', measure);
+        armSweep();
+    })();
+</script>
+    <script>
+    (function () {
+        const Q = new URLSearchParams(location.search), T = +Q.get('tt') || 2600, { LLEI, tinta, PHI } = NUCLI;
+        const LL = "'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace", stage = document.getElementById('stage');
+        const suau = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+        const mitja = l => [l.reduce((s, c) => s + c.x, 0) / l.length, l.reduce((s, c) => s + c.y, 0) / l.length];
+        let surt = false;
+        function patró(W, H) {
+            const NTOT = 7600, c = (Math.hypot(W, H) / 2 / 0.48) / Math.pow(NTOT, LLEI.pow), l = [];
+            for (let n = 1; n <= NTOT; n++) { const r = c * Math.pow(n, LLEI.pow), a = n * LLEI.theta + LLEI.fase, x = W / 2 + r * Math.cos(a), y = H / 2 + r * Math.sin(a);
+                if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
+                const t = tinta(n); l.push({ x, y, ch: t.ch, m: Math.round(t.cos * 0.7 * 2) / 2, a: t.alfa, fa: n * LLEI.theta }); }
+            return l;
+        }
+        function vesA(desti, enrere) {
+            if (surt) return; surt = true;
+            const W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, 2), R = window.FORA;
+            const cv = document.createElement('canvas'); cv.id = 'viatge'; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + 'px'; cv.style.height = H + 'px'; document.body.appendChild(cv);
+            const ctx = cv.getContext('2d');
+            const capes = ['bg', 'xatu', 'fg'].map(id => document.getElementById(id)), r = stage.getBoundingClientRect(), files = capes.map(c => c.textContent.split('\n')), ROWS = files[0].length, COLS = Math.max(...files[0].map(l => l.length));
+            const FC = CASA.foto(), cw = FC ? FC.u : r.width / COLS, lh = FC ? FC.u * 2 : r.height / ROWS, mida = FC ? FC.mida : parseFloat(getComputedStyle(capes[0]).fontSize), cel = [], xatu = [];
+            if (FC) FC.signes.forEach(c => (c.ell ? xatu : cel).push(c)); else for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+                const ésX = (files[1][j] || '')[i] && files[1][j][i] !== ' ';
+                let ch = ' '; for (const f of files) { const c = (f[j] || '')[i]; if (c && c !== ' ') ch = c; }
+                if (ch !== ' ') (ésX ? xatu : cel).push({ ch, i, j, x: r.left + (i + 0.5) * cw, y: r.top + (j + 0.5) * lh });
+            }
+            const f = FC ? FC.f : { x: r.left + 12.5 * cw, y: r.top + lh, w: 9 * cw, h: 4 * lh }; f.cx = f.x + f.w / 2; f.cy = f.y + f.h / 2;
+            const fX = R && R.foco ? R.foco[0] * W / R.W : W / 2, fY = R && R.foco ? R.foco[1] * H / R.H : H / 2;
+            const dinsF = (x, y) => Math.abs((x - fX) / PHI) < f.w / 2 + 4 && Math.abs((y - fY) / PHI) < f.h / 2 + 4;
+            let nou = desti === 'projectes' ? window.esqueletProjectes(W, H, (R && R.M) || 3) : desti === 'projecte' ? [] : null;
+            if (desti === 'projecte' && R && R.inici && R.inici.length) { const kx = W / R.W, ky = H / R.H; nou = R.inici.map(([x, y, ch, m, a], i) => ({ x: x * kx, y: y * ky, ch, m, a, fa: i * LLEI.theta })); }
+            if (!nou) nou = patró(W, H);
+            const col = nou.slice(); col.S = nou;
+            if (R && R.signes) { const kx = W / R.W, ky = H / R.H, CV = 40, rv = new Map();
+                nou.forEach(g => { const k_ = Math.floor(g.x / CV) + ',' + Math.floor(g.y / CV); (rv.get(k_) || rv.set(k_, []).get(k_)).push(g); });
+                R.signes.forEach(([x, y, ch, m, a], i) => { const g = { x: x * kx, y: y * ky, ch, m, a, fa: i * LLEI.theta, vell: true }; if (!dinsF(g.x, g.y)) return;
+                    let dm = 1e18; const cx = Math.floor(g.x / CV), cy = Math.floor(g.y / CV);
+                    for (let a_ = -2; a_ <= 2; a_++) for (let b_ = -2; b_ <= 2; b_++) for (const h of rv.get((cx + a_) + ',' + (cy + b_)) || []) { const d = (h.x - g.x) ** 2 + (h.y - g.y) ** 2; if (d < dm) { dm = d; g.cap = h; } }
+                    col.push(g); }); }
+            const XC = xatu.length ? mitja(xatu) : [f.cx, f.cy], S_FI = 1 / PHI, Z = 1 / S_FI - 1;
+            const marca = document.querySelector('.nav-brand-nom').getBoundingClientRect(), midaNav = R && R.xatu ? R.xatu.mida : 13;
+            const NAV = R && R.xatu ? mitja(R.xatu.signes.map(([x, y]) => ({ x, y }))) : [marca.left + 8, marca.top + 10];
+            const A = Atles(DPR), glif = A.glif, pintaG = (e, x, y, esc, g) => { if (!g || !e) return A.pinta(ctx, e, x, y, esc); ctx.save(); ctx.translate(x, y); ctx.rotate(g); A.pinta(ctx, e, 0, 0, esc); ctx.restore(); };
+            col.forEach(g => { g.gl = glif(g.ch, g.m); g.pz = (((g.fa * PHI) % 1) - 0.5) * 2; });
+            const FON = 0.14, dMax = Math.max(1, ...cel.map(c => Math.hypot(c.x - f.cx, c.y - f.cy))), PORTA_K = 0.2, SURT_K = 0.34, EN_PORTA = c => c.i >= CASA.DOOR_BACK && c.i <= CASA.DOOR_FRONT;
+            const CEL = 60, reixa = new Map(), clau = (x, y) => Math.floor(x / CEL) + ',' + Math.floor(y / CEL);
+            col.forEach(g => { const k = clau(g.x, g.y); (reixa.get(k) || reixa.set(k, []).get(k)).push(g); });
+            for (const c of cel) {
+                c.gl = glif(c.ch, mida); c.q = EN_PORTA(c) ? 0.42 : (1 - Math.hypot(c.x - f.cx, c.y - f.cy) / dMax) * 0.5;
+                let millor = null, dm = 1e18; const cx = Math.floor(c.x / CEL), cy = Math.floor(c.y / CEL);
+                for (let a = -3; a <= 3; a++) for (let b_ = -3; b_ <= 3; b_++) { const l = reixa.get((cx + a) + ',' + (cy + b_)); if (!l) continue;
+                    for (const g of l) { if (g.cel || g.vell) continue; const d = (g.x - c.x) ** 2 + (g.y - c.y) ** 2; if (d < dm) { dm = d; millor = g; } } }
+                if (millor) { millor.cel = c; c.font = millor; }
+                else if (col.S) { for (const g of col.S) { const d = (g.x - c.x) ** 2 + (g.y - c.y) ** 2; if (d < dm) { dm = d; millor = g; } } if (millor) c.font = millor; }
+            }
+            const ART = ['_==_', '(··)', '[||]', '_/\\_'], PAS = ['_==_', '(··)', '[||]', ' /\\ '], FULLA = glif('|', mida), xPorta = r.left + (CASA.EXIT_COL + 2) * cw, yCap = xatu.length ? Math.min(...xatu.map(c => c.y)) : XC[1] - lh * 1.5, xCos = xatu.length ? mitja(xatu)[0] : XC[0];
+            const vidre = document.getElementById('vista'); vidre.style.transition = 'none';
+            document.body.classList.remove('arribat'); document.body.classList.add('arribant'); stage.classList.add('viu');
+            const t0 = performance.now();
+            function fi() {
+                const resta = location.search.replace(/[?&](torna|enrere)=[^&]*/g, '').replace(/^&/, '?').replace(/^\?/, ''), amb = l => resta ? l + (l.includes('?') ? '&' : '?') + resta : l;
+                const desa = (k_, v) => { try { sessionStorage.setItem(k_, JSON.stringify(v)); } catch (e) { try { Object.keys(sessionStorage).filter(q => q.startsWith('relleu-')).forEach(q => sessionStorage.removeItem(q)); sessionStorage.setItem(k_, JSON.stringify(v)); } catch (e2) {} } };
+                const sortida = { t: Date.now(), W, H, signes: (col.S || col).map(g => [Math.round(g.x * 10) / 10, Math.round(g.y * 10) / 10, g.ch, g.m, g.a]) };
+                if (enrere) {
+                    desa('relleu-enrere', { t: Date.now(), llavor: NUCLI.LLAVOR });
+                    if (R && (R.des === 'projectes' || R.des === 'home')) desa('relleu-sortida', sortida);
+                    else if (R && R.des === 'projecte' && R.id && sortida.signes.length) desa('relleu-projecte', Object.assign({ id: R.id, inici: !!(R.inici && R.inici.length) }, sortida));
+                    history.back(); return;
+                }
+                desa('relleu-sortida', sortida);
+                if (desti === 'projectes' && (typeof PRESENCIA === 'undefined' || !PRESENCIA.finestres().length)) desa('relleu-enrere', { t: Date.now(), llavor: NUCLI.LLAVOR });
+                if (desti === 'projectes') location.href = amb(PÀGINES.projectes);
+                else location.href = amb(PÀGINES.home + '?llavor=' + NUCLI.LLAVOR);
+            }
+            function bucle(ara) {
+                const k = Math.min(1, (ara - t0) / T), b = 1 - k, e = Math.pow(suau(b), 1 / PHI), D = Math.max(0.001, e);
+                const ss = 1 / (D + Z * e + (1 - e)), sh = 1 / D, pX = f.cx + (fX - f.cx) * e, pY = f.cy + (fY - f.cy) * e, aw = f.w / 2 * sh, ah = f.h / 2 * sh, seg = ara / 1000;
+                ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+                for (const g of col) {
+                    const dx = (g.x - pX) * ss, dy = (g.y - pY) * ss, on = 1 + 0.03 * b * Math.sin(seg * 1.7 + g.fa), rx = dx * on, ry = dy * on;
+                    let x = f.cx + rx + Math.sin(seg * 0.55) * g.pz * 10 * ss * b, y = f.cy + ry; g.sx = x; g.sy = y;
+                    if (g.cel && !g.cel.fet) continue;
+                    const fora_ = Math.max(Math.abs(rx) - aw, Math.abs(ry) - ah); if (!g.cel && fora_ > 0) continue;
+                    let al = g.cel ? g.a : g.a * Math.min(1, -fora_ / 14);
+                    if (g.vell) { const w = suau(k / FON); if (w >= 1) continue; if (g.cap) { x += (g.cap.sx - x) * w; y += (g.cap.sy - y) * w; } al *= 1 - w; }
+                    else if (!g.cel) al *= suau(k / FON);
+                    ctx.globalAlpha = al;
+                    pintaG(g.gl, x, y, ss);
+                }
+                for (const c of cel) {
+                    if (c.fet) continue;
+                    const X = f.cx + (c.x - f.cx) * sh, Y = f.cy + (c.y - f.cy) * sh;
+                    if (k > PORTA_K && c.i === CASA.DOOR_KNOB_COL && c.j === 5 + CASA.ALT) continue;
+                    if (k < c.q) { if (X > -80 && X < W + 80 && Y > -80 && Y < H + 80) { ctx.globalAlpha = 1; pintaG(c.gl, X, Y, sh, c.g); } continue; }
+                    const u = suau((k - c.q) / 0.18), g = c.font;
+                    if (u >= 1) { c.fet = true; continue; }
+                    if (g) { ctx.globalAlpha = 1 + (g.a - 1) * u; pintaG(u < 0.5 ? c.gl : g.gl, X + (g.sx - X) * u, Y + (g.sy - Y) * u, u < 0.5 ? sh : ss, u < 0.5 ? c.g : 0); }
+                    else { ctx.globalAlpha = 1 - u; pintaG(c.gl, X, Y, sh, c.g); }
+                }
+                ctx.globalAlpha = 1;
+                if (k < SURT_K && (!FC || FC.ell)) {
+                    if (k > PORTA_K && !FC) for (let r_ = 3; r_ <= 7; r_++) { ctx.globalAlpha = 1; pintaG(FULLA, f.cx + (r.left + (CASA.DOOR_BACK + 1.5) * cw - f.cx) * sh, f.cy + (r.top + (r_ + CASA.ALT + 0.5) * lh - f.cy) * sh, sh); }
+                    const cam = suau(k / (SURT_K - 0.06)), l_ = FC && FC.ell, hx = l_ ? l_.peus[0] + (l_.porta[0] - l_.peus[0]) * cam + Math.sin(l_.g) * lh * 2 : xCos + (xPorta - xCos) * cam, hy = l_ ? l_.peus[1] + (l_.porta[1] - l_.peus[1]) * cam - Math.cos(l_.g) * lh * 2 : yCap + lh * 1.5, quiet = l_ && l_.porta === l_.peus, X = f.cx + (hx - f.cx) * sh, Y = f.cy + (hy - f.cy) * sh, art = !quiet && cam > 0 && cam < 1 && Math.floor(ara / 130) % 2 ? PAS : ART;
+                    ctx.globalAlpha = 1 - suau((k - (SURT_K - 0.06)) / 0.06);
+                    ctx.font = (mida * sh).toFixed(1) + 'px ' + LL; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+                    if (l_) { ctx.save(); ctx.translate(X, Y); ctx.rotate(l_.g); }
+                    art.forEach((l, j) => [...l].forEach((ch, i) => { if (ch !== ' ') ctx.fillText(ch, (l_ ? 0 : X) + (i - 1.5) * cw * sh, (l_ ? 0 : Y) + (j - 1.5) * lh * sh); }));
+                    if (l_) ctx.restore();
+                    ctx.globalAlpha = 1;
+                }
+                if (k > 0.7 && marca.width) {
+                    ctx.globalAlpha = suau((k - 0.7) / 0.25); ctx.font = midaNav + 'px ' + LL; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+                    if (R && R.xatu) for (const [x, y, ch] of R.xatu.signes) ctx.fillText(ch, x, y);
+                    else ART.forEach((l, j) => [...l].forEach((ch, i) => { if (ch !== ' ') ctx.fillText(ch, NAV[0] + (i - 1.5) * midaNav * 0.6, NAV[1] + (j - 1.5) * midaNav * 1.1); }));
+                    ctx.globalAlpha = 1;
+                }
+                if (k < 1) requestAnimationFrame(bucle); else fi();
+            }
+            requestAnimationFrame(bucle);
+        }
+        const PÀGINES = { projectes: 'projectes.html', home: 'index.html' };
+        const clic = (sel, desti) => document.querySelectorAll(sel).forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); vesA(desti); }));
+        clic('.main-header a[href$="projectes.html"]', 'projectes'); clic('.main-header a.nav-brand', 'home');
+        window.SORTIDA_LLESTA = true; if (window.CLIC_PENDENT) vesA(window.CLIC_PENDENT);
+        if (Q.get('torna')) setTimeout(() => vesA(Q.get('torna') === 'home' ? 'home' : 'projectes'), 7000);
+        if (window.FORA && window.FORA.des !== '404') { history.pushState({ casa: 1 }, ''); addEventListener('popstate', () => vesA(window.FORA.des, true)); }
+        if (Q.get('enrere') === '1') setTimeout(() => history.back(), 7000);
+        addEventListener('pageshow', e => { if (!e.persisted || !surt) return; surt = false; const c = document.getElementById('viatge'); if (c) c.remove();
+            document.body.classList.remove('arribant'); stage.classList.remove('viu'); document.getElementById('vista').style.transition = ''; });
+    })();
+</script>
+    <script src="js/presencia.js?v=20"></script>
+    <script src="js/nav-finestres.js?v=12"></script>
+</body>
+</html>

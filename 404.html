@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ca" data-vista="404">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CCKJ4mOi8re8ncpDEsIBE+n1U/OSlDq6cYOENreSzBs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquesta pàgina no existeix — Nissu Vayreda</title>
+<link rel="stylesheet" href="/css/nav.css?v=14">
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--blau); color: #fff; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+        font: var(--cos)/1.65 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace; }
+    #accions, #parla, #diu, #com { letter-spacing: 1px; }
+    #camp { position: fixed; inset: 0; width: 100%; height: 100%; }
+    body { cursor: default; } body.joc { cursor: pointer; }
+    main { position: fixed; right: 2.5rem; top: 88px; z-index: 2; }
+    #compte { position: fixed; transform: translateX(-100%); white-space: nowrap; font-size: var(--titol); line-height: 1.25; }
+    h1, p, ol { margin: 0; padding: 0; font-size: inherit; font-weight: 400; }
+    #frase { position: fixed; left: 2.5rem; top: 104px; max-width: calc(100vw - 5rem); font-size: var(--titol); line-height: 1.25; z-index: 2; } #frase span { display: inline-block; }
+    button, #accions a, #parla a { color: #fff; font: inherit; letter-spacing: inherit; background: none; border: 0; padding: .5rem .8rem; cursor: pointer; text-decoration: none; }
+    .fluix { opacity: .65; } .fluix:hover, .fluix:focus-visible { opacity: 1; }
+    a:focus-visible, button:focus-visible { outline: 1px solid #fff; outline-offset: 0; }
+    .mig { position: fixed; transform: translateX(-50%); z-index: 2; white-space: nowrap; text-align: center; }
+    #accions { display: flex; gap: .9rem; }
+    #parla { position: fixed; z-index: 2; line-height: 1.5; white-space: pre-line; } #parla a { white-space: nowrap; display: inline-block; padding: .5rem .8rem; margin: .1rem 0 0 -.8rem; }
+    #fetes { display: block; font-size: var(--titol); line-height: 1.25; letter-spacing: 0; margin-bottom: .2rem; }
+    #diu { pointer-events: none; }
+    #com, #tanca { position: fixed; z-index: 2; line-height: 1; white-space: nowrap; } #tanca { font-size: var(--titol); }
+    #com { font-size: 17px; } #com.fluix { opacity: .85; } #com.fluix:hover, #com.fluix:focus-visible { opacity: 1; }
+    #com span { font-size: var(--cos); position: absolute; left: 100%; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; } #com:hover span, #com:focus-visible span { opacity: 1; }
+    #com.fluix span { left: auto; right: 100%; }
+    .main-header nav > ul > li > a { white-space: nowrap; }
+    @media (max-width: 480px) { .main-header { padding-left: 1.25rem; padding-right: 1.25rem; } .main-header nav > ul { gap: .5rem; } #com span { display: none; } }
+    @media (max-width: 339px) { .main-header nav > ul > li > a { letter-spacing: 0; } }
+    @media (max-width: 379px) { .main-header nav > ul > li:first-child > a { white-space: normal; } }
+    footer.contacte { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none;
+        padding: 0 2.5rem calc(1.6rem + 7.2px); display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; justify-content: space-between;
+        font: var(--cos)/1.2 'Nissu Vayreda Signes', 'Nissu Vayreda Text', monospace; transition: opacity .5s ease, visibility 0s; }
+    footer.contacte a { pointer-events: auto; color: rgba(255, 255, 255, .45); text-decoration: none; letter-spacing: 1px; text-transform: lowercase; transition: color .2s; }
+    footer.contacte a:hover, footer.contacte a:focus-visible { color: #fff; }
+    body.acaba footer.contacte { transition-delay: 1.3s; }
+    body.jugant footer.contacte { opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s .25s; }
+    @media (max-width: 640px) { footer.contacte { column-gap: 1rem; } }
+    @media (max-width: 480px) { footer.contacte { padding-left: 1.25rem; padding-right: 1.25rem; } }
+    @media (max-height: 359px) { footer.contacte { display: none; } }
+    #frase, .mig, #com, #tanca, #parla, #compte, footer { transition: opacity .25s; } body.surt :is(#frase, .mig, #com, #tanca, #parla, #compte, footer.contacte) { opacity: 0 !important; transition-delay: 0s !important; pointer-events: none; }
+    [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="camp" aria-hidden="true"></canvas>
+<header class="main-header"><nav><ul>
+    <li><a href="/" class="nav-brand"><span class="nav-brand-nom">/Nissu Vayreda</span></a></li>
+    <li><a href="/projectes.html">projectes</a></li>
+    <li><a href="/about.html">sobre mi</a></li>
+    <li><a href="/papers.html">PA-PE+(s)</a></li>
+</ul></nav></header>
+<main><div id="compte" aria-hidden="true"></div></main>
+<h1 id="frase">Ups, no trobo la pàgina. He trobat una flor.</h1>
+<div id="accions" class="mig"><button id="juga">juguem?</button><a class="fluix" href="/">torna a l'inici</a></div>
+<button id="com" aria-label="com s'hi juga">?<span>com s'hi juga</span></button>
+<button id="tanca" aria-label="tanca la demostració" hidden>×</button>
+<div id="parla" hidden><p role="status"><span id="fetes"></span><span id="resum"></span></p><a class="fluix" href="/">torna a l'inici</a></div>
+<p id="diu" class="mig" role="status"></p>
+<footer class="contacte">
+    <a href="mailto:info@nissuvayreda.com">info@nissuvayreda.com</a>
+    <a href="tel:+34692084123">+34 692 084 123</a>
+    <a href="https://www.instagram.com/nissuvayreda" target="_blank" rel="noopener">instagram</a>
+    <a href="/cv.html" target="_blank">cv</a>
+    <a href="/legal.html">avís legal</a>
+</footer>
+<script src="/js/peu.js?v=1"></script>
+<script src="/js/nucli.js?v=4"></script>
+<script src="/js/presencia.js?v=20"></script>
+<script src="/js/xatu-engine.js?v=2"></script>
+<script src="/js/nav-finestres.js?v=12"></script>
+<script src="/js/joc-404.js?v=2"></script>
+<script>
+let partida = Math.floor(Date.now() / 1000) % 4096;
+const raig = (n, k) => NUCLI.raig(n + partida * 6151, k);
+const { TAU, ANGLE_AURI, tinta, suau } = NUCLI, NS = [55, 89, 89], BRAC = 800, SECA = 15;
+let F = [], ara = 0, ang = 0, vol = null, cam = null, U = 1, tAqui = 0, ox = 0, oy = 0, vx = 0, vy = 0, soltes = [], gir = 0, vgir = 0, gruix = 1, mostra = { clau: '', que: [], des: -1 }, θ = 0, banda = 1, tomb = 0, mode = 'portada', C = null, clicat = -9, sobre = '', rècord = false, saluda = 1.2, feta = '', mirada = { u: null, des: -1 };
+const $ = q => document.querySelector(q);
+const dificil = J => (J.estat === 'demo' ? 0 : 1 - Math.exp(-J.punts / 22));
+const limit = J => (J.estat === 'joc' ? (ara === 0 ? Infinity : espera(J)) : mode === 'explica' && ara === 2 ? 6 : Infinity);
+const queda = J => { const l = limit(J); return l === Infinity ? 1 : Math.max(0, 1 - Math.max(0, tAqui - 1) / (l - 1)); };
+const espera = J => (9 - 4.6 * dificil(J)) ;
+const EX = 35, EY = 56, Q = 2;
+function aparta(x, y, px, py) {
+    if (gruix < 0.05) return [x, y];
+    const c = Math.cos(gir), s = Math.sin(gir), X = x - px, Y = y - py, A = EX * gruix, B = EY * gruix;
+    const dx = (X * c + Y * s) / A, dy = (Y * c - X * s) / B, q = Math.pow(dx ** 4 + dy ** 4, 0.25); if (q >= Q || q < 1e-4) return [x, y];
+    const m = Math.sqrt(1 + q * q * (1 - 1 / (Q * Q))) / q, u = dx * m * A, v = dy * m * B; return [px + u * c - v * s, py + u * s + v * c];
+}
+function neix(J) {
+    const n = F.length, d = dificil(J), ant = F[n - 1], ρ = Math.max(74, (106 - 24 * d) * (0.88 + 0.24 * raig(n, 5)) * U);
+    const punt = t => { const q = (BRAC * U * t) / TAU + (raig(n, 6) - 0.5) * 70 * U; return [q * Math.cos(banda * t + tomb), q * Math.sin(banda * t + tomb)]; };
+    if (!ant) θ = TAU * 0.55; const θ0 = θ;
+    let [x, y] = punt(θ);
+    if (ant) { const lluny = ant.ρ + ρ + (150 + 190 * d + 70 * raig(n, 7)) * U; while (Math.hypot(x - ant.sx, y - ant.sy) < lluny) { θ += 4 / Math.hypot(x, y); [x, y] = punt(θ); } }
+    const q = ant && camp(J), [qw, qh] = !q ? [0, 0] : mode === 'explica' ? [q.w, q.h] : [J.W, J.H - 96];
+    if (q && (mode === 'explica' ? Math.min(qw, qh) < 400 : allargada(J))) { const t = (qw >= qh ? 0 : Math.PI / 2) + (raig(n, 44) - 0.5) * 0.8, L = ant.ρ + ρ + (90 + 60 * d + 50 * raig(n, 7)) * U; x = ant.sx + L * Math.cos(t); y = ant.sy + L * Math.sin(t); }
+    const f = { n, x, y, bx: x, by: y, ρ, gir: raig(n, 8) * TAU, w: (n % 2 ? -1 : 1) * (1.35 + 1.25 * d + 0.35 * raig(n, 9)), k: NS[Math.floor(raig(n, 10) * 3)],
+        t: 0, viva: 0, cop: 9, q: 0, creix: 0.55, espera: 0, visitada: !ant, lligam: -1, mou: 0, px: 0, py: 0, seques: [], batec: 0, sx: x, sy: y, θ: θ0, dx: 0, dy: 0, dvx: 0, dvy: 0 };
+    if (ant && J.estat !== 'demo') {
+        const p = J.punts, quines = [[5, 'mou'], [9, 'seques'], [14, 'batec']].filter(q => p >= q[0]).map(q => q[1]);
+        let c = p < 5 ? 0 : raig(n, 13) < 0.22 ? 0 : p < 14 ? 1 : p < 30 ? 1 + Math.floor(raig(n, 14) * 2) : 2 + Math.floor(raig(n, 14) * 2);
+        if (p === 5 || p === 9 || p === 14) { c = 0; posa(f, quines[quines.length - 1], ant, d); }
+        while (c-- > 0 && quines.length) posa(f, quines.splice(Math.floor(raig(n * 7 + c, 15) * quines.length), 1)[0], ant, d);
+    }
+    if (mode === 'explica') { if (n === 2) f.w *= 1.7; if (n === 4) posa(f, 'seques', ant, 0); }
+    F.push(f);
+}
+function posa(f, què, ant, d) {
+    if (què === 'mou') { const L = Math.hypot(f.x - ant.bx, f.y - ant.by); f.px = -(f.y - ant.by) / L; f.py = (f.x - ant.bx) / L; f.mou = (55 + 45 * d) * U; }
+    if (què === 'seques') for (let i = 0, m = f.n > 24 && raig(f.n, 16) < 0.5 ? 2 : 1; i < m; i++) f.seques.push({ a: raig(f.n, 17) * TAU + i * Math.PI, w: (raig(f.n, 18) < 0.5 ? -1 : 1) * (1.1 + 0.8 * d), r: f.ρ + 62 });
+    if (què === 'batec') f.batec = 0.72;
+}
+const onF = (f, dt = 0) => { const k = f.mou * Math.sin((f.t + dt) * 1.35); return [f.bx + f.px * k, f.by + f.py * k]; };
+const onS = (f, q, dt = 0) => { const [x, y] = onF(f, dt), a = q.a + q.w * (f.t + dt); return [x + q.r * Math.cos(a), y + q.r * Math.sin(a)]; };
+const avenç = t => U * (590 * t + 125 * (1 - Math.exp(-6 * t)));
+const xoca = (f, x, y, dt = 0) => f.seques.some(q => { const [a, b] = onS(f, q, dt); return Math.hypot(a - x, b - y) < SECA + 20; });
+function ell() {
+    if (vol) return [vol.x, vol.y];
+    return [F[ara].x + ox, F[ara].y + oy];
+}
+function arriba() {
+    const [x, y] = ell(), c = Math.cos(ang), s = Math.sin(ang), f = F[F.length - 1], g = F[ara];
+    let seca = false;
+    for (let t = 0.02; t < 1.6; t += 0.02) { const d = avenç(t), X = x + c * d, Y = y + s * d, [a, b] = onF(f, t); seca = seca || xoca(f, X, Y, t) || xoca(g, X, Y, t); if (Math.hypot(X - a, Y - b) < f.ρ * 1.1) return seca ? -1 : 1; }
+    return 0;
+}
+const deCap = () => { const g = Math.atan2(vol.s, vol.c) + Math.PI / 2; return g > Math.PI ? g - TAU : g; };
+function salta(J) {
+    const [x, y] = ell(), f = F[ara], u = F[F.length - 1], c = Math.cos(ang), s = Math.sin(ang);
+    vol = { x, y, x0: x, y0: y, c, s, t: 0, de: ara, lluny: Math.hypot(u.x - x, u.y - y) + u.ρ + 90, cau: -1 };
+    for (let i = 0; i < 13; i++) { const a = ang + (raig(f.n * 31 + i, 19) - 0.5) * 1.1, v = (170 + 330 * raig(f.n * 31 + i, 20)) * U;
+        soltes.push({ ch: tinta(f.n * 97 + i).ch, x: f.x + Math.cos(a) * f.ρ * 0.9, y: f.y + Math.sin(a) * f.ρ * 0.9, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, fase: raig(i, 21) * TAU, dura: 1.1 + 1.3 * raig(f.n * 31 + i, 22) }); }
+}
+const cau = (xoc) => { vol.cau = 0; vol.xoc = xoc; vol.vx = vol.c * 260 * U * (xoc ? -0.7 : 1); vol.vy = xoc ? -230 : -60; };
+const allargada = J => J.RU < 150 || J.W < 520;
+const escala = J => Math.max(0.62, Math.min(1, J.RU / 340));
+function comença(J) { geometria(J); desv = { clau: '', x: 0, y: 0 }; U = escala(J); banda = raig(0, 11) < 0.5 ? -1 : 1; tomb = raig(0, 12) * TAU; F = []; ara = 0; vol = null; tAqui = 0; ox = oy = vx = vy = 0; soltes = []; gir = vgir = 0; gruix = 1; cam = null; neix(J); neix(J); F[0].viva = F[0].q = 1; ang = Math.atan2(F[1].y - F[0].y, F[1].x - F[0].x) - Math.sign(F[0].w) * 2.2; }
+XatuEngine.POSES.leanR2 = ['', '    _==_', '    (··)/', '    /||', '    _/\\_', ''];
+XatuEngine.POSES.capbussa = ['', '    _==_', '   \\(··)/', '     ||', '     /\\', ''];
+const P = PRESENCIA, canal = window.BroadcastChannel ? new BroadcastChannel('nissu-404') : { postMessage() {} };
+let segueix = null, epoca = -1, desDe = Date.now(), nascut = Date.now(), hiÉs = true, viatge = null, amoVist, amoAbans, joc404 = null, tria = 0;
+let Z = [], O = { x: 0, y: 0 }, meu = [0, 0], D = null, clauGeo = '', canvi = false, tCanvi = 0, desv = { clau: '', x: 0, y: 0 }, menaAnt = '', T = {}, pos = {}, context = '', Cm = null, rat = null, camíF = null;
+const peuEl = document.querySelector('footer.contacte'); let peuDit = -1, ambPeu = true, altPeu = 0;
+const midaPeu = () => { altPeu = peuEl.offsetHeight; if (altPeu !== peuDit) { peuDit = altPeu; P.posa('peuAlt', altPeu); } }; new ResizeObserver(midaPeu).observe(peuEl); midaPeu();
+const sotaDe = z => (ambPeu ? z.p || 0 : 0);
+const visibles = () => { const jo = P.marc(), l = [{ id: P.id, x: jo.x, y: jo.y, w: innerWidth, h: innerHeight, p: altPeu }];
+    if (jo.fiable) for (const f of P.finestres()) if (f.vista === '404' && f.visible && f.marc && f.marc.fiable) l.push({ id: f.id, x: f.marc.x, y: f.marc.y, w: f.marc.w, h: f.marc.h, p: (f.extra && f.extra.peuAlt) || 0 }); return l.sort((a, b) => a.x + a.y / 2 - b.x - b.y / 2 || (a.id < b.id ? -1 : 1)); };
+const radi = (w, h) => Math.max(90, Math.min(w / 2, (h - 96) / 2) - 16);
+function esVeu(x0, y0, x1, y1) { if (Z.length < 2) return 1; let n = 0; for (let i = 0; i < 24; i++) for (let j = 0; j < 8; j++) { const x = x0 + (x1 - x0) * (i + 0.5) / 24, y = y0 + (y1 - y0) * (j + 0.5) / 8; if (Z.some(z => x > z.x && x < z.x + z.w && y > z.y + 80 && y < z.y + z.h - sotaDe(z))) n++; } return n / 192; }
+function geometria(J) {
+    const jo = P.marc(), l = segueix ? segueix.zs : visibles(), Oa = O, sol = l.length < 2, eraSol = Z.length < 2;
+    O = sol ? { x: jo.x, y: jo.y } : { x: Math.min(...l.map(z => z.x)), y: Math.min(...l.map(z => z.y)) };
+    ambPeu = J.estat !== 'joc';
+    Z = sol ? [{ id: P.id, x: 0, y: 0, w: innerWidth, h: innerHeight, p: altPeu }] : l.map(z => ({ ...z, x: z.x - O.x, y: z.y - O.y })); meu = sol ? [0, 0] : [jo.x - O.x, jo.y - O.y];
+    if (!segueix && !(sol && eraSol) && (Oa.x !== O.x || Oa.y !== O.y)) { const a = Oa.x - O.x, b = Oa.y - O.y; for (const f of F) if (f.tx !== undefined) { f.tx += a; f.ty += b; } for (const q in pos) { pos[q].x += a; pos[q].y += b; } if (Cm) { Cm.x += a; Cm.y += b; } }
+    J.W = Math.max(...Z.map(z => z.x + z.w)); J.H = Math.max(...Z.map(z => z.y + z.h)); J.RU = radi(J.W, J.H);
+    J.HU = Math.max(...Z.map(z => z.y + z.h - sotaDe(z)));
+    const tot = { X: 0, Y: 0, W: J.W, H: J.HU }, cx = J.W / 2, cy = 96 + (J.HU - 96) / 2, ρ = F[0] ? F[0].ρ : 100, fi = J.estat === 'fi';
+    let d = tot; if (Z.length > 1 && (mode === 'explica' ? esVeu(cx - J.W * 0.33, J.HU * 0.236, cx + J.W * 0.33, J.HU * 0.9) < 0.9 : fi ? esVeu(cx - 60, cy - 90, cx + 205, cy + 95) < 0.99 : esVeu(cx - ρ - 10, cy - ρ, cx + ρ + 10, cy + ρ + 100) < 0.96)) {
+        const v = z => radi(z.w, z.h - sotaDe(z)) * (z === Z[0] ? 0.65 : 1), z = Z.reduce((a, b) => (v(b) > v(a) ? b : a)); d = { X: z.x, Y: z.y, W: z.w, H: z.h - sotaDe(z), z }; }
+    D = { ...d, cx: d.X + d.W / 2, cy: d.Y + 96 + (d.H - 96) / 2, R: radi(d.W, d.H) }; J.cx = D.cx; J.cy = D.cy; J.R = D.R;
+    const c = [Z.map(z => [z.x, z.y, z.w, z.h, sotaDe(z)].map(Math.round)), mode, J.estat, tria, Math.round(ρ / 3)].join();
+    if (c !== clauGeo) { clauGeo = c; canvi = true; tCanvi = J.t; col·loca(J); }
+}
+const canto = () => Z.reduce((a, b) => (b.x + b.w > a.x + a.w ? b : a));
+const LENT = 0.55;
+function malla(J, dt, llocs) {
+    const quines = F.map((f, j) => j).filter(j => llocs[j]);
+    for (const j of quines) { const f = F[j], [x, y, R] = llocs[j]; if (f.tx !== undefined && canvi && !J.QUIET && mode !== 'explica') { f.dx += f.tx - x; f.dy += f.ty - y; f.dR = (f.dR || 0) + f.tR - R; if (Math.hypot(f.dx, f.dy) > 4000) f.dx = f.dy = 0; } f.tx = x; f.ty = y; f.tR = R; }
+    const h = dt * LENT / 3; for (let k = 0; k < 3; k++) for (const j of quines) { const f = F[j], a = F[j - 1] || f, b = F[j + 1] || f, w = 11.5 - 5 * Math.min(1, Math.abs(j - ara) / 7);
+        if (!f.dx && !f.dy && !a.dx && !b.dx) continue;
+        f.dvx += (-w * w * f.dx - 1.05 * w * f.dvx + 45 * (a.dx + b.dx - 2 * f.dx)) * h; f.dvy += (-w * w * f.dy - 1.05 * w * f.dvy + 45 * (a.dy + b.dy - 2 * f.dy)) * h; f.dx += f.dvx * h; f.dy += f.dvy * h; f.dR = (f.dR || 0) * Math.exp(-6 * h);
+        if (Math.abs(f.dx) + Math.abs(f.dy) < 0.05 && Math.abs(f.dvx) + Math.abs(f.dvy) < 0.5) f.dx = f.dy = f.dvx = f.dvy = 0; }
+}
+const molla = (o, c, v, a, dt, w = 11) => { const h = dt * LENT / 2; for (let k = 0; k < 2; k++) { o[v] = (o[v] || 0) + (w * w * (a - o[c]) - 1.3 * w * (o[v] || 0)) * h; o[c] += o[v] * h; } if (Math.abs(a - o[c]) < 0.05 && Math.abs(o[v]) < 1) { o[c] = a; o[v] = 0; } };
+function mouTextos(J, dt) {
+    const c = mode + J.estat, nou = c !== context; context = c;
+    for (const q in T) { const t = T[q], e = $(q); if (!segueix) { let p = pos[q]; if (!p || nou || J.QUIET || !p.hi) p = pos[q] = { x: t.x, y: t.y }; else { molla(p, 'x', 'vx', t.x, dt); molla(p, 'y', 'vy', t.y, dt); } p.hi = t.hi; }
+        const p = pos[q] || t, x = (p.x - meu[0]).toFixed(1) + 'px', y = (p.y - meu[1]).toFixed(1) + 'px'; if (e.style.left !== x) e.style.left = x; if (e.style.top !== y) e.style.top = y; }
+}
+function desvia(J, C, z) {
+    if (Z.length < 2) { desv = { clau: '', x: 0, y: 0 }; return; } const c = ara + '/' + F.length + '/' + clauGeo; if (c === desv.clau) return;
+    const A = F[ara], B = F[F.length - 1], mx = (A.bx + B.bx) / 2, my = (A.by + B.by) / 2, q = (f, sx, sy) => { const x = C.cx + (f.bx - mx) * z + sx, y = C.cy + (f.by - my) * z + sy, R = f.ρ * z * 0.95 + f.mou * z * 0.6; return [esVeu(x - R, y - R, x + R, y + R), Z.findIndex(k => x > k.x && x < k.x + k.w && y > k.y && y < k.y + k.h)]; };
+    let m = 1e9, t = [0, 0]; for (let i = -8; i <= 8; i++) for (let j = -4; j <= 4; j++) { const sx = i / 8 * J.W * 0.42, sy = j / 4 * J.H * 0.34, [a, za] = q(A, sx, sy), [b, zb] = q(B, sx, sy), cost = -1000 * (a + b) + 0.15 * Math.hypot(sx, sy) - (a > 0.96 && b > 0.96 && za !== zb ? 90 : 0); if (cost < m) { m = cost; t = [sx, sy]; } }
+    desv = { clau: c, x: t[0], y: t[1] };
+}
+const viu = () => { window.__tVivaPP = Date.now(); P.posa('tViva', window.__tVivaPP); };
+const juguen = si => { if (!!window.__juga404 !== si) { window.__juga404 = si; P.posa('juga404', si); if (si) viu(); } };
+addEventListener('focus', viu); addEventListener('pointerdown', () => { if (Date.now() - (window.__tVivaPP || 0) > 500) viu(); }, true); if (document.hasFocus()) viu();
+function envia(J) {
+    canal.postMessage({ de: P.id, epoca, desDe, zs: Z.map(z => ({ ...z, x: z.x + O.x, y: z.y + O.y })), F, ara, ang, vol, cam, U, tAqui, ox, oy, vx, vy, soltes, gir, vgir, gruix, mostra, θ, banda, tomb, mode, clicat, sobre, rècord, saluda, feta, mirada, partida, hiÉs, viatge, desv, pos, Cm, tria, rat, menaAnt,
+        textos: [$('#fetes').textContent, $('#resum').textContent], J: { estat: J.estat, punts: J.punts, t: J.t, tFi: J.tFi, gest: J.gest, record: J.record, explica: J.explica } });
+}
+function rep(J) {
+    const m = segueix; if (Date.now() - m.rebut > 700) { agafa(J); return; }
+    ({ F, ara, ang, vol, cam, U, tAqui, ox, oy, vx, vy, soltes, gir, vgir, gruix, mostra, θ, banda, tomb, mode, clicat, sobre, rècord, saluda, feta, mirada, partida, hiÉs, viatge, desv, pos, Cm, rat, menaAnt } = m); Object.assign(J, m.J);
+    if (tria !== m.tria) posaFrase(m.tria); ['#fetes', '#resum'].forEach((q, i) => { if ($(q).textContent !== m.textos[i]) $(q).textContent = m.textos[i]; });
+}
+function agafa(J) { epoca = segueix.epoca + 1; desDe = Date.now(); segueix = null; amoVist = window.AMO_XATU; juguen(J.estat !== 'demo'); }
+const mana = (...o) => canal.postMessage({ cap: segueix.de, ordre: o });
+function abans(J, e) {
+    if (segueix) { if (e && e.type === 'pointerdown') mana('punt', e.clientX + meu[0], e.clientY + meu[1]); else mana('barra'); return true; }
+    return J.estat === 'joc' && (!hiÉs || !!viatge);
+}
+canal.onmessage = ({ data: d }) => {
+    const J = joc404;
+    if (d.adeu) { if (segueix && segueix.de === d.adeu && J) { rep(J); agafa(J); } return; }
+    if (d.ordre) { if (d.cap !== P.id || segueix || !J) return; const [o, x, y] = d.ordre;
+        if (o === 'mx') rat = { x, y }; else if (o === 'sobre') sobre = x; else if (o === 'juga') J.juga(); else if (o === 'com') explica(J); else if (o === 'tanca') { if (mode === 'explica') portada(J); }
+        else if (J.estat === 'joc') { if (hiÉs && !viatge && !vol) { salta(J); J.gest = null; } } else if (o === 'barra') J.juga(); else fora(J, x, y); return; }
+    if (!d.F || document.hidden || !d.zs.some(z => z.id === P.id)) return;
+    if (segueix ? d.de === segueix.de || d.epoca > segueix.epoca : epoca < d.epoca || (epoca === d.epoca && (d.desDe < desDe || (d.desDe === desDe && d.de < P.id)))) { if (!segueix) juguen(false); segueix = d; d.rebut = Date.now(); }
+};
+const adeu = () => { if (!segueix) canal.postMessage({ adeu: P.id }); };
+addEventListener('pagehide', adeu); document.addEventListener('visibilitychange', () => { if (document.hidden) adeu(); else { segueix = null; epoca = -1; nascut = desDe = Date.now(); } });
+function quiHiHa() {
+    const l = P.finestres().filter(f => f.vista === '404' || (f.visible && /^(index|projectes|about|project-)/.test(f.vista))); if (!l.length) return;
+    const tv = f => (f.extra && f.extra.tViva) || 0; hiÉs = false; amoVist = amoAbans = l.sort((a, b) => (b.vista === '404') - (a.vista === '404') || tv(b) - tv(a))[0].id;
+}
+const miraAmagada = () => { if (document.hidden && hiÉs && window.AMO_XATU && window.AMO_XATU !== P.id) { hiÉs = false; viatge = null; amoAbans = window.AMO_XATU; } };
+P.canvi(miraAmagada); setInterval(miraAmagada, 250);
+let dit404 = null, tEspera = 0;
+function haSortit() {
+    const casa = P.finestres().some(f => f.vista === 'about' && f.visible && f.extra && f.extra.porta && f.extra.porta.estat === 'casa'); if (!casa) { tEspera = 0; return true; }
+    if (!tEspera) tEspera = Date.now(); if (Date.now() - tEspera < 3600) return false; tEspera = 0; return true;
+}
+function onÉs(J, lx, ly) {
+    const amo = window.AMO_XATU, ara_ = Date.now(), té = !amo || Z.some(z => z.id === amo);
+    if (!segueix) {
+        if (amo !== amoVist) { if (amoVist) amoAbans = amoVist; amoVist = amo; }
+        const centre = id => { const f = P.finestres().find(g => g.id === id && g.visible && g.marc && g.marc.fiable), p = f && f.vista === 'about' && f.extra && f.extra.porta && f.extra.porta.c; return f && P.marc().fiable ? (p ? [f.marc.x + p[0], f.marc.y + p[1]] : [f.marc.x + f.marc.w / 2, f.marc.y + f.marc.h / 2]) : null; };
+        const va = (mena, de, a) => { viatge = { mena, de, a, t0: ara_, dur: Math.max(650, Math.min(1500, Math.hypot(a[0] - de[0], a[1] - de[1]) * 1.25)) }; }, aquí = [O.x + lx, O.y + ly];
+        if (!viatge) {
+            if (hiÉs && !té && !(J.estat === 'joc' && vol)) { const c = centre(amo); if (c) va('surt', aquí, c); else { hiÉs = false; P.posa('xatuFora', ara_); } }
+            else if (!hiÉs && té && (epoca > 0 || Z.length < 2) && haSortit()) va('entra', (!Z.some(z => z.id === amoAbans) && centre(amoAbans)) || [aquí[0] + (lx < J.W / 2 ? 1 : -1) * D.W * 0.18, O.y + D.Y - 90], aquí); }
+        if (!viatge) { if (!hiÉs) gruix = 0; else if (J.estat !== 'fi') gruix = Math.min(1, gruix + 0.08); }
+    }
+    const tinc = !segueix && (hiÉs || !!viatge); if (tinc !== dit404) { dit404 = tinc; P.posa('teXatu', tinc); }
+    if (!viatge) return [lx, ly];
+    const v = viatge, q = Math.max(0, Math.min(1, (ara_ - v.t0) / v.dur)), a = v.mena === 'entra' ? [O.x + lx, O.y + ly] : v.a, e = suau(q), gira = Math.atan2(a[1] - v.de[1], a[0] - v.de[0]) + Math.PI / 2;
+    gir = (gira > Math.PI ? gira - TAU : gira) * suau(Math.min(1, q / 0.16)) * (1 - suau(Math.max(0, (q - 0.86) / 0.14))); gruix = 1;
+    if (q >= 1 && !segueix) { viatge = null; gir = 0;
+        if (v.mena === 'entra') { hiÉs = true; if (J.estat !== 'fi' && F[ara]) F[ara].cop = 0; J.fes(['crouch', 0.16], ['happy', 0.5]); saluda = J.t + 2; } else { hiÉs = false; P.posa('xatuFora', ara_); } }
+    return [v.de[0] + (a[0] - v.de[0]) * e - O.x, v.de[1] + (a[1] - v.de[1]) * e - O.y];
+}
+const FRASES = [
+    'Ups, no trobo la pàgina. He trobat una flor.',
+    'Ep, aquesta pàgina no hi és. He mirat a sota i tot.',
+    "Ai, aquí hi havia d'haver una pàgina. Jo no he estat.",
+    'Ui, la pàgina que busques no hi és. Jo sí.',
+    'Ups, no trobo la pàgina. Els colzes tampoc.',
+    "Vaja, aquesta pàgina no existeix. En Ramonet tampoc l'ha vista.",
+    "Ai, s'ha perdut la pàgina. Si la veus, digues-li que torni.",
+    'Ep, no trobo la pàgina. Potser és dimecres.'
+];
+const joc = {
+    nom: 'flors',
+    botons: true,
+    demo(J) { mode = 'portada'; J.explica = false; comença(J); },
+    nova() { partida++; },
+    abans: (J, e) => abans(J, e),
+    inicia(J) {
+        if (mode === 'portada') { mode = ''; geometria(J); tAqui = 0; F.length = 1; θ = TAU * 0.55; neix(J); ang = Math.atan2(F[1].y - F[0].y, F[1].x - F[0].x) - Math.sign(F[0].w) * 2.2; } else { mode = ''; comença(J); }
+        juguen(true); menaAnt = ''; J.explica = false; clicat = J.t; sobre = '';
+    },
+    canvia() {},
+    fora: (J, e) => fora(J, e.clientX + meu[0], e.clientY + meu[1]),
+    clic(J) { if (!vol && hiÉs && !viatge) { salta(J); J.gest = null; } },
+    pas(J, dt) {
+        if (segueix) return;
+        if (J.estat === 'joc' && (!hiÉs || viatge)) { for (const f of F.slice(-3)) { f.gir += f.w * dt; f.cop += dt; } return; }
+        for (let i = Math.max(0, F.length - 40); i < F.length; i++) { const f = F[i]; f.gir += f.w * dt * (f.batec && i === ara ? 1 + f.batec * Math.sin(f.cop * 3.4) : 1); f.cop += dt; f.t += dt; [f.x, f.y] = onF(f); if (f.visitada && f.viva < 1) f.viva = Math.min(1, f.viva + dt / 0.5); }
+        for (const p of soltes) { p.t += dt; const e = Math.exp(-2.2 * dt); p.vx *= e; p.vy = p.vy * e + 26 * dt; p.x += (p.vx + 22 * Math.sin(p.t * 4 + p.fase)) * dt; p.y += (p.vy + 14 * Math.cos(p.t * 3.1 + p.fase)) * dt; }
+        soltes = soltes.filter(p => p.t < p.dura);
+        if (viatge && viatge.mena === 'entra') return;
+        const u = F[F.length - 1];
+        if (mode === 'portada') { gir = 0; const a = escala(J); if (Math.abs(a - U) > 0.002) { const abans = U; U += (a - U) * (1 - Math.exp(-7 * LENT * dt)); F[0].ρ = Math.max(74, F[0].ρ * U / abans); } return; }
+        reordena(J);
+        if (vol) {
+            vol.t += dt;
+            if (vol.cau >= 0) {
+                vol.cau += dt; const e = Math.exp(-2.4 * dt); vol.vx *= e; vol.vy = Math.min(620, vol.vy + 700 * dt);
+                vol.x += (vol.vx + 95 * Math.sin(vol.cau * 7)) * dt; vol.y += vol.vy * dt;
+                if (vol.cau > 0.2) { const o = 0.35 * Math.sin(vol.cau * 7); vgir += (-60 * (gir - o) - 9 * vgir) * dt; gir += vgir * dt; }
+                if (vol.cau > 2.2 || (cam && C.cy + (vol.y - cam[1]) * cam[2] > C.baix + 80)) {
+                    if (J.estat === 'joc') { let abans = 0; try { abans = +localStorage.getItem('nissu-404-flors') || 0; } catch (e) {}
+                        rècord = J.punts > abans; J.perd(); $('#fetes').textContent = quantes(J.punts + 1); $('#resum').textContent = (rècord ? 'És el teu\nrècord!' : J.punts < J.record ? `El teu rècord\nés de ${J.record + 1}.` : J.punts ? 'Com el teu\nrècord.' : ''); gruix = 0; gir = vgir = 0;
+                        J.fes(['gone', 0.5], ['lift4', 0.34], ['lift3', 0.34], ['lift2', 0.34], ...(rècord ? [['check', 0.8], ['celebrate', 0.7], ['check', 0.8]] : [['dizzy', 0.9], ['suspicious', 1.4]])); }
+                    else comença(J); }
+                return;
+            }
+            gir += (deCap() - gir) * (1 - Math.exp(-dt * 20));
+            const d = avenç(vol.t); vol.x = vol.x0 + vol.c * d; vol.y = vol.y0 + vol.s * d;
+            if (xoca(u, vol.x, vol.y) || xoca(F[vol.de], vol.x, vol.y)) { cau(true); vgir = 0; J.fes(['pain', 0.24], ['jumpShock', 0.42]); return; }
+            if (Math.hypot(vol.x - u.x, vol.y - u.y) < u.ρ * 1.1) {
+                const i = F.length - 1; ang = Math.atan2(vol.y - u.y, vol.x - u.x);
+                ox = vol.x - u.x; oy = vol.y - u.y; vx = vol.c * 590 * U; vy = vol.s * 590 * U; ara = i; vol = null; tAqui = 0; u.cop = 0;
+                u.visitada = true; u.lligam = i - 1; if (J.estat === 'joc') J.suma();
+                vgir = 0; J.fes(['capbussa', 0.14], ['crouch', 0.16], ...(NUCLI.FIBS.includes(J.punts + 1) && J.punts > 1 ? [['celebrate', 0.5], ['happy', 0.24]] : [['happy', 0.24]])); neix(J);
+            } else if (d > vol.lluny) cau(false);
+            return;
+        }
+        for (let k = 0; k < 2; k++) { const h = dt / 2; vx += (-190 * ox - 17 * vx) * h; vy += (-190 * oy - 17 * vy) * h; ox += vx * h; oy += vy * h;
+            if (F[ara].cop > 0.12) { vgir += (-150 * gir - 15 * vgir) * h; gir += vgir * h; } }
+        const f = F[ara]; ang += f.w * dt * (f.batec ? 1 + f.batec * Math.sin(f.cop * 3.4) : 1); tAqui += dt;
+        if (J.estat === 'demo') {
+            if (ara >= 5 && tAqui > 1.4) return comença(J);
+            if (tAqui > (ara === 2 ? 3.3 : 1.3) && arriba() === 1 && Math.cos(Math.atan2(u.y - f.y, u.x - f.x) - ang) > (u.seques.length ? 0.97 : 0.993)) { clicat = J.t; salta(J); }
+        }
+        if (tAqui > limit(J)) { const [x, y] = ell(); vol = { x, y, c: 0, s: 0, t: 0, de: ara, cau: -1 }; cau(false); J.fes(['shock', 0.24]); }
+    },
+    pinta(J, dt) {
+        if (segueix) rep(J); if (!segueix && epoca < 0 && Date.now() - nascut > 600) epoca = 1;
+        geometria(J); const s = joc.textos(J); if ($('#diu').textContent !== s) $('#diu').textContent = s;
+        J.vist = meu; J.ctx.save(); J.ctx.translate(-meu[0], -meu[1]); pintaTot(J, dt); J.ctx.restore(); mouTextos(J, dt); canvi = false;
+        if (!segueix && Z.length > 1 && !document.hidden) envia(J);
+    },
+    textos(J) {
+        return J.estat === 'joc' && !J.punts ? 'clica' : '';
+    }
+};
+const mides = {}, midaDe = q => { const e = $(q), t = e.textContent; if (!mides[q] || mides[q].t !== t || !mides[q].w) mides[q] = { t, w: e.offsetWidth, h: e.offsetHeight }; return mides[q]; };
+let llocDiu = null;
+function caixes(J) {
+    const l = [], p = pos['#compte']; if (p) { const m = midaDe('#compte'); l.push({ left: p.x - m.w, right: p.x, top: p.y, bottom: p.y + m.h }); }
+    if (!J.punts && llocDiu) { const m = midaDe('#diu'); l.push({ left: llocDiu[0] - m.w / 2, right: llocDiu[0] + m.w / 2, top: llocDiu[1], bottom: llocDiu[1] + m.h }); } return l;
+}
+const COS = [], SIN = []; for (let i = 0; i < 400; i++) { COS.push(Math.cos(i * ANGLE_AURI)); SIN.push(Math.sin(i * ANGLE_AURI)); }
+let tintes = new Map(), diaT = null;
+const tintaDe = f => { if (diaT !== NUCLI.LLAVOR) { diaT = NUCLI.LLAVOR; tintes = new Map(); } let l = tintes.get(f.n); if (!l || l.length < f.k) { l = []; for (let i = 0; i < f.k; i++) l.push(tinta(f.n * 97 + i)); tintes.set(f.n, l); } return l; };
+function pintaTot(J, dt) {
+        const seg = !!segueix, fi = J.estat === 'fi', expl = mode === 'explica', port = mode === 'portada'; C = camp(J, dt);
+        if (fi && !J.QUIET && !seg) for (const f of F) { f.gir += f.w * dt; f.t += dt; }
+        if (!seg) for (let j = fi ? 0 : Math.max(0, F.length - 60); j < F.length; j++) { const f = F[j];
+            if (j === ara && !vol && !fi) { f.q = Math.min(f.q + dt / 0.55, queda(J)); f.creix = 2.4; f.espera = 1.6; }
+            else if (f.q < 1) { if (f.espera > 0) f.espera -= dt; else f.q = Math.min(1, f.q + dt / f.creix); } }
+        const V_ = port ? [F[0]] : [F[ara], F[F.length - 1]], mes = f => Math.max(f.seques.length ? 80 : 0, f.mou);
+        let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const f of V_) { const m = f.ρ + mes(f); a = Math.min(a, f.bx - m); b = Math.max(b, f.bx + m); c = Math.min(c, f.by - m); d = Math.max(d, f.by + m); }
+        const on = [(a + b) / 2, (c + d) / 2, Math.max(expl ? (C.W < 420 ? 0.4 : 0.5) : 0.66, Math.min(1, (C.W - 80) / (b - a), (2 * C.R + 24) / (d - c)))];
+        if (!port && !expl && !fi && !seg) { desvia(J, C, on[2]); on[0] -= desv.x / on[2]; on[1] -= desv.y / on[2]; }
+        cam = cam || on; if (!fi && !seg) { const e = 1 - Math.exp(-dt * 4.2); cam = cam.map((v, i) => v + (on[i] - v) * e); }
+        if (!fi && !port && !seg && Z.length < 2 && !(vol && vol.cau >= 0)) { const [x, y] = ell(), mx = (C.W / 2 - 60) / cam[2], my = Math.max(0, C.baix - C.cy - (expl ? 60 : 96)) / cam[2]; cam[0] = Math.max(x - mx, Math.min(x + mx, cam[0])); cam[1] = Math.max(y - my, Math.min(y + my, cam[1])); }
+        const veu = (x, y, m) => x > -m && x < J.W + m && y > -m && y < J.H + m, tapen = J.estat === 'joc' ? caixes(J) : [],
+            net = (x, y) => (expl && x > C.x + C.w - 156 && x < C.x + C.w - 48 && y > C.y + C.h - 74 && y < C.y + C.h - 26 ? 0.12 : tapen.some(q => x > q.left - 12 && x < q.right + 12 && y > q.top - 12 && y < q.bottom + 12) ? 0.12 : 1);
+        const X = x => C.cx + (x - cam[0]) * cam[2], Y = y => C.cy + (y - cam[1]) * cam[2], zm = cam[2];
+        const llocs = new Array(F.length); let corona = null;
+        if (fi) { let r0 = 1e9, r1 = 0; for (const f of F) if (f.visitada) { const r = Math.hypot(f.x, f.y); r0 = Math.min(r0, r); r1 = Math.max(r1, r); }
+            const forat = J.R < 230 ? J.R : Math.max(196, J.R * 0.56), e = Math.min(0.36, Math.max(0, J.R - 24 - forat) / Math.max(1, r1 - r0)); corona = { p: J.R < 230 || Z.length > 1 ? camíFinal(J, J.punts + 1) : null, r0, forat, e, m: suau(Math.min(1, (J.t - J.tFi) / 1.3)) }; }
+        F.forEach((f, j) => { let x = X(f.x), y = Y(f.y), R = f.ρ * zm;
+            if (corona && corona.p && f.visitada) { const { R: rp } = corona.p, m = corona.m, d = corona.p.a((j + 0.5) / (J.punts + 1)); if (d) { x += (d[0] - x) * m; y += (d[1] - y) * m; R += (rp - R) * m; } else R = 0; }
+            else if (corona && f.visitada) { const r = Math.hypot(f.x, f.y), t = Math.atan2(f.y, f.x), q = corona.forat + (r - corona.r0) * corona.e, m = corona.m;
+                const gran = Math.min(32, 0.42 * 380 * U / r * q, r > corona.r0 + BRAC * U * 0.8 || corona.e < 0.36 ? Math.max(2, 0.42 * BRAC * U * corona.e) : 32), petita = J.R < 230 ? Math.max(gran, 13) : J.R < 320 ? Math.max(gran, 9) : gran;
+                let fx = J.cx + q * Math.cos(t); const fy = J.cy + q * Math.sin(t);
+                if (dins(J, fx, fy, petita)) fx = J.cx + (fx < J.cx ? -1 : 1) * (MIG.w + petita);
+                x += (fx - x) * m; y += (fy - y) * m; R += (petita - R) * m; }
+            llocs[j] = [x, y, R]; });
+        if (!seg) malla(J, dt, llocs); F.forEach((f, j) => { const l = llocs[j]; if (l[2]) { l[0] += f.dx; l[1] += f.dy; l[2] = Math.max(2, l[2] + (f.dR || 0)); } });
+        const [mx_, my_] = [F[ara].dx, F[ara].dy];
+        let px, py;
+        if (fi) { gruix = 0; const p = pos['#parla']; px = p && context === mode + 'fi' ? p.x - 62 : migX(J); py = (p && context === mode + 'fi' ? p.y + 66 : J.cy) + MIG.y; }
+        else { const [ex, ey] = ell(); px = X(ex) + mx_; py = Y(ey) + my_;
+            if (vol && vol.cau < 0) { const k = Math.sin(Math.min(1, vol.t / 0.7) * Math.PI); px += -vol.s * 6 * Math.sin(vol.t * 9) * k; py += vol.c * 6 * Math.sin(vol.t * 9) * k; }
+            else if (!vol) { const k = port ? 0 : 1; px += 7 * Math.cos(ang) * k + 2 * Math.sin(J.t * 1.7); py += 5 * Math.sin(ang) * k + 3.5 * Math.sin(J.t * 2.6); } }
+        [px, py] = onÉs(J, px, py); const veig = !fi && !port && !vol && hiÉs && !viatge ? arriba() : 0, bona = veig === 1;
+        if (expl) { J.ctx.save(); J.ctx.beginPath(); J.ctx.rect(C.x, C.y, C.w, C.h); J.ctx.clip(); }
+        if (!port) for (const [j, f] of F.entries()) if (f.lligam >= 0) { const [x0, y0, ra] = llocs[f.lligam], [x1, y1, rb] = llocs[j]; if (Math.max(x0, x1) < 0 || Math.min(x0, x1) > J.W || Math.max(y0, y1) < 0 || Math.min(y0, y1) > J.H) continue;
+            const L = Math.hypot(x1 - x0, y1 - y0), l = L - ra - rb, n = Math.floor(l / (fi ? 11 : 17));
+            if (corona && corona.p) { const p = corona.p, N = J.punts + 1, g = F[f.lligam], s0 = (f.lligam + 0.5) / N, ds = (j - f.lligam) / N, l_ = ds * p.llarg, n_ = Math.floor((l_ - ra - rb) / 11), m = corona.m;
+                for (let i = 1; i < n_; i++) { const t = (ra + (l_ - ra - rb) * i / n_) / l_, q = p.a(s0 + ds * t); if (!q) continue; const xr = x0 + (x1 - x0) * t, yr = y0 + (y1 - y0) * t, xc = q[0] + g.dx + (f.dx - g.dx) * t, yc = q[1] + g.dy + (f.dy - g.dy) * t, ax = xr + (xc - xr) * m, ay = yr + (yc - yr) * m; if (!tapat(J, ax, ay)) J.signe('·', ax, ay, 14, 0.7); } continue; }
+            for (let i = 1; i < n; i++) { const t = (ra + l * i / n) / L, [ax, ay] = aparta(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, px, py); if (!tapat(J, ax, ay)) J.signe('·', ax, ay, fi ? 14 : 17, 0.7 * net(ax, ay)); } }
+        F.forEach((f, j) => {
+            if ((fi && (!f.visitada || !llocs[j][2])) || (port && j)) return;
+            const [x0, y0, R] = llocs[j]; if (x0 < -R || x0 > J.W + R || y0 < -R || y0 > J.H + R) return;
+            const k = fi ? Math.max(3, Math.min(f.k, Math.round(f.k * (R / 24) ** 2))) : f.k;
+            const cos = fi ? Math.max(5, Math.min(18, 1.5 * R / Math.sqrt(k))) : Math.max(5, Math.min(18, 1.5 * f.ρ / Math.sqrt(f.k))) * zm;
+            const tin = tintaDe(f), cg = Math.cos(f.gir), sg = Math.sin(f.gir), ca = Math.cos(ang), sa = Math.sin(ang), tou = v => Math.max(-0.6 * R, Math.min(0.6 * R, v)), tx = tou(f.dx * 0.45), ty = tou(f.dy * 0.45);
+            for (let i = 0; i < k; i++) {
+                const hi = Math.min(1, (f.q * (k + 6) - i) / 6); if (hi <= 0) break;
+                const u = Math.sqrt((i + 0.5) / k), s = tin[i], c = cg * COS[i] - sg * SIN[i], n = sg * COS[i] + cg * SIN[i];
+                let r = R * u;
+                if (j === ara && !vol && !fi && !port && hiÉs && !viatge) { const g = c * ca + n * sa; if (g > 0) r += R * 0.42 * u * u * Math.pow(g, 14); }
+                if (f.cop < 1.4 && !fi) r += 13 * zm * Math.exp(-3.6 * f.cop) * Math.sin(17 * f.cop - 5 * u);
+                const u2 = u * u, [x, y] = aparta(x0 + r * c + tx * u2, y0 + r * n + ty * u2, px, py);
+                const llum = f.visitada && j !== ara && !fi ? 0.22 : f.visitada ? 0.7 + 0.3 * suau(f.viva * 1.8 - u * 0.8) : (bona ? 1 : expl ? 0.5 : 0.7);
+                J.signe(s.ch, x, y, cos, hi * llum * (0.55 + 0.45 * s.alfa) * net(x, y));
+            } });
+        if (!port) F.forEach((f, j) => { for (const q of f.seques) {
+            let sx, sy; if (fi) { const [x, y, R] = llocs[j]; if (!f.visitada || !R) return; const t = q.a + q.w * f.t; sx = x + (R + 9) * Math.cos(t); sy = y + (R + 9) * Math.sin(t); if (!tapat(J, sx, sy)) J.signe('x', sx, sy, 12, 0.9); continue; }
+            const [x, y] = onS(f, q); sx = X(x) + f.dx; sy = Y(y) + f.dy; if (!veu(sx, sy, 30)) continue;
+            const viu = j === F.length - 1 || j === ara || (vol && j === vol.de);
+            for (let i = 0; i < 9; i++) { const u = SECA * 1.15 * zm * Math.sqrt((i + 0.4) / 9), t = i * ANGLE_AURI - q.w * J.t * 2; J.signe('x', sx + u * Math.cos(t), sy + u * Math.sin(t), 17 * Math.max(0.7, zm), viu ? 1 : 0.25); } } });
+        if (!fi) for (const p of soltes) { const [x, y] = aparta(X(p.x), Y(p.y), px, py); J.signe(p.ch, x, y, 15, (1 - p.t / p.dura) * net(x, y)); }
+        const cA = Math.cos(ang), sA = Math.sin(ang);
+        if (!fi && !port && !vol && hiÉs && !viatge) for (let i = 0; i < 5; i++) { const r = F[ara].ρ * 1.42 + 16 + i * 17; J.signe('·', X(F[ara].x + cA * r) + mx_, Y(F[ara].y + sA * r) + my_, 21, (bona ? 1 : 0.5) * (1 - i / 6)); }
+        let posa = 'normal', ulls = null;
+        const mira = () => { const v = (rat ? rat.x - O.x : px) - px, u = v > 130 ? '>>' : v < -130 ? '<<' : null; if (u !== mirada.u && J.t - mirada.des > 0.45) mirada = { u, des: J.t }; return mirada.u; };
+        if (viatge) { J.gest = null; const t = (Date.now() - viatge.t0) / 1000; posa = t < 0.12 ? 'crouch' : Math.floor((t - 0.12) / 0.18) % 2 ? 'jjUp' : 'capbussa'; }
+        else if (fi) {
+            ulls = mira(); if (sobre) { J.gest = { posa: sobre === 'juga' ? 'armsUpHappy' : 'idea', fins: J.t + 0.45 }; saluda = J.t + 2; }
+            else if (J.gest) saluda = J.t + 1.2 + 2.6 * raig(Math.floor(J.t * 7), 31);
+            else if (J.t > saluda && !J.QUIET && !seg) entreté(J);
+        }
+        else if (port) {
+            if (J.t > saluda && !sobre) { J.fes(['happy', 0.26], ['waveR', 0.42], ['happy', 0.26], ['waveR', 0.42], ['happy', 0.26]); saluda = J.t + 5 + 5 * raig(Math.floor(J.t), 23); }
+            if (sobre) J.gest = null; posa = sobre === 'juga' ? 'armsUpHappy' : sobre === 'com' ? 'idea' : 'normal'; ulls = mira();
+        }
+        else if (vol && vol.cau >= 0) { posa = Math.floor(vol.cau / 0.32) % 2 ? 'armsUp' : 'openArms'; ulls = 'OO'; }
+        else if (vol) posa = vol.t < 0.12 ? 'crouch' : Math.floor((vol.t - 0.12) / 0.18) % 2 ? 'jjUp' : 'capbussa';
+        else {
+            if (queda(J) < 0.36) {
+                const u = queda(J); posa = 'openArms'; ulls = Math.floor(J.t / 0.45) % 2 ? '<<' : '>>'; if (u < 0.16) { posa = 'armsUp'; ulls = 'OO'; } if (bona) { posa = 'armsUpHappy'; ulls = null; } }
+            else if (veig < 0) { posa = 'jarra'; ulls = 'OO'; }
+            else { posa = sA < -0.75 ? (bona ? 'armsUpHappy' : 'armsUp') : cA < -0.4 ? (bona ? 'leanLHappy' : 'leanL') : cA > 0.4 ? (bona ? 'waveR' : 'leanR2') : 'openArms'; if (bona) ulls = '^^'; }
+            if (posa + ulls !== mostra.clau && J.t - mostra.des < 0.14) [posa, ulls] = mostra.que; else if (posa + ulls !== mostra.clau) mostra = { clau: posa + ulls, que: [posa, ulls], des: J.t };
+        }
+        if (hiÉs || viatge) { J.ctx.save(); J.ctx.translate(px, py); J.ctx.rotate(gir); J.xatu(0, 0, posa, ulls); J.ctx.restore(); }
+        if (J.estat === 'joc') {
+            const n = quantes(J.punts + 1), c = $('#compte'), d = $('#diu').style; if (c.textContent !== n) c.textContent = n;
+            const f = F[ara], pas = !vol && !J.punts && hiÉs && !viatge, o = pas ? (bona ? '1' : '0.6') : '0'; if (d.opacity !== o) d.opacity = o;
+            if (pas) { llocDiu = [X(f.x) + mx_, Math.min(J.H - 40, Y(f.y) + my_ + f.ρ * cam[2] * 1.12 + 34)]; d.left = llocDiu[0] - meu[0] + 'px'; d.top = llocDiu[1] - meu[1] + 'px'; } else llocDiu = null;
+        }
+        $('#parla').hidden = !fi || J.t - J.tFi < 1.3;
+        if (expl) { J.ctx.restore(); J.cosAra = 0; marc(J); }
+}
+function reordena(J) {
+    if (J.estat !== 'joc') return; const m = allargada(J) ? (J.W >= J.H - 96 ? 'h' : 'v') : 'e'; if (!menaAnt) menaAnt = m;
+    if (m === menaAnt || vol || J.t - tCanvi < 0.12) return; menaAnt = m; const a = F.pop(); θ = a.θ; neix(J); const f = F[F.length - 1];
+    for (const k of ['gir', 't', 'q', 'cop', 'dx', 'dy', 'dvx', 'dvy']) f[k] = a[k]; const C_ = [C.cx + (f.x - cam[0]) * cam[2], C.cy + (f.y - cam[1]) * cam[2]]; f.dx += a.tx - C_[0]; f.dy += a.ty - C_[1];
+}
+function fora(J, x, y) {
+    if (J.estat === 'fi') { if (J.t - J.tFi > 1.3) J.juga(); return; }
+    if (mode === 'portada' && J.estat === 'demo' && Math.hypot(x - C.cx, y - C.cy) < F[0].ρ) J.juga();
+}
+function portada(J) { juguen(false); mirada = { u: null, des: -1 }; mostra = { clau: '', que: [], des: -1 }; vol = null; J.estat = 'demo'; mode = 'portada'; J.explica = false; J.gest = null; saluda = J.t + 1; comença(J); }
+function explica(J) { sobre = ''; vol = null; J.estat = 'demo'; mode = 'explica'; J.explica = true; J.gest = null; Cm = null; comença(J); }
+const posaFrase = i => { tria = i; $('#frase').replaceChildren(...FRASES[i].match(/[^.]+\./g).map(t => t.trim()).flatMap((t, i) => { const e = document.createElement('span'); e.textContent = t; return i ? [' ', e] : [e]; })); };
+new Promise(f => setTimeout(f, 150)).then(quiHiHa).then(() => {
+    let dites = []; try { dites = JSON.parse(localStorage.getItem('nissu-404-dites')) || []; } catch (e) {}
+    let queden = FRASES.map((_, i) => i).filter(i => !dites.includes(i));
+    if (!queden.length) { const última = dites.at(-1); dites = []; queden = FRASES.map((_, i) => i).filter(i => i !== última); }
+    const i = queden[Math.floor(raig(1, 77) * queden.length)]; posaFrase(i); if (!segueix) try { localStorage.setItem('nissu-404-dites', JSON.stringify([...dites, i])); } catch (e) {}
+    return JOC404(joc);
+}).then(J => {
+    joc404 = J;
+    const fes = (o, f) => () => { if (segueix) mana(o); else f(J); };
+    $('#juga').onclick = fes('juga', J => J.juga());
+    $('#com').onclick = () => { fes('com', explica)(); setTimeout(() => $('#juga').focus({ focusVisible: false }), 60); };
+    $('#tanca').onclick = () => { fes('tanca', portada)(); setTimeout(() => $('#com').focus({ focusVisible: false }), 60); };
+    addEventListener('keydown', e => { if (e.key === 'Escape' && mode === 'explica') $('#tanca').click(); });
+    addEventListener('pointermove', e => { rat = { x: e.clientX + meu[0] + O.x, y: e.clientY + meu[1] + O.y }; if (segueix) mana('mx', rat.x, rat.y); });
+    for (const id of ['juga', 'com']) for (const [e, v] of [['pointerenter', id], ['pointerleave', ''], ['focus', id], ['blur', '']]) $('#' + id).addEventListener(e, q => { if (e !== 'focus' || q.target.matches(':focus-visible')) { sobre = v; if (segueix) mana('sobre', v); } });
+});
+const ona = [['waveR', 0.55], ['happy', 0.4]], pas = [['mw3', 0.38], ['mw2', 0.48], ['mw3', 0.38], ['mw4', 0.48]], salt = [['jjMid', 0.32], ['jjUp', 0.5], ['jjMid', 0.32], ['normal', 0.5]], hurra = [['armsUpHappy', 0.42], ['celebrate', 0.6], ['armsUpHappy', 0.42], ['happy', 0.5]];
+const FA = {
+    saluda: [['happy', 0.5], ...ona, ...ona],
+    balla: [['happy', 0.4], ['leanLHappy', 0.5], ['happy', 0.36], ['waveR', 0.5], ['happy', 0.36], ['leanLHappy', 0.5], ['happy', 0.36], ['waveR', 0.5], ['happy', 0.36], ['armsUpHappy', 0.9], ['happy', 0.5]],
+    camina: [...pas, ...pas],
+    salta: [...salt, ...salt],
+    sestira: [['openArms', 0.45], ['armsUp', 1.1], ['openArms', 0.45]],
+    badalla: [['bored', 0.8], ['closed', 1.2], ['bored', 0.6]],
+    busca: [['lookL', 0.9], ['normal', 0.4], ['lookR', 0.9]],
+    celebra: [['happy', 0.4], ...hurra, ...hurra]
+};
+function entreté(J) {
+    const L = (rècord ? ['celebra', 'balla', 'salta', 'saluda'] : ['balla', 'camina', 'salta', 'saluda', 'sestira', 'badalla', 'busca']).filter(a => a !== feta);
+    feta = L[Math.floor(raig(Math.floor(J.t * 11), 29) * L.length)]; J.fes(...FA[feta]);
+}
+function camp(J, dt) {
+    if (mode === 'portada' && J.estat === 'demo') { const l = LLOC || D; return { cx: l.cx, cy: l.cy, R: J.R, W: D.W, baix: D.Y + D.H }; }
+    if (mode !== 'explica') return { cx: J.W / 2, cy: 96 + (J.H - 96) / 2, R: J.RU, W: J.W, baix: J.H };
+    const o = marcDemo(); if (!Cm || J.QUIET) Cm = { x: o.x, y: o.y, w: o.w, h: o.h }; else if (dt && !segueix) for (const k of ['x', 'y', 'w', 'h']) molla(Cm, k, 'v' + k, o[k], dt);
+    const { x, y, w, h } = Cm; return { x, y, w, h, cx: x + w / 2, cy: y + h / 2, R: h / 2 - 8, W: w, baix: y + h };
+}
+function marcDemo() {
+    const estret = D.W < 560, baix = D.H < 520, y = baix || estret ? (estret ? 140 : 108) : Math.max(124, D.H * 0.236), w = estret ? D.W - 2 * marge(D.W) - 8 : Math.min(D.W - 168, Math.max(D.W * 0.66, 380)), x = D.W / 2 - w / 2;
+    let h = baix ? D.H - y - 58 : Math.max(250, D.H * 0.576); const sol = h < 130; if (sol) h = D.H - y - 16;
+    return { x: D.X + x, y: D.Y + y, w, h, sol };
+}
+const marge = w => (w <= 480 ? 20 : 40), quantes = n => n + (n === 1 ? ' flor' : ' flors');
+let LLOC = null;
+function llocPortada(J, ρ) {
+    const e = $('#frase'), A = Z[0], m = marge(D.W), ma = marge(A.w), { X: x_, Y: y_, W, H } = D; e.hidden = false; e.style.maxWidth = A.w - 2 * ma + 'px';
+    let sota = A.y + 104 + e.offsetHeight; if (Z.length > 1 && (D.z ? D.z !== A : A.x + ma + e.offsetWidth < D.cx - ρ - 30)) sota = y_ + 88;
+    const cal = 2 * ρ + 24 + 44, alt = y_ + 76, b_ = y_ + H; LLOC = null;
+    if (b_ - sota - 14 >= cal) { const cy = Math.max(sota + 14 + ρ, Math.min(D.cy, b_ - 44 - 64 - ρ)); return LLOC = { cx: D.cx, cy, bx: D.cx, by: Math.min(b_ - 44, cy + ρ + 64), sota }; }
+    const col = Math.min(400, W - 2 * m - 2 * ρ - 70);
+    if (col >= 230 && H >= 200) { e.style.maxWidth = Math.min(col, A.w - 2 * ma) + 'px'; const b = A.y + 104 + e.offsetHeight, cx = x_ + Math.max(m + col + 40 + ρ, W * 0.64);
+        return LLOC = { cx, cy: Math.max(alt + ρ, Math.min(b_ - ρ - 14, alt + (H - 76) / 2)), bx: null, bl: x_ + m - 13, by: Math.min(b_ - 48, b + 22), sota: b }; }
+    e.hidden = true; const cy = Math.max(alt + ρ, Math.min(alt + ρ + 20, b_ - 50 - ρ)); return LLOC = { cx: D.cx, cy, bx: D.cx, by: Math.min(b_ - 44, cy + ρ + 30), sota: y_ + 88, senseFrase: true };
+}
+const migX = J => D.X + (D.W < 470 ? Math.max(52, D.W / 2 - 78) : D.W / 2);
+const MIG = { y: -20, w: 200, dalt: 128, baix: 108 };
+const dins = (J, x, y, m = 0) => { const X = migX(J), e = X < J.cx ? 60 : MIG.w; return x > X - e - m && x < X + MIG.w + m && y > J.cy - MIG.dalt - m && y < J.cy + MIG.baix + m; };
+const tapat = (J, x, y) => J.estat === 'fi' && J.t - J.tFi > 0.6 && dins(J, x, y);
+function camíFinal(J, n) {
+    const c = clauGeo + n + tomb; if (camíF && camíF.c === c) return camíF;
+    const rx = J.W / 2 - 30, cy = 92 + (J.HU - 92) / 2, ry = (J.HU - 92) / 2 - 24, ex = J.R < 230 ? 6 : 3, q = canto(), l = [], M = 720; let llarg = 0, ant = null;
+    for (let i = 0; i < M; i++) { const t = tomb + banda * i / M * TAU, a = Math.cos(t), b = Math.sin(t), k = Math.pow(Math.abs(a) ** ex + Math.abs(b) ** ex, -1 / ex), x = J.W / 2 + rx * a * k, y = cy + ry * b * k;
+        const bo = !dins(J, x, y, 14) && !(x > q.x + q.w - 100 && x < q.x + q.w && y < q.y + 134) && [-16, 0, 16].every(v => Z.some(z => x + v > z.x && x + v < z.x + z.w && y > z.y + 98 && y < z.y + z.h - sotaDe(z) - 14));
+        if (bo) { if (ant) llarg += Math.hypot(x - ant[0], y - ant[1]); l.push([x, y, llarg]); ant = [x, y]; } else ant = null; }
+    return camíF = { c, llarg, R: Math.max(3, Math.min(J.R < 230 ? 13 : 26, llarg / n * 0.36)), a(s) { if (l.length < 2) return null; const v = s * llarg; let i = 0, j = l.length - 1; while (j - i > 1) { const m = (i + j) >> 1; if (l[m][2] <= v) i = m; else j = m; } const A = l[i], B = l[j], t = B[2] > A[2] ? (v - A[2]) / (B[2] - A[2]) : 0; return [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]; } };
+}
+function marc(J) {
+    const { x, y, w, h } = C, n = Math.round(w / 11.5), m = Math.round(h / 25.2);
+    for (let i = 0; i <= n; i++) { J.signe('_', x + w * i / n, y - 10, 21, 1); J.signe('_', x + w * i / n, y + h - 6, 21, 1); }
+    for (let i = 0; i < m; i++) { J.signe('|', x - 6, y + 16 + (h - 14) * i / m, 21, 1); J.signe('|', x + w + 6, y + 16 + (h - 14) * i / m, 21, 1); }
+    const fa = J.t - clicat, prem = fa < 0.4, a = x + w - 74, b = y + h - 58, g = J.ctx;
+    g.globalAlpha = 1; g.save(); g.translate(a, b); g.scale(prem ? 0.86 : 1, prem ? 0.86 : 1); g.beginPath(); for (const [u, v] of [[0, 0], [0, 25], [6, 19.5], [10, 28.5], [14, 26.8], [10, 18], [18, 18]]) g.lineTo(u, v); g.closePath(); g.fill(); g.restore();
+    if (prem) J.signe('clic!', a - 40, b + 6, 21, 1);
+}
+function col·loca(J) {
+    const port = mode === 'portada' && J.estat === 'demo', expl = mode === 'explica', fi = J.estat === 'fi', joc = J.estat === 'joc', ρ = F[0] ? F[0].ρ : 100, q = canto(), mq = marge(q.w), dreta = q.x + q.w - mq, A = Z[0];
+    if (port) llocPortada(J, ρ); const L = LLOC, M = expl ? marcDemo() : null, cx = port ? L.cx : D.cx, cy = port ? L.cy : D.cy;
+    T = {}; const va = (s, hi, x, y) => { const e = $(s); if (e.hidden === !!hi) e.hidden = !hi; T[s] = { x, y, hi: !!hi }; };
+    document.body.classList.toggle('joc', joc || fi); document.body.classList.toggle('jugant', joc); document.body.classList.toggle('acaba', fi); $('#juga').textContent = fi ? 'una altra?' : 'juguem?'; $('#accions a').hidden = expl || fi;
+    va('#frase', port && !L.senseFrase, A.x + marge(A.w), A.y + 104); va('#compte', joc, dreta, q.y + 104);
+    const costat = port && L.bx === null, b = D.Y + D.H; $('#accions').style.transform = costat ? 'none' : '';
+    va('#accions', port || fi || (expl && !M.sol), expl ? M.x + M.w / 2 : fi ? migX(J) : costat ? L.bl : port ? L.bx : D.cx, fi ? D.cy + 62 : expl ? M.y + M.h + Math.min(52, (b - M.y - M.h) / 2 - 18) : port ? L.by : 0);
+    let qx = cx + ρ * 0.74 + 100, qy = cy - ρ * 0.74 - 52; const max = D.X + D.W - marge(D.W) - 24; if (qx > max - 106) qx = Math.min(max, cx + ρ + 22); if (qy < (port ? L.sota : 0) + 4 || qx < cx + ρ + 20) qy = Math.max(port ? L.sota + 4 : 0, cy - ρ * 0.6 - 16);
+    va('#com', port || fi, fi ? dreta - 24 : qx, fi ? q.y + 100 : qy); $('#com').classList.toggle('fluix', fi);
+    va('#tanca', expl, dreta - 26, q.y + 98); $('#diu').hidden = !joc; T['#parla'] = { x: migX(J) + 62, y: D.cy - 66, hi: fi };
+}
+</script>
+<script src="/js/cos.js?v=3"></script>
+<script src="/js/esquelet.js?v=2"></script>
+<script src="/js/sortida-404.js?v=2"></script>
+</body>
+</html>

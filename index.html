@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+dG0AkeUhrbhQQ5Wx8+e1xn/dBrvUEAlVRoujpUH3XE=' 'sha256-c4Wo63pWDEVv9pjakL3+w3E6DxFVKsie/QO4casEFFQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nissu Vayreda — Dissenyador | Identitat, editorial i peces digitals</title>
+    <meta name="description"
+        content="Portafolis de Nissu Vayreda, dissenyador. Identitat, editorial i peces digitals. Un arxiu que es recompon a cada visita.">
+    <link rel="expect" href="#primer-fotograma" blocking="render">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nissu Vayreda">
+    <meta property="og:locale" content="ca_ES">
+    <meta property="og:url" content="https://yu1ijnkasd.github.io/">
+    <meta property="og:title" content="Nissu Vayreda — Dissenyador">
+    <meta property="og:description"
+        content="Identitat, editorial i peces digitals. Un arxiu que es recompon a cada visita.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/nav.css?v=14">
+    <link rel="stylesheet" href="css/portada.css?v=7">
+</head>
+<body>
+    <canvas id="escena" aria-hidden="true"></canvas>
+    <img id="relleu-home" alt="" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;transition:opacity .35s">
+    <script>try { const r = JSON.parse(sessionStorage.getItem('relleu-home') || 'null'); const im = document.getElementById('relleu-home');
+        if (r && r.foto && Date.now() - r.t < 8000) im.src = r.foto; else im.remove(); } catch (e) {}</script>
+    <h1 class="nomes-per-maquines">
+        Nissu Vayreda — dissenyador. Identitat, editorial i peces digitals.
+    </h1>
+    <div id="rail"></div>
+    <header class="main-header">
+        <nav>
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-brand">
+<span class="nav-brand-ascii">_==_
+(··)
+[||]
+_/\_</span><span class="nav-brand-nom">/Nissu Vayreda</span>
+                    </a>
+                </li>
+                <li><a href="#projectes" id="cap-a-projectes">projectes</a></li>
+                <li><a href="about.html">sobre mi</a></li>
+                <li><a href="papers.html" class="cap-minuscules">PA-PE+(s)</a></li>
+            </ul>
+        </nav>
+    </header>
+    <nav class="projectes-sr" aria-label="Projectes">
+        <ul>
+            <li><a href="projects/project-01/project-01.html">Laprèvia Hidromel — etiqueta narrativa</a></li>
+            <li><a href="projects/project-09/project-09.html">Unedited (beta version) — fotollibre experimental</a></li>
+            <li><a href="projects/project-06/project-06.html">Cromos Pro Trials — identitat</a></li>
+        </ul>
+    </nav>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nissu Vayreda",
+      "url": "https://yu1ijnkasd.github.io/",
+      "jobTitle": "Dissenyador",
+      "description": "Dissenyador. Identitat, editorial i peces digitals.",
+      "sameAs": ["https://www.instagram.com/nissuvayreda"]
+    }
+    </script>
+    <script src="js/nucli.js?v=4"></script>
+    <script src="js/mesura.js?v=13"></script>
+    <script src="js/presencia.js?v=20"></script>
+    <script src="js/finestra-fora.js?v=13"></script>
+    <script src="js/diferencia.js?v=4"></script>
+    <script src="js/xatu-engine.js?v=2"></script>
+    <script src="js/xatu-nav.js?v=4"></script>
+    <script>window.PÀGINA = 'home';</script>
+    <script src="js/portada.js?v=164"></script>
+    <script src="js/nav-finestres.js?v=12"></script>
+    <div id="primer-fotograma" hidden></div>
+</body>
+</html>
