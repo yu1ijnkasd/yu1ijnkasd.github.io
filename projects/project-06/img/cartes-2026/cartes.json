@@ -1,0 +1,518 @@
+[
+ {
+  "id": "20-alejandro-montalvo",
+  "v": "6de6a52a",
+  "cat": "20",
+  "nom": "Alejandro Montalvo",
+  "davant": "20\"_cartes25(def)_Alejandro Montalvo-01.webp",
+  "darrere": "p/20-alejandro-montalvo-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Alejandro Montalvo-02.webp"
+ },
+ {
+  "id": "20-borja-conejos",
+  "v": "297f3df5",
+  "cat": "20",
+  "nom": "Borja Conejos",
+  "davant": "20\"_cartes25(def)_Borja Conejos-05.webp",
+  "darrere": "p/20-borja-conejos-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Borja Conejos-06.webp"
+ },
+ {
+  "id": "20-dennis-arnold",
+  "v": "5c714fb8",
+  "cat": "20",
+  "nom": "Dennis Arnold",
+  "davant": "20\"_cartes25(def)_Dennis Arnold-25.webp",
+  "darrere": "p/20-dennis-arnold-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Dennis Arnold-26.webp"
+ },
+ {
+  "id": "20-diego-crescenzi",
+  "v": "ce73ba51",
+  "cat": "20",
+  "nom": "Diego Crescenzi",
+  "davant": "20\"_cartes25(def)_Diego Crescenzi-09.webp",
+  "darrere": "p/20-diego-crescenzi-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Diego Crescenzi-10.webp"
+ },
+ {
+  "id": "20-eloi-palau",
+  "v": "eca597b1",
+  "cat": "20",
+  "nom": "Eloi Palau",
+  "davant": "20\"_cartes25(def)_Eloi Palau-03.webp",
+  "darrere": "p/20-eloi-palau-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Eloi Palau-04.webp"
+ },
+ {
+  "id": "20-louis-chasseuil",
+  "v": "79bb8cfb",
+  "cat": "20",
+  "nom": "Louis Chasseuil",
+  "davant": "20\"_cartes25(def)_Louis Chasseuil-21.webp",
+  "darrere": "p/20-louis-chasseuil-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Louis Chasseuil-22.webp"
+ },
+ {
+  "id": "20-louis-grillon",
+  "v": "19dbcb24",
+  "cat": "20",
+  "nom": "Louis Grillon",
+  "davant": "20\"_cartes25(def)_Louis Grillon-19.webp",
+  "darrere": "p/20-louis-grillon-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Louis Grillon-20.webp"
+ },
+ {
+  "id": "20-lucien-leiser",
+  "v": "be3fb353",
+  "cat": "20",
+  "nom": "Lucien Leiser",
+  "davant": "20\"_cartes25(def)_Lucien Leiser-13.webp",
+  "darrere": "p/20-lucien-leiser-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Lucien Leiser-14.webp"
+ },
+ {
+  "id": "20-marco-bonalda",
+  "v": "3fb1d394",
+  "cat": "20",
+  "nom": "Marco Bonalda",
+  "davant": "20\"_cartes25(def)_Marco Bonalda-15.webp",
+  "darrere": "p/20-marco-bonalda-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Marco Bonalda-16.webp"
+ },
+ {
+  "id": "20-nil-benitez",
+  "v": "908de4dc",
+  "cat": "20",
+  "nom": "Nil Benitez",
+  "davant": "20\"_cartes25(def)_Nil Benitez-23.webp",
+  "darrere": "p/20-nil-benitez-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Nil Benitez-24.webp"
+ },
+ {
+  "id": "20-robin-berchiatti",
+  "v": "7279ccab",
+  "cat": "20",
+  "nom": "Robin Berchiatti",
+  "davant": "20\"_cartes25(def)_Robin Berchiatti-07.webp",
+  "darrere": "p/20-robin-berchiatti-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Robin Berchiatti-08.webp"
+ },
+ {
+  "id": "20-samuel-hlavaty",
+  "v": "025cb694",
+  "cat": "20",
+  "nom": "Samuel Hlavaty",
+  "davant": "20\"_cartes25(def)_Samuel Hlavaty-17.webp",
+  "darrere": "p/20-samuel-hlavaty-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Samuel Hlavaty-18.webp"
+ },
+ {
+  "id": "20-thomas-pechhacker",
+  "v": "d6818907",
+  "cat": "20",
+  "nom": "Thomas Pechhacker",
+  "davant": "20\"_cartes25(def)_Thomas Pechhacker-11.webp",
+  "darrere": "p/20-thomas-pechhacker-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Thomas Pechhacker-12.webp"
+ },
+ {
+  "id": "20-ugo-theunissen",
+  "v": "61db0ad3",
+  "cat": "20",
+  "nom": "Ugo Theunissen",
+  "davant": "20\"_cartes25(def)_Ugo Theunissen-27.webp",
+  "darrere": "p/20-ugo-theunissen-2-gran.webp",
+  "dors_original": "20\"_cartes25(def)_Ugo Theunissen-28.webp"
+ },
+ {
+  "id": "26-charlie-rolls",
+  "v": "72fe8a56",
+  "cat": "26",
+  "nom": "Charlie Rolls",
+  "davant": "26\"_cartes25(def)_Charlie Rolls-01.webp",
+  "darrere": "p/26-charlie-rolls-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Charlie Rolls-02.webp"
+ },
+ {
+  "id": "26-daniel-baron",
+  "v": "870c83eb",
+  "cat": "26",
+  "nom": "Daniel Baron",
+  "davant": "26\"_cartes25(def)_Daniel Baron-05.webp",
+  "darrere": "p/26-daniel-baron-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Daniel Baron-06.webp"
+ },
+ {
+  "id": "26-daniel-cegarra",
+  "v": "c525c5df",
+  "cat": "26",
+  "nom": "Daniel Cegarra",
+  "davant": "26\"_cartes25(def)_Daniel Cegarra-19.webp",
+  "darrere": "p/26-daniel-cegarra-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Daniel Cegarra-20.webp"
+ },
+ {
+  "id": "26-jack-carthy",
+  "v": "408f0156",
+  "cat": "26",
+  "nom": "Jack Carthy",
+  "davant": "26\"_cartes25(def)_Jack Carthy-09.webp",
+  "darrere": "p/26-jack-carthy-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Jack Carthy-10.webp"
+ },
+ {
+  "id": "26-jonas-konig",
+  "v": "38d00353",
+  "cat": "26",
+  "nom": "Jonas Konig",
+  "davant": "26\"_cartes25(def)_Jonas Konig-25.webp",
+  "darrere": "p/26-jonas-konig-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Jonas Konig-26.webp"
+ },
+ {
+  "id": "26-julen-saenz",
+  "v": "3b8fe349",
+  "cat": "26",
+  "nom": "Julen Saenz",
+  "davant": "26\"_cartes25(def)_Julen Saenz-03.webp",
+  "darrere": "p/26-julen-saenz-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Julen Saenz-04.webp"
+ },
+ {
+  "id": "26-loic-vuilleme",
+  "v": "28ef218a",
+  "cat": "26",
+  "nom": "Loïc Vuilleme",
+  "davant": "26\"_cartes25(def)_Loïc Vuilleme-21.webp",
+  "darrere": "p/26-loic-vuilleme-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Loïc Vuilleme-22.webp"
+ },
+ {
+  "id": "26-marco-nardinocchi",
+  "v": "16382716",
+  "cat": "26",
+  "nom": "Marco Nardinocchi",
+  "davant": "26\"_cartes25(def)_Marco Nardinocchi-27.webp",
+  "darrere": "p/26-marco-nardinocchi-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Marco Nardinocchi-28.webp"
+ },
+ {
+  "id": "26-marti-vayreda",
+  "v": "39465d07",
+  "cat": "26",
+  "nom": "Marti Vayreda",
+  "davant": "26\"_cartes25(def)_Marti Vayreda-11.webp",
+  "darrere": "p/26-marti-vayreda-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Marti Vayreda-12.webp"
+ },
+ {
+  "id": "26-nathan-charra",
+  "v": "7dcca21b",
+  "cat": "26",
+  "nom": "Nathan Charra",
+  "davant": "26\"_cartes25(def)_Nathan Charra-13.webp",
+  "darrere": "p/26-nathan-charra-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Nathan Charra-14.webp"
+ },
+ {
+  "id": "26-oliver-weightman",
+  "v": "616faa1c",
+  "cat": "26",
+  "nom": "Oliver Weightman",
+  "davant": "26\"_cartes25(def)_Oliver Weightman-07.webp",
+  "darrere": "p/26-oliver-weightman-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Oliver Weightman-08.webp"
+ },
+ {
+  "id": "26-tom-blaser",
+  "v": "a3355d00",
+  "cat": "26",
+  "nom": "Tom Blaser",
+  "davant": "26\"_cartes25(def)_Tom Blaser-23.webp",
+  "darrere": "p/26-tom-blaser-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Tom Blaser-24.webp"
+ },
+ {
+  "id": "26-vincent-hermance",
+  "v": "7cd1297e",
+  "cat": "26",
+  "nom": "Vincent Hermance",
+  "davant": "26\"_cartes25(def)_Vincent Hermance-15.webp",
+  "darrere": "p/26-vincent-hermance-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Vincent Hermance-16.webp"
+ },
+ {
+  "id": "26-vito-gonzalez",
+  "v": "7b5c3b5f",
+  "cat": "26",
+  "nom": "Vito Gonzalez",
+  "davant": "26\"_cartes25(def)_Vito Gonzalez-17.webp",
+  "darrere": "p/26-vito-gonzalez-2-gran.webp",
+  "dors_original": "26\"_cartes25(def)_Vito Gonzalez-18.webp"
+ },
+ {
+  "id": "europeu-alejandro-montalvo",
+  "v": "7bb38e8b",
+  "cat": "europeu",
+  "nom": "Alejandro Montalvo",
+  "davant": "EURO_cartes25(def)_EURO_alejandro montalvo-03.webp",
+  "darrere": "EURO_cartes25(def)_EURO_alejandro montalvo-04.webp"
+ },
+ {
+  "id": "europeu-alejandro-montalvo-daurada",
+  "v": "1fea6693",
+  "cat": "europeu",
+  "nom": "Alejandro Montalvo",
+  "daurada": true,
+  "dD": "daurades/EURO_cartes25(def)_EURO_alejandro montalvo-03-m.webp",
+  "davant": "daurades/EURO_cartes25(def)_EURO_alejandro montalvo-03.webp",
+  "dR": "daurades/EURO_cartes25(def)_EURO_alejandro montalvo-04-m.webp",
+  "darrere": "daurades/EURO_cartes25(def)_EURO_alejandro montalvo-04.webp"
+ },
+ {
+  "id": "europeu-charlie-rolls",
+  "v": "28b737b8",
+  "cat": "europeu",
+  "nom": "Charlie Rolls",
+  "davant": "EURO_cartes25(def)_EURO_charlie rolls-01.webp",
+  "darrere": "EURO_cartes25(def)_EURO_charlie rolls-02.webp"
+ },
+ {
+  "id": "europeu-charlie-rolls-daurada",
+  "v": "1b5e3691",
+  "cat": "europeu",
+  "nom": "Charlie Rolls",
+  "daurada": true,
+  "dD": "daurades/EURO_cartes25(def)_EURO_charlie rolls-01-m.webp",
+  "davant": "daurades/EURO_cartes25(def)_EURO_charlie rolls-01.webp",
+  "dR": "daurades/EURO_cartes25(def)_EURO_charlie rolls-02-m.webp",
+  "darrere": "daurades/EURO_cartes25(def)_EURO_charlie rolls-02.webp"
+ },
+ {
+  "id": "europeu-vera-baron",
+  "v": "36735a2e",
+  "cat": "europeu",
+  "nom": "Vera Baron",
+  "davant": "EURO_cartes25(def)_EURO_vera baron-05.webp",
+  "darrere": "EURO_cartes25(def)_EURO_vera baron-06.webp"
+ },
+ {
+  "id": "europeu-vera-baron-daurada",
+  "v": "8ccf3323",
+  "cat": "europeu",
+  "nom": "Vera Baron",
+  "daurada": true,
+  "dD": "daurades/EURO_cartes25(def)_EURO_vera baron-05-m.webp",
+  "davant": "daurades/EURO_cartes25(def)_EURO_vera baron-05.webp",
+  "dR": "daurades/EURO_cartes25(def)_EURO_vera baron-06-m.webp",
+  "darrere": "daurades/EURO_cartes25(def)_EURO_vera baron-06.webp"
+ },
+ {
+  "id": "campions-del-mon-alba-riera",
+  "v": "7750c656",
+  "cat": "campions-del-mon",
+  "nom": "Alba Riera",
+  "davant": "WCH_cartes25(def)_WCh_alba riera-01.webp",
+  "darrere": "WCH_cartes25(def)_WCh_alba riera-02.webp"
+ },
+ {
+  "id": "campions-del-mon-alba-riera-daurada",
+  "v": "2c5ae559",
+  "cat": "campions-del-mon",
+  "nom": "Alba Riera",
+  "daurada": true,
+  "dD": "daurades/WCH_cartes25(def)_WCh_alba riera-01-m.webp",
+  "davant": "daurades/WCH_cartes25(def)_WCh_alba riera-01.webp",
+  "dR": "daurades/WCH_cartes25(def)_WCh_alba riera-02-m.webp",
+  "darrere": "daurades/WCH_cartes25(def)_WCh_alba riera-02.webp"
+ },
+ {
+  "id": "campions-del-mon-charlie-rolls",
+  "v": "bb44562c",
+  "cat": "campions-del-mon",
+  "nom": "Charlie Rolls",
+  "davant": "WCH_cartes25(def)_WCh_charlie rolls-05.webp",
+  "darrere": "WCH_cartes25(def)_WCh_charlie rolls-06.webp"
+ },
+ {
+  "id": "campions-del-mon-charlie-rolls-daurada",
+  "v": "83edcb01",
+  "cat": "campions-del-mon",
+  "nom": "Charlie Rolls",
+  "daurada": true,
+  "dD": "daurades/WCH_cartes25(def)_WCh_charlie rolls-05-m.webp",
+  "davant": "daurades/WCH_cartes25(def)_WCh_charlie rolls-05.webp",
+  "dR": "daurades/WCH_cartes25(def)_WCh_charlie rolls-06-m.webp",
+  "darrere": "daurades/WCH_cartes25(def)_WCh_charlie rolls-06.webp"
+ },
+ {
+  "id": "campions-del-mon-alejandro-montalvo",
+  "v": "ee29d42e",
+  "cat": "campions-del-mon",
+  "nom": "Alejandro Montalvo",
+  "davant": "WCH_cartes25(def)_Wch_alejandro montalvo-03.webp",
+  "darrere": "WCH_cartes25(def)_Wch_alejandro montalvo-04.webp"
+ },
+ {
+  "id": "campions-del-mon-alejandro-montalvo-daurada",
+  "v": "450d3c3a",
+  "cat": "campions-del-mon",
+  "nom": "Alejandro Montalvo",
+  "daurada": true,
+  "dD": "daurades/WCH_cartes25(def)_Wch_alejandro montalvo-03-m.webp",
+  "davant": "daurades/WCH_cartes25(def)_Wch_alejandro montalvo-03.webp",
+  "dR": "daurades/WCH_cartes25(def)_Wch_alejandro montalvo-04-m.webp",
+  "darrere": "daurades/WCH_cartes25(def)_Wch_alejandro montalvo-04.webp"
+ },
+ {
+  "id": "copa-del-mon-charlie-rolls",
+  "v": "21c1fb91",
+  "cat": "copa-del-mon",
+  "nom": "Charlie Rolls",
+  "davant": "WCP_cartes25(def)_WCh_charlie rolls-03.webp",
+  "darrere": "WCP_cartes25(def)_WCh_charlie rolls-04.webp"
+ },
+ {
+  "id": "copa-del-mon-charlie-rolls-daurada",
+  "v": "09569549",
+  "cat": "copa-del-mon",
+  "nom": "Charlie Rolls",
+  "daurada": true,
+  "sota": true,
+  "dD": "daurades/WCP_cartes25(def)_WCh_charlie rolls-03-m.webp",
+  "davant": "daurades/WCP_cartes25(def)_WCh_charlie rolls-03.webp",
+  "dR": "daurades/WCP_cartes25(def)_WCh_charlie rolls-04-m.webp",
+  "darrere": "daurades/WCP_cartes25(def)_WCh_charlie rolls-04.webp"
+ },
+ {
+  "id": "copa-del-mon-vera-baron",
+  "v": "c9d5e72b",
+  "cat": "copa-del-mon",
+  "nom": "Vera Baron",
+  "davant": "WCP_cartes25(def)_WCh_vera baron-01.webp",
+  "darrere": "WCP_cartes25(def)_WCh_vera baron-02.webp"
+ },
+ {
+  "id": "copa-del-mon-vera-baron-daurada",
+  "v": "5fa02123",
+  "cat": "copa-del-mon",
+  "nom": "Vera Baron",
+  "daurada": true,
+  "sota": true,
+  "dD": "daurades/WCP_cartes25(def)_WCh_vera baron-01-m.webp",
+  "davant": "daurades/WCP_cartes25(def)_WCh_vera baron-01.webp",
+  "dR": "daurades/WCP_cartes25(def)_WCh_vera baron-02-m.webp",
+  "darrere": "daurades/WCP_cartes25(def)_WCh_vera baron-02.webp"
+ },
+ {
+  "id": "copa-del-mon-alejandro-montalvo",
+  "v": "6735bced",
+  "cat": "copa-del-mon",
+  "nom": "Alejandro Montalvo",
+  "davant": "WCP_cartes25(def)_Wch_alejandro montalvo-05.webp",
+  "darrere": "WCP_cartes25(def)_Wch_alejandro montalvo-06.webp"
+ },
+ {
+  "id": "copa-del-mon-alejandro-montalvo-daurada",
+  "v": "2414ca66",
+  "cat": "copa-del-mon",
+  "nom": "Alejandro Montalvo",
+  "daurada": true,
+  "sota": true,
+  "dD": "daurades/WCP_cartes25(def)_Wch_alejandro montalvo-05-m.webp",
+  "davant": "daurades/WCP_cartes25(def)_Wch_alejandro montalvo-05.webp",
+  "dR": "daurades/WCP_cartes25(def)_Wch_alejandro montalvo-06-m.webp",
+  "darrere": "daurades/WCP_cartes25(def)_Wch_alejandro montalvo-06.webp"
+ },
+ {
+  "id": "femenina-alba-riera",
+  "v": "5f0c70f1",
+  "cat": "femenina",
+  "nom": "Alba Riera",
+  "davant": "WE_cartes25(def)_Alba Riera-03.webp",
+  "darrere": "p/femenina-alba-riera-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Alba Riera-04.webp"
+ },
+ {
+  "id": "femenina-andrea-perez",
+  "v": "51d67bd5",
+  "cat": "femenina",
+  "nom": "Andrea Perez",
+  "davant": "WE_cartes25(def)_Andrea Perez-07.webp",
+  "darrere": "p/femenina-andrea-perez-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Andrea Perez-08.webp"
+ },
+ {
+  "id": "femenina-debi-studer",
+  "v": "84934758",
+  "cat": "femenina",
+  "nom": "Debi Studer",
+  "davant": "WE_cartes25(def)_Debi Studer-11.webp",
+  "darrere": "p/femenina-debi-studer-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Debi Studer-12.webp"
+ },
+ {
+  "id": "femenina-emma-louineau",
+  "v": "480ac2be",
+  "cat": "femenina",
+  "nom": "Emma Louineau",
+  "davant": "WE_cartes25(def)_Emma Louineau-13.webp",
+  "darrere": "p/femenina-emma-louineau-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Emma Louineau-14.webp"
+ },
+ {
+  "id": "femenina-laia-esquis",
+  "v": "96d722ef",
+  "cat": "femenina",
+  "nom": "Laia Esquis",
+  "davant": "WE_cartes25(def)_Laia Esquis-09.webp",
+  "darrere": "p/femenina-laia-esquis-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Laia Esquis-10.webp"
+ },
+ {
+  "id": "femenina-mailys-jouy",
+  "v": "feac0159",
+  "cat": "femenina",
+  "nom": "Mailys Jouy",
+  "davant": "WE_cartes25(def)_Mailys Jouy-17.webp",
+  "darrere": "p/femenina-mailys-jouy-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Mailys Jouy-18.webp"
+ },
+ {
+  "id": "femenina-nina-vabre",
+  "v": "9831ac8e",
+  "cat": "femenina",
+  "nom": "Nina Vabre",
+  "davant": "WE_cartes25(def)_Nina Vabre-05.webp",
+  "darrere": "p/femenina-nina-vabre-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Nina Vabre-06.webp"
+ },
+ {
+  "id": "femenina-noemie-gfeller",
+  "v": "07dcb7ac",
+  "cat": "femenina",
+  "nom": "Noemie Gfeller",
+  "davant": "WE_cartes25(def)_Noemie Gfeller-19.webp",
+  "darrere": "p/femenina-noemie-gfeller-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Noemie Gfeller-20.webp"
+ },
+ {
+  "id": "femenina-vera-baron",
+  "v": "d84184df",
+  "cat": "femenina",
+  "nom": "Vera Baron",
+  "davant": "WE_cartes25(def)_Vera Baron-01.webp",
+  "darrere": "p/femenina-vera-baron-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Vera Baron-02.webp"
+ },
+ {
+  "id": "femenina-yun-vilajosana",
+  "v": "33685c7b",
+  "cat": "femenina",
+  "nom": "Yun Vilajosana",
+  "davant": "WE_cartes25(def)_Yun Vilajosana-15.webp",
+  "darrere": "p/femenina-yun-vilajosana-2-gran.webp",
+  "dors_original": "WE_cartes25(def)_Yun Vilajosana-16.webp"
+ }
+]

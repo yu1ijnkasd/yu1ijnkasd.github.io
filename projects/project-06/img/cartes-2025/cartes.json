@@ -1,0 +1,532 @@
+[
+ {
+  "id": "femenina-alba-riera",
+  "v": "7baa222a",
+  "cat": "femenina",
+  "nom": "Alba Riera",
+  "davant": "Fitxer 2_alba riera-05.webp",
+  "darrere": "p/femenina-alba-riera-2-gran.webp",
+  "dors_original": "Fitxer 2_alba riera-06.webp"
+ },
+ {
+  "id": "femenina-andrea-perez",
+  "v": "cbe9767d",
+  "cat": "femenina",
+  "nom": "Andrea Perez",
+  "davant": "Fitxer 2_andrea perez-17.webp",
+  "darrere": "p/femenina-andrea-perez-2-gran.webp",
+  "dors_original": "Fitxer 2_andrea perez-18.webp"
+ },
+ {
+  "id": "femenina-debi-studer",
+  "v": "8de99771",
+  "cat": "femenina",
+  "nom": "Debi Studer",
+  "davant": "Fitxer 2_debi studer-19.webp",
+  "darrere": "p/femenina-debi-studer-2-gran.webp",
+  "dors_original": "Fitxer 2_debi studer-20.webp"
+ },
+ {
+  "id": "femenina-eliska-hribkova",
+  "v": "4d897a37",
+  "cat": "femenina",
+  "nom": "Eliska Hribkova",
+  "davant": "Fitxer 2_eliska hribkova-11.webp",
+  "darrere": "p/femenina-eliska-hribkova-2-gran.webp",
+  "dors_original": "Fitxer 2_eliska hribkova-12.webp"
+ },
+ {
+  "id": "femenina-emma-louineau",
+  "v": "4bdc086d",
+  "cat": "femenina",
+  "nom": "Emma Louineau",
+  "davant": "Fitxer 2_emma louineau-09.webp",
+  "darrere": "p/femenina-emma-louineau-2-gran.webp",
+  "dors_original": "Fitxer 2_emma louineau-10.webp"
+ },
+ {
+  "id": "femenina-laia-esquis",
+  "v": "f7c62990",
+  "cat": "femenina",
+  "nom": "Laia Esquis",
+  "davant": "Fitxer 2_laia esquis-21.webp",
+  "darrere": "p/femenina-laia-esquis-2-gran.webp",
+  "dors_original": "Fitxer 2_laia esquis-22.webp"
+ },
+ {
+  "id": "femenina-larena-hees",
+  "v": "ca2b5a52",
+  "cat": "femenina",
+  "nom": "Larena Hees",
+  "davant": "Fitxer 2_larena hees-13.webp",
+  "darrere": "p/femenina-larena-hees-2-gran.webp",
+  "dors_original": "Fitxer 2_larena hees-14.webp"
+ },
+ {
+  "id": "femenina-mailys-jouy",
+  "v": "19b7f201",
+  "cat": "femenina",
+  "nom": "Mailys Jouy",
+  "davant": "Fitxer 2_mailys jouy-15.webp",
+  "darrere": "p/femenina-mailys-jouy-2-gran.webp",
+  "dors_original": "Fitxer 2_mailys jouy-16.webp"
+ },
+ {
+  "id": "femenina-nina-reichenbach",
+  "v": "331016f0",
+  "cat": "femenina",
+  "nom": "Nina Reichenbach",
+  "davant": "Fitxer 2_nina reichenbach-03.webp",
+  "darrere": "p/femenina-nina-reichenbach-2-gran.webp",
+  "dors_original": "Fitxer 2_nina reichenbach-04.webp"
+ },
+ {
+  "id": "femenina-nina-vabre",
+  "v": "673c3ce1",
+  "cat": "femenina",
+  "nom": "Nina Vabre",
+  "davant": "Fitxer 2_nina vabre-07.webp",
+  "darrere": "p/femenina-nina-vabre-2-gran.webp",
+  "dors_original": "Fitxer 2_nina vabre-08.webp"
+ },
+ {
+  "id": "femenina-vera-baron",
+  "v": "5caf328c",
+  "cat": "femenina",
+  "nom": "Vera Baron",
+  "davant": "Fitxer 2_vera baron-01.webp",
+  "darrere": "p/femenina-vera-baron-2-gran.webp",
+  "dors_original": "Fitxer 2_vera baron-02.webp"
+ },
+ {
+  "id": "20-alejandro-montalvo",
+  "v": "e9003df6",
+  "cat": "20",
+  "nom": "Alejandro Montalvo",
+  "davant": "Fitxer 3_alejandro montalvo-01.webp",
+  "darrere": "p/20-alejandro-montalvo-2-gran.webp",
+  "dors_original": "Fitxer 3_alejandro montalvo-02.webp"
+ },
+ {
+  "id": "20-borja-conejos",
+  "v": "6d7b7f2e",
+  "cat": "20",
+  "nom": "Borja Conejos",
+  "davant": "Fitxer 3_borja conejos-03.webp",
+  "darrere": "p/20-borja-conejos-2-gran.webp",
+  "dors_original": "Fitxer 3_borja conejos-04.webp"
+ },
+ {
+  "id": "20-diego-crescenzi",
+  "v": "2b510ce0",
+  "cat": "20",
+  "nom": "Diego Crescenzi",
+  "davant": "Fitxer 3_diego crescenzi-13.webp",
+  "darrere": "p/20-diego-crescenzi-2-gran.webp",
+  "dors_original": "Fitxer 3_diego crescenzi-14.webp"
+ },
+ {
+  "id": "20-eloi-palau",
+  "v": "828148a1",
+  "cat": "20",
+  "nom": "Eloi Palau",
+  "davant": "Fitxer 3_eloi palau-05.webp",
+  "darrere": "p/20-eloi-palau-2-gran.webp",
+  "dors_original": "Fitxer 3_eloi palau-06.webp"
+ },
+ {
+  "id": "20-guillaume-camus",
+  "v": "96849db7",
+  "cat": "20",
+  "nom": "Guillaume Camus",
+  "davant": "Fitxer 3_guillaume camus-25.webp",
+  "darrere": "p/20-guillaume-camus-2-gran.webp",
+  "dors_original": "Fitxer 3_guillaume camus-26.webp"
+ },
+ {
+  "id": "20-louis-grillon",
+  "v": "f5d0bd1f",
+  "cat": "20",
+  "nom": "Louis Grillon",
+  "davant": "Fitxer 3_louis grillon-15.webp",
+  "darrere": "p/20-louis-grillon-2-gran.webp",
+  "dors_original": "Fitxer 3_louis grillon-16.webp"
+ },
+ {
+  "id": "20-lucien-leiser",
+  "v": "3dd27053",
+  "cat": "20",
+  "nom": "Lucien Leiser",
+  "davant": "Fitxer 3_lucien leiser-23.webp",
+  "darrere": "p/20-lucien-leiser-2-gran.webp",
+  "dors_original": "Fitxer 3_lucien leiser-24.webp"
+ },
+ {
+  "id": "20-marco-bonalda",
+  "v": "32bc019d",
+  "cat": "20",
+  "nom": "Marco Bonalda",
+  "davant": "Fitxer 3_marco bonalda-17.webp",
+  "darrere": "p/20-marco-bonalda-2-gran.webp",
+  "dors_original": "Fitxer 3_marco bonalda-18.webp"
+ },
+ {
+  "id": "20-marti-riera",
+  "v": "0784890f",
+  "cat": "20",
+  "nom": "Marti Riera",
+  "davant": "Fitxer 3_marti riera-21.webp",
+  "darrere": "p/20-marti-riera-2-gran.webp",
+  "dors_original": "Fitxer 3_marti riera-22.webp"
+ },
+ {
+  "id": "20-niilo-stenvall",
+  "v": "fbe66f89",
+  "cat": "20",
+  "nom": "Niilo Stenvall",
+  "davant": "Fitxer 3_niilo stenvall-11.webp",
+  "darrere": "p/20-niilo-stenvall-2-gran.webp",
+  "dors_original": "Fitxer 3_niilo stenvall-12.webp"
+ },
+ {
+  "id": "20-robin-berchiatti",
+  "v": "880a52cf",
+  "cat": "20",
+  "nom": "Robin Berchiatti",
+  "davant": "Fitxer 3_robin berchiatti-07.webp",
+  "darrere": "p/20-robin-berchiatti-2-gran.webp",
+  "dors_original": "Fitxer 3_robin berchiatti-08.webp"
+ },
+ {
+  "id": "20-samuel-hlavaty",
+  "v": "bf1af337",
+  "cat": "20",
+  "nom": "Samuel Hlavaty",
+  "davant": "Fitxer 3_samuel hlavaty-19.webp",
+  "darrere": "p/20-samuel-hlavaty-2-gran.webp",
+  "dors_original": "Fitxer 3_samuel hlavaty-20.webp"
+ },
+ {
+  "id": "20-thomas-pechhaker",
+  "v": "a9c90a94",
+  "cat": "20",
+  "nom": "Thomas Pechhacker",
+  "davant": "Fitxer 3_thomas pechhaker-09.webp",
+  "darrere": "p/20-thomas-pechhaker-2-gran.webp",
+  "dors_original": "Fitxer 3_thomas pechhaker-10.webp"
+ },
+ {
+  "id": "20-travis-asenjo",
+  "v": "994d9425",
+  "cat": "20",
+  "nom": "Travis Asenjo",
+  "davant": "Fitxer 3_travis asenjo-27.webp",
+  "darrere": "p/20-travis-asenjo-2-gran.webp",
+  "dors_original": "Fitxer 3_travis asenjo-28.webp"
+ },
+ {
+  "id": "26-alexis-brunetaud",
+  "v": "fe6ed1c4",
+  "cat": "26",
+  "nom": "Alexis Brunetaud",
+  "davant": "Fitxer 4_alexis brunetaud-21.webp",
+  "darrere": "p/26-alexis-brunetaud-2-gran.webp",
+  "dors_original": "Fitxer 4_alexis brunetaud-22.webp"
+ },
+ {
+  "id": "26-charlie-rolls",
+  "v": "6954ff38",
+  "cat": "26",
+  "nom": "Charlie Rolls",
+  "davant": "Fitxer 4_charlie rolls-01.webp",
+  "darrere": "p/26-charlie-rolls-2-gran.webp",
+  "dors_original": "Fitxer 4_charlie rolls-02.webp"
+ },
+ {
+  "id": "26-daniel-baront",
+  "v": "06c971e9",
+  "cat": "26",
+  "nom": "Daniel Baron",
+  "davant": "Fitxer 4_daniel baront-05.webp",
+  "darrere": "p/26-daniel-baront-2-gran.webp",
+  "dors_original": "Fitxer 4_daniel baront-06.webp"
+ },
+ {
+  "id": "26-jack-carthy",
+  "v": "5bcbac05",
+  "cat": "26",
+  "nom": "Jack Carthy",
+  "davant": "Fitxer 4_jack carthy-03.webp",
+  "darrere": "p/26-jack-carthy-2-gran.webp",
+  "dors_original": "Fitxer 4_jack carthy-04.webp"
+ },
+ {
+  "id": "26-julen-saenz",
+  "v": "869a6c9b",
+  "cat": "26",
+  "nom": "Julen Saenz",
+  "davant": "Fitxer 4_julen saenz-07.webp",
+  "darrere": "p/26-julen-saenz-2-gran.webp",
+  "dors_original": "Fitxer 4_julen saenz-08.webp"
+ },
+ {
+  "id": "26-loic-vuilleme",
+  "v": "374ec93e",
+  "cat": "26",
+  "nom": "Loïc Vuilleme",
+  "davant": "Fitxer 4_loïc vuilleme-25.webp",
+  "darrere": "p/26-loic-vuilleme-2-gran.webp",
+  "dors_original": "Fitxer 4_loïc vuilleme-26.webp"
+ },
+ {
+  "id": "26-marco-nardinocchi",
+  "v": "a2a24250",
+  "cat": "26",
+  "nom": "Marco Nardinocchi",
+  "davant": "Fitxer 4_marco nardinocchi-27.webp",
+  "darrere": "p/26-marco-nardinocchi-2-gran.webp",
+  "dors_original": "Fitxer 4_marco nardinocchi-28.webp"
+ },
+ {
+  "id": "26-marti-vayreda",
+  "v": "fcc09362",
+  "cat": "26",
+  "nom": "Marti Vayreda",
+  "davant": "Fitxer 4_marti vayreda-17.webp",
+  "darrere": "p/26-marti-vayreda-2-gran.webp",
+  "dors_original": "Fitxer 4_marti vayreda-18.webp"
+ },
+ {
+  "id": "26-nathan-charra",
+  "v": "a74b944f",
+  "cat": "26",
+  "nom": "Nathan Charra",
+  "davant": "Fitxer 4_nathan charra-11.webp",
+  "darrere": "p/26-nathan-charra-2-gran.webp",
+  "dors_original": "Fitxer 4_nathan charra-12.webp"
+ },
+ {
+  "id": "26-noah-cardona",
+  "v": "8f2fc81e",
+  "cat": "26",
+  "nom": "Noah Cardona",
+  "davant": "Fitxer 4_noah cardona-15.webp",
+  "darrere": "p/26-noah-cardona-2-gran.webp",
+  "dors_original": "Fitxer 4_noah cardona-16.webp"
+ },
+ {
+  "id": "26-oliver-weightman",
+  "v": "1b33950f",
+  "cat": "26",
+  "nom": "Oliver Weightman",
+  "davant": "Fitxer 4_oliver weightman-09.webp",
+  "darrere": "p/26-oliver-weightman-2-gran.webp",
+  "dors_original": "Fitxer 4_oliver weightman-10.webp"
+ },
+ {
+  "id": "26-tom-blaser",
+  "v": "29f4beb4",
+  "cat": "26",
+  "nom": "Tom Blaser",
+  "davant": "Fitxer 4_tom blaser-23.webp",
+  "darrere": "p/26-tom-blaser-2-gran.webp",
+  "dors_original": "Fitxer 4_tom blaser-24.webp"
+ },
+ {
+  "id": "26-vincent-hermance",
+  "v": "8d915a31",
+  "cat": "26",
+  "nom": "Vincent Hermance",
+  "davant": "Fitxer 4_vincent hermance-13.webp",
+  "darrere": "p/26-vincent-hermance-2-gran.webp",
+  "dors_original": "Fitxer 4_vincent hermance-14.webp"
+ },
+ {
+  "id": "26-vito-gonzalez",
+  "v": "81f2b970",
+  "cat": "26",
+  "nom": "Vito Gonzalez",
+  "davant": "Fitxer 4_vito gonzalez-19.webp",
+  "darrere": "p/26-vito-gonzalez-2-gran.webp",
+  "dors_original": "Fitxer 4_vito gonzalez-20.webp"
+ },
+ {
+  "id": "europeu-eloi-palau",
+  "v": "82c9edc7",
+  "cat": "europeu",
+  "nom": "Eloi Palau",
+  "davant": "Fitxer 6_EURO_Eloi Palau-03.webp",
+  "darrere": "Fitxer 6_EURO_Eloi Palau-04.webp"
+ },
+ {
+  "id": "europeu-eloi-palau-daurada",
+  "v": "d5f9ffb9",
+  "cat": "europeu",
+  "nom": "Eloi Palau",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_EURO_Eloi Palau-03-m.webp",
+  "davant": "daurades/Fitxer 6_EURO_Eloi Palau-03.webp",
+  "dR": "daurades/Fitxer 6_EURO_Eloi Palau-04-m.webp",
+  "darrere": "daurades/Fitxer 6_EURO_Eloi Palau-04.webp"
+ },
+ {
+  "id": "europeu-jack-carthy",
+  "v": "8fa100a5",
+  "cat": "europeu",
+  "nom": "Jack Carthy",
+  "davant": "Fitxer 6_EURO_Jack Carthy-05.webp",
+  "darrere": "Fitxer 6_EURO_Jack Carthy-06.webp"
+ },
+ {
+  "id": "europeu-jack-carthy-daurada",
+  "v": "08a9c80b",
+  "cat": "europeu",
+  "nom": "Jack Carthy",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_EURO_Jack Carthy-05-m.webp",
+  "davant": "daurades/Fitxer 6_EURO_Jack Carthy-05.webp",
+  "dR": "daurades/Fitxer 6_EURO_Jack Carthy-06-m.webp",
+  "darrere": "daurades/Fitxer 6_EURO_Jack Carthy-06.webp"
+ },
+ {
+  "id": "europeu-vera-baron",
+  "v": "af940e6b",
+  "cat": "europeu",
+  "nom": "Vera Baron",
+  "davant": "Fitxer 6_EURO_Vera Baron-01.webp",
+  "darrere": "Fitxer 6_EURO_Vera Baron-02.webp"
+ },
+ {
+  "id": "europeu-vera-baron-daurada",
+  "v": "537005db",
+  "cat": "europeu",
+  "nom": "Vera Baron",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_EURO_Vera Baron-01-m.webp",
+  "davant": "daurades/Fitxer 6_EURO_Vera Baron-01.webp",
+  "dR": "daurades/Fitxer 6_EURO_Vera Baron-02-m.webp",
+  "darrere": "daurades/Fitxer 6_EURO_Vera Baron-02.webp"
+ },
+ {
+  "id": "campions-del-mon-alba-riera",
+  "v": "cb2644ce",
+  "cat": "campions-del-mon",
+  "nom": "Alba Riera",
+  "davant": "Fitxer 6_WCH_Alba Riera-17.webp",
+  "darrere": "Fitxer 6_WCH_Alba Riera-18.webp"
+ },
+ {
+  "id": "campions-del-mon-alba-riera-daurada",
+  "v": "b0444df8",
+  "cat": "campions-del-mon",
+  "nom": "Alba Riera",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_WCH_Alba Riera-17-m.webp",
+  "davant": "daurades/Fitxer 6_WCH_Alba Riera-17.webp",
+  "dR": "daurades/Fitxer 6_WCH_Alba Riera-18-m.webp",
+  "darrere": "daurades/Fitxer 6_WCH_Alba Riera-18.webp"
+ },
+ {
+  "id": "campions-del-mon-alejandro-montalvo",
+  "v": "5b0a4565",
+  "cat": "campions-del-mon",
+  "nom": "Alejandro Montalvo",
+  "davant": "Fitxer 6_WCH_Alejandro Montalvo-13.webp",
+  "darrere": "Fitxer 6_WCH_Alejandro Montalvo-14.webp"
+ },
+ {
+  "id": "campions-del-mon-alejandro-montalvo-daurada",
+  "v": "1aec6cb3",
+  "cat": "campions-del-mon",
+  "nom": "Alejandro Montalvo",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_WCH_Alejandro Montalvo-13-m.webp",
+  "davant": "daurades/Fitxer 6_WCH_Alejandro Montalvo-13.webp",
+  "dR": "daurades/Fitxer 6_WCH_Alejandro Montalvo-14-m.webp",
+  "darrere": "daurades/Fitxer 6_WCH_Alejandro Montalvo-14.webp"
+ },
+ {
+  "id": "campions-del-mon-jack-carthy",
+  "v": "91deab86",
+  "cat": "campions-del-mon",
+  "nom": "Jack Carthy",
+  "davant": "Fitxer 6_WCH_Jack Carthy-15.webp",
+  "darrere": "Fitxer 6_WCH_Jack Carthy-16.webp"
+ },
+ {
+  "id": "campions-del-mon-jack-carthy-daurada",
+  "v": "83336a26",
+  "cat": "campions-del-mon",
+  "nom": "Jack Carthy",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_WCH_Jack Carthy-15-m.webp",
+  "davant": "daurades/Fitxer 6_WCH_Jack Carthy-15.webp",
+  "dR": "daurades/Fitxer 6_WCH_Jack Carthy-16-m.webp",
+  "darrere": "daurades/Fitxer 6_WCH_Jack Carthy-16.webp"
+ },
+ {
+  "id": "copa-del-mon-alejandro-montalvo",
+  "v": "f8db061b",
+  "cat": "copa-del-mon",
+  "nom": "Alejandro Montalvo",
+  "davant": "Fitxer 6_WCP(23)_Alejandro Montalvo-19.webp",
+  "darrere": "Fitxer 6_WCP(23)_Alejandro Montalvo-20.webp"
+ },
+ {
+  "id": "copa-del-mon-borja-conejos",
+  "v": "70f3136c",
+  "cat": "copa-del-mon",
+  "nom": "Borja Conejos",
+  "davant": "Fitxer 6_WCP_Borja Conejos-11.webp",
+  "darrere": "Fitxer 6_WCP_Borja Conejos-12.webp"
+ },
+ {
+  "id": "copa-del-mon-borja-conejos-daurada",
+  "v": "ff2357d0",
+  "cat": "copa-del-mon",
+  "nom": "Borja Conejos",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_WCP_Borja Conejos-11-m.webp",
+  "davant": "daurades/Fitxer 6_WCP_Borja Conejos-11.webp",
+  "dR": "daurades/Fitxer 6_WCP_Borja Conejos-12-m.webp",
+  "darrere": "daurades/Fitxer 6_WCP_Borja Conejos-12.webp"
+ },
+ {
+  "id": "copa-del-mon-charlie-rolls",
+  "v": "3902132c",
+  "cat": "copa-del-mon",
+  "nom": "Charlie Rolls",
+  "davant": "Fitxer 6_WCP_Charlie Rolls-07.webp",
+  "darrere": "Fitxer 6_WCP_Charlie Rolls-08.webp"
+ },
+ {
+  "id": "copa-del-mon-charlie-rolls-daurada",
+  "v": "7d40ca0f",
+  "cat": "copa-del-mon",
+  "nom": "Charlie Rolls",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_WCP_Charlie Rolls-07-m.webp",
+  "davant": "daurades/Fitxer 6_WCP_Charlie Rolls-07.webp",
+  "dR": "daurades/Fitxer 6_WCP_Charlie Rolls-08-m.webp",
+  "darrere": "daurades/Fitxer 6_WCP_Charlie Rolls-08.webp"
+ },
+ {
+  "id": "copa-del-mon-vera-baron",
+  "v": "cd42dfb3",
+  "cat": "copa-del-mon",
+  "nom": "Vera Baron",
+  "davant": "Fitxer 6_WCP_Vera Baron-09.webp",
+  "darrere": "Fitxer 6_WCP_Vera Baron-10.webp"
+ },
+ {
+  "id": "copa-del-mon-vera-baron-daurada",
+  "v": "7f36e29d",
+  "cat": "copa-del-mon",
+  "nom": "Vera Baron",
+  "daurada": true,
+  "dD": "daurades/Fitxer 6_WCP_Vera Baron-09-m.webp",
+  "davant": "daurades/Fitxer 6_WCP_Vera Baron-09.webp",
+  "dR": "daurades/Fitxer 6_WCP_Vera Baron-10-m.webp",
+  "darrere": "daurades/Fitxer 6_WCP_Vera Baron-10.webp"
+ }
+]

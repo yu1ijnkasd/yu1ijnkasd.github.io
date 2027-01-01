@@ -1,0 +1,258 @@
+[
+ {
+  "id": "20-berchiatti",
+  "v": "5404e500",
+  "cat": "20",
+  "nom": "Robin Berchiatti",
+  "davant": "20\"_cates 2_BERCHIATTI_1.webp",
+  "darrere": "20\"_cates 2_BERCHIATTI_2.webp"
+ },
+ {
+  "id": "20-crescenzi",
+  "v": "486c0e5a",
+  "cat": "20",
+  "nom": "Diego Crescenzi",
+  "davant": "20\"_cates 2_CRESCENZI_1.webp",
+  "darrere": "20\"_cates 2_CRESCENZI_2.webp"
+ },
+ {
+  "id": "20-grillon",
+  "v": "59c3a9b4",
+  "cat": "20",
+  "nom": "Louis Grillon",
+  "davant": "20\"_cates 2_GRILLON_1.webp",
+  "darrere": "20\"_cates 2_GRILLON_2.webp"
+ },
+ {
+  "id": "20-morewood",
+  "v": "631f27ab",
+  "cat": "20",
+  "nom": "Adam Morewood",
+  "davant": "20\"_cates 2_MOREWOOD_1.webp",
+  "darrere": "20\"_cates 2_MOREWOOD_2.webp"
+ },
+ {
+  "id": "20-oswald",
+  "v": "c2a1244b",
+  "cat": "20",
+  "nom": "Dominik Oswald",
+  "davant": "20\"_cates 2_OSWALD_1.webp",
+  "darrere": "20\"_cates 2_OSWALD_2.webp"
+ },
+ {
+  "id": "20-pechhacker",
+  "v": "ec5d382b",
+  "cat": "20",
+  "nom": "Thomas Pechhacker",
+  "davant": "20\"_cates 2_PECHHACKER_1.webp",
+  "darrere": "20\"_cates 2_PECHHACKER_2.webp"
+ },
+ {
+  "id": "20-ros",
+  "v": "0af6945b",
+  "cat": "20",
+  "nom": "Benito Ros",
+  "davant": "20\"_cates 2_ROS_1-07.webp",
+  "darrere": "20\"_cates 2_ROS_1-08.webp"
+ },
+ {
+  "id": "20-stenvall",
+  "v": "7dcbfb1d",
+  "cat": "20",
+  "nom": "Niilo Stenvall",
+  "davant": "20\"_cates 2_STENVALL_1.webp",
+  "darrere": "20\"_cates 2_STENVALL_2.webp"
+ },
+ {
+  "id": "20-conejos",
+  "v": "a9d502f5",
+  "cat": "20",
+  "nom": "Borja Conejos",
+  "davant": "20\"_cates_CONEJOS_1.webp",
+  "darrere": "20\"_cates_CONEJOS_2.webp"
+ },
+ {
+  "id": "20-halavaty",
+  "v": "26d10e8b",
+  "cat": "20",
+  "nom": "Samuel Hlavaty",
+  "davant": "20\"_cates_HALAVATY_1.webp",
+  "darrere": "20\"_cates_HALAVATY_2.webp"
+ },
+ {
+  "id": "20-kristiansen",
+  "v": "086b3b13",
+  "cat": "20",
+  "nom": "Jonas Kristiansen",
+  "davant": "20\"_cates_KRISTIANSEN_1.webp",
+  "darrere": "20\"_cates_KRISTIANSEN_2.webp"
+ },
+ {
+  "id": "20-leiser",
+  "v": "7a300147",
+  "cat": "20",
+  "nom": "Lucien Leiser",
+  "davant": "20\"_cates_LEISER_1.webp",
+  "darrere": "20\"_cates_LEISER_2.webp"
+ },
+ {
+  "id": "20-montalvo",
+  "v": "9ea2ce74",
+  "cat": "20",
+  "nom": "Alejandro Montalvo",
+  "davant": "20\"_cates_MONTALVO_1.webp",
+  "darrere": "20\"_cates_MONTALVO_2.webp"
+ },
+ {
+  "id": "20-palau",
+  "v": "0b4be05e",
+  "cat": "20",
+  "nom": "Eloi Palau",
+  "davant": "20\"_cates_PALAU_1.webp",
+  "darrere": "20\"_cates_PALAU_2.webp"
+ },
+ {
+  "id": "20-rolls",
+  "v": "276e22f1",
+  "cat": "20",
+  "nom": "Charlie Rolls",
+  "davant": "20\"_cates_ROLLS_1.webp",
+  "darrere": "20\"_cates_ROLLS_2.webp"
+ },
+ {
+  "id": "mr-pads-mr-pads",
+  "v": "e2fe429b",
+  "cat": "mr-pads",
+  "nom": "Mr. Pads",
+  "davant": "MR.PADS_cartes 2_MR.PADS_1.webp",
+  "darrere": "MR.PADS_cartes 2_MR.PADS_2.webp"
+ },
+ {
+  "id": "femenina-andersson",
+  "v": "5b9b76aa",
+  "cat": "femenina",
+  "nom": "Hilda Andersson",
+  "davant": "WOMEN_cates_ANDERSSON_1.webp",
+  "darrere": "WOMEN_cates_ANDERSSON_2.webp"
+ },
+ {
+  "id": "femenina-baron",
+  "v": "351d40af",
+  "cat": "femenina",
+  "nom": "Vera Baron",
+  "davant": "WOMEN_cates_BARON_1.webp",
+  "darrere": "WOMEN_cates_BARON_2.webp"
+ },
+ {
+  "id": "femenina-caminos",
+  "v": "c917e35d",
+  "cat": "femenina",
+  "nom": "Irene Caminos",
+  "davant": "WOMEN_cates_CAMINOS_1.webp",
+  "darrere": "WOMEN_cates_CAMINOS_2.webp"
+ },
+ {
+  "id": "femenina-esquis",
+  "v": "c8a8cc93",
+  "cat": "femenina",
+  "nom": "Laia Esquis",
+  "davant": "WOMEN_cates_ESQUIS_1.webp",
+  "darrere": "WOMEN_cates_ESQUIS_2.webp"
+ },
+ {
+  "id": "femenina-hees",
+  "v": "dde30d80",
+  "cat": "femenina",
+  "nom": "Larena Hees",
+  "davant": "WOMEN_cates_HEES_1.webp",
+  "darrere": "WOMEN_cates_HEES_2.webp"
+ },
+ {
+  "id": "femenina-jouy",
+  "v": "0cc8d805",
+  "cat": "femenina",
+  "nom": "Mailys Jouy",
+  "davant": "WOMEN_cates_JOUY_1.webp",
+  "darrere": "WOMEN_cates_JOUY_2.webp"
+ },
+ {
+  "id": "femenina-louineau",
+  "v": "e7f530eb",
+  "cat": "femenina",
+  "nom": "Emma Louineau",
+  "davant": "WOMEN_cates_LOUINEAU_1.webp",
+  "darrere": "WOMEN_cates_LOUINEAU_2.webp"
+ },
+ {
+  "id": "femenina-reichenbach",
+  "v": "ca5d7dbc",
+  "cat": "femenina",
+  "nom": "Nina Reichenbach",
+  "davant": "WOMEN_cates_REICHENBACH_1.webp",
+  "darrere": "WOMEN_cates_REICHENBACH_2.webp"
+ },
+ {
+  "id": "femenina-studer",
+  "v": "6d737180",
+  "cat": "femenina",
+  "nom": "Debi Studer",
+  "davant": "WOMEN_cates_STUDER_1.webp",
+  "darrere": "WOMEN_cates_STUDER_2.webp"
+ },
+ {
+  "id": "femenina-vabre",
+  "v": "0a416de3",
+  "cat": "femenina",
+  "nom": "Nina Vabre",
+  "davant": "WOMEN_cates_VABRE_1.webp",
+  "darrere": "WOMEN_cates_VABRE_2.webp"
+ },
+ {
+  "id": "campions-del-mon-carthy",
+  "v": "7de502fe",
+  "cat": "campions-del-mon",
+  "nom": "Jack Carthy",
+  "davant": "WORLD CHAMPION_cartes_CARTHY_1.webp",
+  "darrere": "WORLD CHAMPION_cartes_CARTHY_2.webp"
+ },
+ {
+  "id": "campions-del-mon-palau",
+  "v": "ca11b178",
+  "cat": "campions-del-mon",
+  "nom": "Eloi Palau",
+  "davant": "WORLD CHAMPION_cartes_PALAU_1.webp",
+  "darrere": "WORLD CHAMPION_cartes_PALAU_2.webp"
+ },
+ {
+  "id": "campions-del-mon-reichenbach",
+  "v": "771dce37",
+  "cat": "campions-del-mon",
+  "nom": "Nina Reichenbach",
+  "davant": "WORLD CHAMPION_cartes_REICHENBACH_1.webp",
+  "darrere": "WORLD CHAMPION_cartes_REICHENBACH_2.webp"
+ },
+ {
+  "id": "copa-del-mon-baron",
+  "v": "87077bbe",
+  "cat": "copa-del-mon",
+  "nom": "Vera Baron",
+  "davant": "WORLD CUP_cartes_BARON_1.webp",
+  "darrere": "WORLD CUP_cartes_BARON_2.webp"
+ },
+ {
+  "id": "copa-del-mon-carthy",
+  "v": "62e4ead1",
+  "cat": "copa-del-mon",
+  "nom": "Jack Carthy",
+  "davant": "WORLD CUP_cartes_CARTHY_1.webp",
+  "darrere": "WORLD CUP_cartes_CARTHY_2.webp"
+ },
+ {
+  "id": "copa-del-mon-conejos",
+  "v": "d90fa918",
+  "cat": "copa-del-mon",
+  "nom": "Borja Conejos",
+  "davant": "WORLD CUP_cartes_CONEJOS_1.webp",
+  "darrere": "WORLD CUP_cartes_CONEJOS_2.webp"
+ }
+]

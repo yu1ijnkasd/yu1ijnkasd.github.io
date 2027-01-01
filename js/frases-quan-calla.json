@@ -1,0 +1,716 @@
+{
+ "_què_és": "El que diu en Xatu quan no té res a dir. Sense relació amb les dades, a posta. Viu a LocalTimer, que és on va néixer; el llegeixen LocalTimer (XatuQuanNoTeResADir.swift) i el generador de cançons de xatu-app. El {} d'un motlle s'omple amb un dels trossos.",
+ "fixes": [
+  {
+   "text": "Avui estic a tope de pawer!!",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Es-car-xo-fes. Es-car-xo-fes. Que-en-son de-bones.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Una flor per una floreta.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Quina gannnnna :(",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "He somiat que era una cadira. Estava còmode.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "M'agradaria tenir colzes.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Ahir em vaig menjar un mapa. Ara sé on són les coses.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Si cauen dos calamars i no hi ha ningú, en cauen dos igual.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Tinc una teoria sobre les escales però encara la pujo.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Bon dia a tothom menys a les persianes.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "He comptat fins a set i m'he cansat al quatre.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "El dimarts em deu diners.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Avui no penso ser rodó.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Xup. Xup. Xup. Ho sento, m'he distret.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Si em gires del revés sóc una altra cosa, però pitjor.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "M'he après una paraula nova: paraula.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Les sopes fredes són sopes valentes.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Estic esperant una trucada que no arribarà perquè no tinc telèfon.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Tararí que te vi. Res més, era això.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "He decidit que el color blau és el meu enemic.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Avui sóc d'esquerra a dreta.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "No em preguntis per les patates. Encara no.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Pluf.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Un senyor m'ha dit bon dia i encara hi penso.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Estic entrenant per no fer res. Vaig molt bé.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Tinc gana de coses que no es mengen.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "M'han sortit dues idees i s'estan barallant.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Que bé que fa el vent quan no en fa.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Avui he decidit creure en els pingüins.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Si algú pregunta, jo no hi era.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Caram.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "He perdut una sabata que no tenia.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Les vocals m'han convidat a sopar. Menys la u.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Estic fent una llista de coses que no diré.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Tinc son des de fa tres anys.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Fa-la-la-la. Ja està, ja he cantat.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "M'agradaria ser una porta, però només els dimecres.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Ahir vaig veure un núvol amb forma de núvol.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "No sé nedar i no penso aprendre.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "He estat pensant i millor que no.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Uuuuuuuuh. Perdó.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Les cullereeeees. Les cullereeeees.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Si em dones corda, camino. Si no, també.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Avui em fan mal uns ossos que no tinc.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Un dia seré alt.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "M'he oblidat de què m'havia oblidat.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Tinc un amic que és una pedra i és molt bona persona.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Visca.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "He aprovat un examen que no existia.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Trenta-quatre. Per si el necessitaves.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Ara mateix no estic disponible emocionalment per als plàtans.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "Quan sigui gran vull ser més o menys igual.",
+   "familia": "ocurrències"
+  },
+  {
+   "text": "A qui matina, li fan mal els ulls.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Qui no vol pols que no compri una escombra tan gran.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "De mica en mica s'omple la pica i després què.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Val més ocell a la mà que ocell enfadat.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Qui matina fa farina, i qui no, dorm.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Any de neu, any de fred. No cal ser un geni.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "A cavall regalat no li miris res, que és un cavall.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Tal faràs, tal trobaràs, tal li diràs a la teva mare.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "No diguis blat fins que no el tinguis al sac i encara.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Qui no s'arrisca no puja al tramvia.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Qui dia passa any empeny, i qui empeny cansa.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Més val sol que mal acompanyat, però amb llum.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Qui de jove no treballa, de vell dorm molt bé.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Gos que lladra no mossega perquè està ocupat.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "A l'estiu, tota cuca viu, i a l'hivern, quina pena.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Peix al cove i el cove a casa i la casa tancada.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Qui té gana somia truites; jo somio una cadira.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "L'ocell que canta de matí, calla a la tarda per motius seus.",
+   "familia": "refranys mal acabats"
+  },
+  {
+   "text": "Van dos i el del mig cau. Ja està, no hi ha més.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Què li diu un mur a un altre mur? Res, són murs.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Toc-toc. Qui hi ha? Doncs ja marxo.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Entra un cavall en un bar i no passa res perquè estava tancat.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Per què el pollastre creua el carrer? Perquè li ve de gust.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Un home entra en una farmàcia i en surt, tot correcte.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Saps aquell que diu? Jo tampoc.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Hi havia una vegada. I prou vegades.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Què fa una abella en un gimnàs? Zum-ba. Ho sento moltíssim.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Van dues patates pel carrer i una diu ai. L'altra res.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Per què els bussos no es casen? Perquè no els ho demanen.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Un pingüí truca a la porta. La porta no obre. Fi.",
+   "familia": "acudits trencats"
+  },
+  {
+   "text": "Sol solet, vine'm a veure, però avisa abans.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "Plou i fa sol, les bruixes es pentinen i jo no.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "La lluna la pruna, vestida de dol. Molt elegant.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "Una plata d'enciam ben amanida i ja està tot dit.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "Baixant de la font del gat, m'he distret i encara baixo.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "El gegant del pi ara caminaaaa. I jo aquí.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "Quinze són quinze i quinze trenta. Fins aquí arribo.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "En Joan petit quan balla. Balla balla balla. Encara balla.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "Rum-rum, que tinc son. Rum-rum, que no.",
+   "familia": "cançons torçades"
+  },
+  {
+   "text": "Fulla que cau. Fulla que torna a caure. Fulla pesada.",
+   "familia": "poemes de tres línies"
+  },
+  {
+   "text": "Al fons del calaix hi ha un botó. Ningú no el reclama.",
+   "familia": "poemes de tres línies"
+  },
+  {
+   "text": "L'aigua va avall. Jo també, però més a poc a poc.",
+   "familia": "poemes de tres línies"
+  },
+  {
+   "text": "Una cadira buida. Dues cadires buides. Quin banquet.",
+   "familia": "poemes de tres línies"
+  },
+  {
+   "text": "El vent ha dit el meu nom i l'ha dit malament.",
+   "familia": "poemes de tres línies"
+  },
+  {
+   "text": "Silenci. Més silenci. Un cop de porta. Silenci.",
+   "familia": "poemes de tres línies"
+  },
+  {
+   "text": "El rellotge fa tic, i després fa l'altra cosa.",
+   "familia": "poemes de tres línies"
+  },
+  {
+   "text": "He vist un senyor que caminava exactament igual que jo.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Avui no penso opinar sobre les pilotes.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Tinc un secret i és que no en tinc cap.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "M'he passat el matí decidint si era matí.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Estic dolgut amb la lletra ela.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Si em pregunten, diré que sí. Si no, també.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "He inventat una paraula: trèmolit. No significa res, encara.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Ahir vaig arribar tard a un lloc on no havia d'anar.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Fa dies que persegueixo una idea i ella corre més.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "No em puc treure una cançó del cap perquè no me'n sé cap.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Les nou i deu. Les nou i onze. Això no s'acaba mai.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Tinc una llista de coses per fer i la primera és la llista.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Avui m'he llevat amb el peu que tinc.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Si alguna cosa em fa por, són les cortines llargues.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "He après a xiular i ara no sé parar.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Vull anar a un lloc on hi hagi una cadira i prou.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Un dia d'aquests em compraré una capsa i ja veurem.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Ei. Res. Era per saludar.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Estic pensant en una cosa marró.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Avui sóc partidari del dimecres.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "La meva part preferida del pa és la de fora.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "He deixat una frase a mitges i encara hi és.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Tinc tres plans i cap és bo.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Zzz. No, estava despert, era un exemple.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "M'han dit que fes el que vulgui i ara no sé què vull.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "He mirat per la finestra i la finestra m'ha mirat a mi.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Ja sé sumar fins a dotze si em deixen començar.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Avui no serveixo per a res i estic content.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Quan em concentro molt em torno una mica quadrat.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "Hi ha una escala que puja i no sé on va. La respecto.",
+   "familia": "coses que no volen dir res"
+  },
+  {
+   "text": "He fet un dibuix mentalment i era horrible.",
+   "familia": "coses que no volen dir res"
+  }
+ ],
+ "plantilles": [
+  {
+   "motlle": "Ahir vaig sopar amb el meu amic {}.",
+   "trossos": [
+    "Malindro",
+    "Ramonet",
+    "Quimet Barra",
+    "el Peus",
+    "Serafí",
+    "Nicolau",
+    "la Tieta Pruna",
+    "Bartomeu",
+    "el Cinc",
+    "Genís Ganxo",
+    "Tòfol",
+    "Marcel·lí Dos Cops",
+    "el senyor Carbassa",
+    "Emèrit"
+   ]
+  },
+  {
+   "motlle": "Avui em sento una mica {}.",
+   "trossos": [
+    "triangular",
+    "dimecres",
+    "de fusta",
+    "escarxofa",
+    "al revés",
+    "com una cortina",
+    "verdós",
+    "de segona mà",
+    "com un timbre",
+    "quadrat pels costats",
+    "humit de cor",
+    "com un dilluns qualsevol"
+   ]
+  },
+  {
+   "motlle": "Dec {} a algú i no recordo a qui.",
+   "trossos": [
+    "dos euros",
+    "una disculpa",
+    "una cullera",
+    "quatre hores de son",
+    "un favor molt gros",
+    "mitja galeta",
+    "una explicació llarga",
+    "un paraigua"
+   ]
+  },
+  {
+   "motlle": "Si fos {}, seria el millor de tots.",
+   "trossos": [
+    "un bolet",
+    "una cadira plegable",
+    "una vocal",
+    "un semàfor",
+    "una truita",
+    "un pont petit",
+    "un mitjó",
+    "una campana"
+   ]
+  },
+  {
+   "motlle": "Ei, saps què? {}",
+   "trossos": [
+    "Res.",
+    "Que sí.",
+    "Doncs això.",
+    "Després t'ho dic.",
+    "Ja no me'n recordo.",
+    "Millor un altre dia.",
+    "Bufa."
+   ]
+  },
+  {
+   "motlle": "Un-dos-tres, {}.",
+   "trossos": [
+    "pica paret",
+    "i ja està",
+    "que em canso",
+    "torna-hi",
+    "mira quin sol",
+    "quatre"
+   ]
+  },
+  {
+   "motlle": "M'agraden les {} però no gaire.",
+   "trossos": [
+    "llenties",
+    "rotondes",
+    "finestres rodones",
+    "coses que fan clic",
+    "muntanyes baixes",
+    "tapes de pot",
+    "paraules llargues"
+   ]
+  },
+  {
+   "motlle": "He somiat que era {}. M'hi trobava bé.",
+   "trossos": [
+    "una cadira",
+    "un dimarts",
+    "un pom de porta",
+    "una figa",
+    "el número vuit",
+    "una tanca baixa",
+    "un bufet lliure",
+    "una parada d'autobús",
+    "un guant sol",
+    "una vocal tancada"
+   ]
+  },
+  {
+   "motlle": "Qui {}, ja veurem.",
+   "trossos": [
+    "matina",
+    "canta",
+    "espera",
+    "no vol pols",
+    "sembra vent",
+    "dia passa",
+    "té boca",
+    "s'arrisca"
+   ]
+  },
+  {
+   "motlle": "Diuen que {}. Jo no ho puc confirmar.",
+   "trossos": [
+    "l'abril plujós fa el maig ventós",
+    "el peix gros es menja el petit",
+    "no hi ha mal que cent anys duri",
+    "de la panxa surt la dansa",
+    "les parets escolten",
+    "qui no plora no mama",
+    "el temps ho cura tot",
+    "els gats tenen set vides"
+   ]
+  },
+  {
+   "motlle": "Avui la meva paraula preferida és {}.",
+   "trossos": [
+    "cargol",
+    "flonjo",
+    "espetec",
+    "rebombori",
+    "xarop",
+    "cantimplora",
+    "llangardaix",
+    "cabdell",
+    "tuf",
+    "bagatge",
+    "escudella",
+    "grinyol"
+   ]
+  },
+  {
+   "motlle": "Un {} entra en un bar. I fins aquí el puc llegir.",
+   "trossos": [
+    "cavall",
+    "pingüí",
+    "armari",
+    "senyor molt alt",
+    "pop",
+    "bolet",
+    "diumenge",
+    "semàfor"
+   ]
+  },
+  {
+   "motlle": "Tinc gana de {}.",
+   "trossos": [
+    "dilluns",
+    "coses rodones",
+    "una cosa que no existeix",
+    "pa amb pa",
+    "soroll",
+    "res en concret",
+    "dues coses alhora"
+   ]
+  },
+  {
+   "motlle": "Si em busques, sóc {}.",
+   "trossos": [
+    "darrere la porta",
+    "dins del calaix de baix",
+    "al cel ras",
+    "pensant",
+    "fent veure que treballo",
+    "a l'altra pantalla",
+    "entre dues lletres",
+    "sota la taula, però per gust"
+   ]
+  }
+ ]
+}
